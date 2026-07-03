@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>チャーチとは | His Call Church</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+JP:wght@200;300;400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ===== UNIFIED SITE NAV ===== */
+
+/* ── バー本体 ── */
+#site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:9000;
+  height:62px;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:transparent;
+  transition:background .4s ease,box-shadow .4s ease;
+}
+#site-nav.scrolled{
+  background:rgba(254,252,248,.96);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 rgba(28,16,8,.08);
+}
+
+/* ── ロゴ ── */
+.sn-logo{
+  font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:400;
+  color:#fff;text-decoration:none;letter-spacing:.04em;
+  transition:color .3s;
+  position:relative;z-index:9050; /* ナビバー内で前面 */
+}
+#site-nav.scrolled .sn-logo{color:#1C1008;}
+
+/* ================================================================
+   PC (≥861px) : 横並びリスト
+   ================================================================ */
+.sn-links{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:4px;
+}
+.sn-links li{list-style:none;}
+.sn-links a{
+  font-size:12px;font-weight:500;letter-spacing:.06em;
+  color:rgba(255,255,255,.85);text-decoration:none;
+  padding:7px 13px;border-radius:20px;
+  display:inline-block;
+  transition:background .3s,color .3s;
+}
+#site-nav.scrolled .sn-links a{color:#4A3828;}
+.sn-links a:hover,.sn-links a.sn-current{background:rgba(255,255,255,.18);color:#fff;}
+#site-nav.scrolled .sn-links a:hover,
+#site-nav.scrolled .sn-links a.sn-current{background:#F0E8D8;color:#1C1008;}
+
+/* おかえりの家ボタン (PC) */
+.sn-ext{
+  background:#F5A623!important;color:#1C1008!important;
+  font-weight:600!important;padding:8px 18px!important;border-radius:20px!important;
+}
+.sn-ext:hover{background:#FFCC5C!important;transform:scale(1.03);}
+
+/* PC : ハンバーガー・閉じるボタン非表示 */
+.sn-hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.sn-hbg span{width:22px;height:1.5px;background:#fff;display:block;transition:all .4s;}
+#site-nav.scrolled .sn-hbg span{background:#1C1008;}
+.sn-close{display:none;}
+
+/* ================================================================
+   SP (≤860px)
+   ================================================================ */
+@media(max-width:860px){
+
+  /* ── ハンバーガーボタン表示 ── */
+  .sn-hbg{
+    display:flex;
+    position:relative;
+    z-index:9500;
+  }
+
+  /* ── フルスクリーン オーバーレイ ──
+     position:fixed + inset:0 で確実に全画面を覆う
+     z-index をバー(9000)・ハンバーガー(9500) より低い層に置き、
+     閉じるボタン(9600) が常に前面に出るようにする             */
+  .sn-links{
+    position:fixed!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    z-index:9200!important;
+    /* 白〜アイボリー・透け感のある上品な背景 */
+    background:rgba(254,252,248,.97)!important;
+    backdrop-filter:blur(24px)!important;
+    -webkit-backdrop-filter:blur(24px)!important;
+    /* 中央揃え縦並び */
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    padding:96px 40px 72px!important;
+    margin:0!important;
+    overflow:hidden!important;
+    /* 初期：非表示 */
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transform:translateY(10px) scale(.99)!important;
+    transition:opacity .32s ease, visibility .32s ease, transform .32s ease!important;
+  }
+
+  /* 表示時（JSで .mob-open を付与） */
+  .sn-links.mob-open{
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    transform:translateY(0) scale(1)!important;
+  }
+
+  /* ── 各 li ── */
+  .sn-links li{
+    width:100%!important;
+    max-width:300px!important;
+    list-style:none!important;
+    text-align:center!important;
+    margin:0!important;
+    padding:0!important;
+    border:none!important;
+  }
+
+  /* ── 通常リンク ── */
+  .sn-links a{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-height:58px!important;
+    padding:9px 4px!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:#2C1A0E!important;
+    text-align:left!important;
+    text-decoration:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+    box-shadow:none!important;
+  }
+
+  .sn-links .sn-ja{
+    display:block!important;
+    font-family:'Fraunces','Noto Serif JP',Georgia,serif!important;
+    font-size:17px!important;
+    font-weight:400!important;
+    letter-spacing:.045em!important;
+    line-height:1.22!important;
+    color:#2C1A0E!important;
+  }
+
+  .sn-links .sn-en{
+    display:block!important;
+    margin-top:3px!important;
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:9.5px!important;
+    font-weight:600!important;
+    letter-spacing:.18em!important;
+    line-height:1!important;
+    color:#9A6A28!important;
+  }
+  .sn-links a.sn-current:hover{
+    background:rgba(240,232,216,.9)!important;
+  }
+
+  /* ── おかえりの家（最後の li）：セパレーターつき大ボタン ── */
+  .sn-links li:last-child{
+    width:100%!important;
+    max-width:260px!important;
+    margin-top:28px!important;
+    padding-top:28px!important;
+    border-top:1px solid rgba(28,16,8,.09)!important;
+  }
+  .sn-links li:last-child a,
+  .sn-links a.sn-ext{
+    display:block!important;
+    background:linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%)!important;
+    color:#1C1008!important;
+    font-weight:700!important;
+    font-size:16px!important;
+    padding:17px 32px!important;
+    border-radius:40px!important;
+    box-shadow:0 8px 28px rgba(245,166,35,.4)!important;
+    letter-spacing:.05em!important;
+    white-space:nowrap!important;
+    transition:transform .25s ease, box-shadow .25s ease!important;
+  }
+  .sn-links li:last-child a:hover,
+  .sn-links a.sn-ext:hover{
+    background:linear-gradient(135deg,#FFCC5C 0%,#F5A623 100%)!important;
+    transform:translateY(-2px)!important;
+    box-shadow:0 14px 36px rgba(245,166,35,.55)!important;
+  }
+
+  /* ── 閉じるボタン（メニュー外・固定） ── */
+  .sn-close{
+    display:none;               /* 初期は非表示、.mob-open で flex に */
+    position:fixed;
+    top:12px; right:14px;
+    z-index:9600;               /* すべての要素より前面 */
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1.5px solid rgba(28,16,8,.12);
+    background:rgba(254,252,248,.95);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    cursor:pointer;
+    padding:0;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 16px rgba(28,16,8,.12);
+    transition:background .2s, transform .2s;
+  }
+  .sn-close.mob-open{ display:flex; }
+  .sn-close:hover{
+    background:rgba(224,210,188,.97);
+    transform:scale(1.08);
+  }
+  .sn-close svg{
+    width:16px; height:16px;
+    stroke:#4A3828; stroke-width:2.4;
+    stroke-linecap:round; fill:none;
+    pointer-events:none;
+  }
+
+  /* ── スクロールロック ── */
+  body.mob-menu-open{
+    overflow:hidden!important;
+    touch-action:none!important;
+  }
+
+  /* scrolled 時のPC色指定をSPで上書き */
+  #site-nav.scrolled .sn-links a{ color:#2C1A0E!important; }
+}
+/* ===== END UNIFIED SITE NAV ===== */
+
+
+
+
+
+:root {
+  --black:    #0d0b09;
+  --dark:     #161410;
+  --dark-mid: #1e1b17;
+  --mid:      #2c2720;
+  --gold:     #e8a040;
+  --gold-dim: #b07828;
+  --gold-pale:#f0c878;
+  --cream:    #f5f0e8;
+  --warm:     #ede7da;
+  --text:     #f0ece4;
+  --text-dim: #9a9080;
+  --text-mid: #c8bfaf;
+  --white:    #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+  background: var(--black);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+@media(max-width:860px){.hero{height:calc(100vh - 62px);}}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('images/about_image_01.jpg');
+  background-size: cover; background-position: center 40%;
+  animation: heroScale 14s ease-out forwards;
+}
+@keyframes heroScale { from { transform: scale(1.08); } to { transform: scale(1.0); } }
+.hero-grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13,11,9,0.97) 0%,
+    rgba(13,11,9,0.6) 40%,
+    rgba(13,11,9,0.25) 70%,
+    rgba(13,11,9,0.1) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index:2;
+  padding: 0 56px 80px;
+  max-width: 1200px; width: 100%;
+  animation: fadeUp 1.1s ease-out 0.3s both;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+.hero-overline {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.hero-overline::before { content:''; width:32px; height:1px; background: var(--gold); }
+.hero-h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 12vw, 10rem);
+  line-height: 0.92; letter-spacing: 0.02em;
+  color: var(--white); margin-bottom: 4px;
+}
+.hero-h1-ja {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 200; letter-spacing: 0.18em;
+  color: var(--text-mid); margin-bottom: 28px; display: block;
+}
+.hero-copy {
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  color: rgba(240,236,228,0.7);
+  font-weight: 300; letter-spacing: 0.06em; line-height: 2;
+  max-width: 480px;
+}
+.hero-scroll {
+  position: absolute; bottom: 48px; right: 56px; z-index:2;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  animation: scrollPulse 2.5s ease-in-out infinite;
+}
+.hero-scroll span {
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(240,236,228,0.35); writing-mode: vertical-rl;
+}
+.hero-scroll-bar {
+  width: 1px; height: 56px;
+  background: linear-gradient(to bottom, var(--gold-dim), transparent);
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 0.6; transform: translateY(0); }
+  50%      { opacity: 1;   transform: translateY(8px); }
+}
+@media(max-width:768px){
+  .hero-content { padding: 0 24px 64px; }
+  .hero-scroll { display:none; }
+}
+
+/* ─── PAGE WRAPPER with SIDENAV ─── */
+.page-body {
+  background: var(--black);
+}
+.about-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+@media(min-width:1024px){
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 260px;
+    gap: 80px;
+    align-items: start;
+  }
+}
+@media(max-width:1023px){
+  .about-layout { padding: 0 24px; }
+  .about-side-nav { display: none !important; }
+}
+
+/* ─── SIDE NAV ─── */
+.about-side-nav {
+  position: sticky;
+  top: 120px;
+  padding-top: 80px;
+}
+.sidenav-inner {
+  border-left: 1px solid rgba(232,160,64,0.2);
+  padding-left: 28px;
+}
+.sidenav-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 24px; display: block;
+}
+.sidenav-links { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.sidenav-links li { border-bottom: 1px solid rgba(255,255,255,0.04); }
+.sidenav-links a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 0;
+  font-size: 0.78rem; letter-spacing: 0.06em;
+  color: var(--text-dim); text-decoration: none;
+  transition: color 0.25s;
+  line-height: 1.5;
+}
+.sidenav-links a::before {
+  content: '';
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+}
+.sidenav-links a:hover { color: var(--text); }
+.sidenav-links a:hover::before { width: 16px; }
+.sidenav-links a.active { color: var(--gold-pale); }
+.sidenav-links a.active::before { width: 20px; background: var(--gold); }
+
+.sidenav-bottom {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(232,160,64,0.15);
+}
+.sidenav-quote {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.9;
+}
+.sidenav-quote-ref {
+  display: block; margin-top: 12px;
+  font-size: 0.65rem; letter-spacing: 0.15em;
+  color: var(--gold-dim); text-transform: uppercase;
+}
+
+/* ─── MAIN CONTENT ─── */
+.about-main { padding-top: 80px; padding-bottom: 120px; }
+
+/* ─── SECTION SHARED ─── */
+.section-block {
+  padding: 100px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.section-block:first-child { border-top: none; padding-top: 0; }
+
+.label-line {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.label-line::before { content:''; width:20px; height:1px; background:var(--gold); }
+
+.section-en {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: 0.04em; line-height: 0.9;
+  color: var(--white); margin-bottom: 8px;
+  display: block;
+}
+.section-ja {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 200; letter-spacing: 0.18em;
+  color: var(--text-mid); margin-bottom: 40px; display: block;
+}
+.body-text {
+  font-size: 0.95rem; color: rgba(240,236,228,0.7);
+  font-weight: 300; line-height: 2.3; letter-spacing: 0.04em;
+  max-width: 600px;
+}
+.body-text p { margin-bottom: 1.4em; }
+.body-text p:last-child { margin-bottom: 0; }
+
+/* ─── FULL-WIDTH PHOTO ─── */
+.photo-full {
+  width: 100%; aspect-ratio: 16/7;
+  overflow: hidden; position: relative; margin: 48px 0;
+}
+.photo-full img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.photo-full:hover img { transform: scale(1.03); }
+.photo-full-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(13,11,9,0.4) 0%, transparent 50%);
+}
+
+/* ─── SECTION 1: ABOUT INTRO ─── */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  margin-top: 48px;
+}
+@media(max-width:768px){ .intro-grid { grid-template-columns:1fr; gap:32px; } }
+
+.intro-photo {
+  position: relative; aspect-ratio: 3/4; overflow: hidden;
+}
+.intro-photo img { width:100%; height:100%; object-fit:cover; }
+.intro-photo-tag {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 48px 24px 20px;
+  background: linear-gradient(to top, rgba(13,11,9,0.85), transparent);
+  font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold);
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(232,160,64,0.3);
+  padding: 8px 18px; margin-top: 32px;
+  font-size: 0.7rem; letter-spacing: 0.14em;
+  color: var(--gold-pale);
+}
+.badge::before { content:'✦'; color: var(--gold); }
+
+/* ─── SECTION 2: EVERYONE HOUSE ─── */
+.house-photo-block {
+  position: relative;
+  width: 100%; aspect-ratio: 3/2;
+  overflow: hidden; margin-top: 40px;
+}
+.house-photo-block img { width:100%; height:100%; object-fit: cover; object-position: center 40%; }
+.house-photo-block-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,11,9,0.8) 0%, rgba(13,11,9,0.1) 60%);
+}
+.house-copy-over {
+  position: absolute; bottom: 40px; left: 40px; right: 40px;
+}
+.house-copy-over .big-quote {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: var(--white);
+  line-height: 1.6;
+  max-width: 500px;
+}
+@media(max-width:768px){
+  .house-copy-over { bottom: 24px; left: 24px; right: 24px; }
+}
+
+.three-points {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0; margin-top: 0; border-top: 1px solid rgba(255,255,255,0.06);
+}
+@media(max-width:768px){ .three-points { grid-template-columns: 1fr; } }
+.point-item {
+  padding: 36px 28px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.3s;
+}
+.point-item:last-child { border-right: none; }
+.point-item:hover { background: rgba(232,160,64,0.04); }
+.point-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem; color: rgba(232,160,64,0.2);
+  line-height: 1; display: block; margin-bottom: 12px;
+}
+.point-text { font-size: 0.88rem; color: var(--text-mid); line-height: 2; letter-spacing: 0.04em; }
+
+/* ─── SECTION 3: INTERNATIONAL ─── */
+.intl-big-photo {
+  width: 100%; aspect-ratio: 16/8;
+  overflow: hidden; position: relative;
+  margin-bottom: 48px;
+}
+.intl-big-photo img { width:100%; height:100%; object-fit:cover; object-position: center 25%; }
+.intl-big-photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(13,11,9,0.75) 0%, rgba(13,11,9,0.2) 60%);
+}
+.intl-overlay-text {
+  position: absolute; top: 40px; left: 48px;
+}
+.intl-overlay-text .big-word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 10vw, 9rem);
+  color: rgba(255,255,255,0.08);
+  line-height: 1; display: block;
+}
+@media(max-width:768px){ .intl-overlay-text { left:24px; top:24px; } }
+
+.country-row {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0;
+}
+.ctag {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 7px 16px; font-size: 0.78rem; letter-spacing: 0.08em;
+  color: var(--text-mid); transition: border-color 0.2s, color 0.2s;
+}
+.ctag:hover { border-color: var(--gold-dim); color: var(--gold-pale); }
+
+.bilingual-box {
+  background: var(--dark-mid);
+  border-left: 3px solid var(--gold);
+  padding: 32px 36px; margin-top: 24px;
+}
+.bilingual-box .bl-label {
+  font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold-dim); margin-bottom: 14px; display: block;
+}
+.bilingual-box .bl-main {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 300;
+  color: var(--white); letter-spacing: 0.12em; line-height: 1.8;
+}
+.bilingual-box .bl-sub {
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 0.85rem; color: var(--text-dim); margin-top: 8px;
+}
+
+/* ─── WORSHIP PHOTO SECTION ─── */
+.worship-split {
+  display: grid; grid-template-columns: 1.4fr 1fr;
+  gap: 3px; margin: 48px 0;
+}
+@media(max-width:768px){ .worship-split { grid-template-columns:1fr; } }
+.worship-photo-l { aspect-ratio: 4/5; overflow:hidden; }
+.worship-photo-l img { width:100%; height:100%; object-fit:cover; }
+.worship-photo-r {
+  display: grid; grid-template-rows: 1fr 1fr; gap: 3px;
+}
+.worship-photo-sm { overflow:hidden; }
+.worship-photo-sm img { width:100%; height:100%; object-fit:cover; display:block; }
+.worship-info-card {
+  background: var(--gold);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 32px 28px;
+}
+.worship-info-card .wic-label {
+  font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(13,11,9,0.6); margin-bottom: 10px; display: block;
+}
+.worship-info-card .wic-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; letter-spacing: 0.06em; color: var(--dark);
+}
+.worship-info-card .wic-sub {
+  font-size: 0.78rem; color: rgba(13,11,9,0.7);
+  margin-top: 8px; line-height: 1.7;
+}
+
+/* ─── FUN FRIENDLY FULL ─── */
+.fff-section {
+  position: relative; overflow: hidden;
+  padding: 0; margin: 0;
+  background: var(--dark);
+}
+.fff-bg {
+  position: absolute; inset: 0;
+  background-image: url('images/about_image_02.jpg');
+  background-size: cover; background-position: center 15%;
+  filter: brightness(0.25) saturate(0.6);
+}
+.fff-content {
+  position: relative; z-index:2;
+  padding: 100px 0 80px;
+}
+.fff-words {
+  display: flex; flex-direction: column;
+}
+.fff-word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 12vw, 10rem);
+  letter-spacing: 0.02em; line-height: 0.95;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.15);
+  transition: -webkit-text-stroke 0.3s, color 0.3s;
+  cursor: default;
+}
+.fff-word:hover,
+.fff-word.lit {
+  color: var(--white);
+  -webkit-text-stroke: 0px;
+}
+.fff-word.gold-lit {
+  color: var(--gold);
+  -webkit-text-stroke: 0px;
+}
+.fff-subline {
+  margin-top: 32px;
+  font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(240,236,228,0.35);
+}
+
+/* ─── SCRIPTURE ─── */
+.scripture-section {
+  padding: 120px 0;
+  text-align: center;
+  position: relative;
+}
+.scripture-section::before {
+  content: '"';
+  position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+  font-family: 'DM Serif Display', serif; font-size: 200px;
+  color: rgba(232,160,64,0.04); line-height: 1; pointer-events: none;
+}
+.scripture-ornament {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin-bottom: 48px;
+}
+.scripture-ornament::before,
+.scripture-ornament::after { content:''; height:1px; width:60px; background: var(--gold-dim); }
+.scripture-ornament span { color: var(--gold); font-size: 0.8rem; }
+.scripture-ja {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 200;
+  color: var(--text); line-height: 2.6; letter-spacing: 0.1em;
+  max-width: 620px; margin: 0 auto 28px;
+}
+.scripture-en {
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  color: var(--text-dim); line-height: 2.2;
+  max-width: 620px; margin: 0 auto 32px;
+}
+.scripture-ref {
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─── BELIEFS ─── */
+.beliefs-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; margin-top: 48px;
+}
+@media(max-width:600px){ .beliefs-grid { grid-template-columns: 1fr; } }
+.belief-card {
+  background: var(--dark-mid); padding: 44px 36px;
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.belief-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.belief-card:hover { background: var(--mid); }
+.belief-card:hover::before { transform: scaleX(1); }
+.belief-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem; line-height: 1;
+  color: rgba(232,160,64,0.12);
+  display: block; margin-bottom: 16px;
+}
+.belief-text {
+  font-size: 0.95rem; color: var(--text-mid);
+  line-height: 2.1; letter-spacing: 0.05em; font-weight: 300;
+}
+
+/* ─── CULTURE ─── */
+.culture-intro-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center; margin-top: 48px;
+}
+@media(max-width:768px){ .culture-intro-grid { grid-template-columns: 1fr; } }
+.culture-photo { aspect-ratio: 1/1; overflow:hidden; }
+.culture-photo img { width:100%; height:100%; object-fit:cover; }
+
+.culture-tab-head {
+  display: flex; gap: 0; margin: 60px 0 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.ctab-btn {
+  background: none; border: none; cursor: pointer;
+  padding: 14px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ctab-btn:hover { color: var(--text); }
+.ctab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+@media(max-width:480px){ .ctab-btn { padding: 12px 16px; font-size: 0.7rem; } }
+
+.culture-panel { display: none; }
+.culture-panel.active { display: block; }
+
+.culture-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media(max-width:768px){ .culture-cards { grid-template-columns: 1fr; } }
+@media(min-width:481px) and (max-width:768px){ .culture-cards { grid-template-columns: 1fr 1fr; } }
+
+.ccard {
+  background: var(--dark-mid);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 28px 24px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.ccard:hover { border-color: rgba(232,160,64,0.3); transform: translateY(-3px); }
+.ccard-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; color: rgba(232,160,64,0.18);
+  line-height: 1; display: block; margin-bottom: 12px;
+}
+.ccard-title {
+  font-size: 0.85rem; font-weight: 500;
+  color: var(--text); letter-spacing: 0.06em;
+  display: block; margin-bottom: 8px;
+}
+.ccard-desc {
+  font-size: 0.78rem; color: var(--text-dim);
+  line-height: 1.9; letter-spacing: 0.02em;
+}
+
+/* ─── CTA ─── */
+.cta-section {
+  padding: 140px 0;
+  text-align: center;
+  position: relative;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; top:0; left: 50%; transform: translateX(-50%);
+  width:1px; height:80px;
+  background: linear-gradient(to bottom, transparent, rgba(232,160,64,0.4));
+}
+.cta-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: 0.04em; line-height: 1;
+  color: var(--white); margin-bottom: 24px;
+}
+.cta-big span { color: var(--gold); }
+.cta-sub {
+  font-size: 1rem; color: var(--text-dim);
+  font-weight: 300; line-height: 2.3; letter-spacing: 0.06em;
+  max-width: 440px; margin: 0 auto 56px;
+}
+.cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.btn-a {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: var(--dark);
+  padding: 16px 40px; text-decoration: none;
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 500; transition: background 0.25s, transform 0.2s;
+}
+.btn-a:hover { background: var(--gold-pale); transform: translateY(-2px); }
+.btn-b {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: var(--text-mid);
+  padding: 16px 36px; text-decoration: none;
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.15); transition: all 0.25s;
+}
+.btn-b:hover { border-color: var(--gold-dim); color: var(--gold-pale); transform: translateY(-2px); }
+.btn-c {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-dim); text-decoration: none;
+  font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+  padding: 16px 20px; transition: color 0.2s;
+}
+.btn-c:hover { color: var(--gold-pale); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark); padding: 80px 48px 40px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-inner { max-width: 1280px; margin: 0 auto; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 64px; padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 36px;
+}
+@media(max-width:768px){ .footer-grid { grid-template-columns: 1fr; gap: 40px; } }
+.footer-logo-block .f-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem; letter-spacing: 0.2em;
+  color: var(--white); display: block; margin-bottom: 14px;
+}
+.footer-logo-block p {
+  font-size: 0.78rem; color: var(--text-dim);
+  line-height: 2; letter-spacing: 0.04em;
+}
+.f-col-label {
+  font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px; display: block;
+}
+.f-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.f-links a {
+  font-size: 0.8rem; color: var(--text-dim);
+  text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s;
+}
+.f-links a:hover { color: var(--gold-pale); }
+.f-address { font-size: 0.78rem; color: var(--text-dim); line-height: 2; letter-spacing: 0.04em; }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 0.68rem; letter-spacing: 0.1em; color: rgba(240,236,228,0.25);
+}
+
+/* ─── REVEAL ─── */
+.rv { opacity:0; transform:translateY(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.rv.on { opacity:1; transform:translateY(0); }
+.rv-l { opacity:0; transform:translateX(-36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.rv-l.on { opacity:1; transform:translateX(0); }
+.rv-r { opacity:0; transform:translateX(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.rv-r.on { opacity:1; transform:translateX(0); }
+
+/* ─── MOBILE FOOTER NAV ─── */
+@media(max-width:1023px){
+  footer { padding: 60px 24px 32px; }
+}
+
+
+/* ===== FINAL FIX: MOBILE NAV OVERLAY（全ページ共通・最優先） ===== */
+@media (max-width: 860px) {
+  body.mob-menu-open {
+    overflow: hidden !important;
+    touch-action: none !important;
+    /* iOS Safari でのスクロール防止 */
+  }
+
+  #site-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 99990 !important;
+    height: 62px !important;
+    background: rgba(254,252,248,.96) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    box-shadow: 0 1px 0 rgba(28,16,8,.08) !important;
+  }
+
+  #site-nav .sn-logo {
+    color: #1C1008 !important;
+    position: relative !important;
+    z-index: 100002 !important;
+  }
+
+  #site-nav .sn-hbg {
+    display: flex !important;
+    position: relative !important;
+    z-index: 100003 !important;
+  }
+  #site-nav .sn-hbg span { background: #1C1008 !important; }
+  body.mob-menu-open #site-nav .sn-hbg { opacity: 0 !important; pointer-events: none !important; }
+
+  #site-nav .sn-links {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 100000 !important;
+    margin: 0 !important;
+    padding: 104px 30px 64px !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    background: linear-gradient(180deg, rgba(254,252,248,.985) 0%, rgba(246,239,226,.985) 100%) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(8px) !important;
+    transition: opacity .25s ease, visibility .25s ease, transform .25s ease !important;
+    overflow: hidden !important;
+  }
+
+  #site-nav .sn-links.mob-open,
+  body.mob-menu-open #site-nav .sn-links {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  #site-nav .sn-links li {
+    width: min(100%, 310px) !important;
+    max-width: 310px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    list-style: none !important;
+    text-align: center !important;
+  }
+
+  #site-nav .sn-links a {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 22px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #1C1008 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .02em !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  #site-nav .sn-links a.sn-current {
+    background: rgba(240,232,216,.88) !important;
+    padding: 18px 24px !important;
+  }
+
+  #site-nav .sn-links li:last-child {
+    width: min(100%, 310px) !important;
+    max-width: 310px !important;
+    margin-top: 16px !important;
+    padding-top: 26px !important;
+    border-top: 1px solid rgba(28,16,8,.10) !important;
+  }
+  #site-nav .sn-links a.sn-ext,
+  #site-nav .sn-links li:last-child a {
+    background: linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%) !important;
+    color: #1C1008 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    padding: 18px 26px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 16px 36px rgba(245,166,35,.30) !important;
+  }
+
+  .sn-close {
+    display: none !important;
+    position: fixed !important;
+    top: 18px !important;
+    right: 18px !important;
+    z-index: 100005 !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(28,16,8,.14) !important;
+    background: rgba(254,252,248,.98) !important;
+    box-shadow: 0 8px 28px rgba(28,16,8,.12) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .sn-close.mob-open,
+  body.mob-menu-open .sn-close { display: flex !important; }
+  .sn-close svg { width: 20px !important; height: 20px !important; stroke: #2C1A0E !important; }
+}
+@media (min-width: 861px) {
+  .sn-close { display: none !important; }
+}
+/* ===== END FINAL FIX: MOBILE NAV OVERLAY ===== */
+
+
+
+/* ===== FINAL FIX: SMARTPHONE YOUTUBE 1+3 LAYOUT ===== */
+@media (max-width: 860px) {
+  .yt-sec { padding-left: 0 !important; padding-right: 0 !important; }
+  .yt-sec .wrap { width: 100% !important; padding-left: 18px !important; padding-right: 18px !important; }
+  #yt-grid { display: none !important; }
+  #yt-sp-wrap { display: block !important; opacity: 1 !important; transform: none !important; visibility: visible !important; margin: 0 auto 34px !important; max-width: 480px !important; }
+  .yt-sp-main { display: block !important; overflow: hidden !important; border-radius: 14px !important; background: #fff !important; text-decoration: none !important; color: inherit !important; box-shadow: 0 8px 28px rgba(28,16,8,.12) !important; margin-bottom: 14px !important; }
+  .yt-sp-main .yt-thumb { aspect-ratio: 16 / 9 !important; border-radius: 14px 14px 0 0 !important; overflow: hidden !important; }
+  .yt-sp-main .yt-info { padding: 13px 14px 15px !important; }
+  .yt-sp-main .yt-title { font-size: 15px !important; line-height: 1.45 !important; font-weight: 700 !important; margin: 0 0 5px !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+  .yt-sp-main .yt-date { font-size: 11px !important; color: #8A7868 !important; margin: 0 !important; }
+  .yt-sp-sub { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; }
+  .yt-sp-sub-card { min-width: 0 !important; display: block !important; overflow: hidden !important; border-radius: 10px !important; background: #fff !important; color: inherit !important; text-decoration: none !important; box-shadow: 0 4px 16px rgba(28,16,8,.10) !important; }
+  .yt-sp-sub-card .yt-thumb { aspect-ratio: 16 / 9 !important; border-radius: 10px 10px 0 0 !important; overflow: hidden !important; }
+  .yt-sp-sub-card .yt-thumb img,
+  .yt-sp-main .yt-thumb img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+  .yt-sp-label { display: none !important; }
+  .yt-sp-sub-card .yt-title { padding: 8px 6px 8px !important; margin: 0 !important; font-size: 10px !important; line-height: 1.35 !important; font-weight: 600 !important; letter-spacing: 0 !important; display: -webkit-box !important; -webkit-line-clamp: 3 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+  .yt-sp-sub-card .yt-play { display: none !important; }
+}
+@media (min-width: 861px) {
+  #yt-sp-wrap { display: none !important; }
+}
+/* ===== END FINAL FIX: SMARTPHONE YOUTUBE 1+3 LAYOUT ===== */
+
+
+/* ===== CHATGPT FIX: LEFT SLIDE DRAWER MENU - COMPACT JP/EN ===== */
+@media(min-width:861px){
+  .sn-links .sn-en{display:none!important;}
+  .sn-links .sn-ja{display:inline!important;}
+}
+
+@media(max-width:860px){
+  #site-nav{
+    z-index:9000!important;
+  }
+
+  #site-nav .sn-logo{
+    z-index:9050!important;
+  }
+
+  .sn-links{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:auto!important;
+    bottom:auto!important;
+    inset:auto!important;
+    width:min(78vw,330px)!important;
+    max-width:min(78vw,330px)!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    z-index:9300!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+
+    padding:86px 22px 24px!important;
+    margin:0!important;
+    overflow-y:auto!important;
+
+    background:linear-gradient(180deg,rgba(254,252,248,.985),rgba(255,248,238,.975))!important;
+    backdrop-filter:blur(18px)!important;
+    -webkit-backdrop-filter:blur(18px)!important;
+    border-right:1px solid rgba(28,16,8,.08)!important;
+    box-shadow:0 0 0 100vmax rgba(28,16,8,.58), 18px 0 42px rgba(28,16,8,.18)!important;
+
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:none!important;
+    transform:translateX(-105%)!important;
+    transition:transform .38s cubic-bezier(.22,.68,0,1), box-shadow .38s ease!important;
+  }
+
+  .sn-links.mob-open{
+    pointer-events:auto!important;
+    transform:translateX(0)!important;
+  }
+
+  .sn-links li{
+    width:100%!important;
+    max-width:none!important;
+    text-align:left!important;
+    border-bottom:1px solid rgba(74,56,40,.12)!important;
+  }
+
+  .sn-links a{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-height:58px!important;
+    padding:9px 4px!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:#2C1A0E!important;
+    text-align:left!important;
+    font-family:'Noto Sans JP','Plus Jakarta Sans',sans-serif!important;
+    opacity:1!important;
+    visibility:visible!important;
+    box-shadow:none!important;
+  }
+
+  .sn-links .sn-ja{
+    display:block!important;
+    font-family:'Noto Sans JP',sans-serif!important;
+    font-size:17px!important;
+    font-weight:400!important;
+    letter-spacing:.045em!important;
+    line-height:1.22!important;
+    color:#2C1A0E!important;
+  }
+
+  .sn-links .sn-en{
+    display:block!important;
+    margin-top:3px!important;
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:9.5px!important;
+    font-weight:600!important;
+    letter-spacing:.18em!important;
+    line-height:1!important;
+    color:#9A6A28!important;
+  }
+
+  .sn-links a.sn-current{
+    background:linear-gradient(90deg,rgba(240,232,216,.82),rgba(240,232,216,0))!important;
+    padding-left:13px!important;
+    border-radius:14px!important;
+  }
+  .sn-links a.sn-current .sn-ja{
+    font-weight:600!important;
+    color:#1C1008!important;
+  }
+
+  .sn-links li:last-child{
+    border-bottom:none!important;
+    border-top:1px solid rgba(74,56,40,.13)!important;
+    margin-top:16px!important;
+    padding-top:18px!important;
+    max-width:none!important;
+  }
+
+  .sn-links li:last-child a,
+  .sn-links a.sn-ext{
+    align-items:center!important;
+    text-align:center!important;
+    min-height:58px!important;
+    background:linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%)!important;
+    color:#1C1008!important;
+    border-radius:999px!important;
+    padding:11px 20px!important;
+    box-shadow:0 10px 26px rgba(245,166,35,.26)!important;
+  }
+  .sn-links a.sn-ext .sn-ja{
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:15px!important;
+    font-weight:800!important;
+    letter-spacing:.04em!important;
+  }
+  .sn-links a.sn-ext .sn-en{
+    color:#4A3828!important;
+    font-size:9px!important;
+    letter-spacing:.22em!important;
+  }
+
+  .sn-close{
+    top:18px!important;
+    left:18px!important;
+    right:auto!important;
+    z-index:9600!important;
+    background:rgba(254,252,248,.96)!important;
+  }
+
+  .sn-hbg.mob-open{
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+
+  body.mob-menu-open{
+  overflow:hidden!important;
+  touch-action:none!important;
+}
+}
+/* ===== END CHATGPT FIX: LEFT SLIDE DRAWER MENU - COMPACT JP/EN ===== */
+
+
+/* ================================================================
+   PC EDITORIAL LAYOUT REFINEMENT (about.html / PC専用)
+   ── pastor.html の余白・写真サイズ・ナビ・雑誌的レイアウトを基準に調整
+   ── @media(max-width:860px) には一切触れていないため、SP版は無変更
+   ================================================================ */
+
+/* ── コンテナ：pastor.html の hcc-page-wrapper(max-width:1220px) に合わせる ── */
+@media(min-width:861px){
+  .about-layout{
+    max-width: 1220px;
+    padding: 0 40px;
+  }
+  .about-main{
+    padding-top: 96px;
+    padding-bottom: 140px;
+  }
+
+  /* ── セクション間の余白を120px前後に統一 ── */
+  .section-block{ padding: 120px 0; }
+
+  /* ── 本文の読みやすい行幅 ── */
+  .body-text{ max-width: 700px; }
+
+  /* ── SECTION 1: イントロ写真をより大きく・大胆に ── */
+  .intro-grid{ grid-template-columns: 1.15fr 1fr; gap: 64px; }
+
+  /* ── SECTION 3: 国際色セクションを「文章｜画像」の交互レイアウトに ── */
+  .intl-content-grid{
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .intl-content-grid .intl-text-col{ order: 1; }
+  .intl-content-grid .intl-big-photo{
+    order: 2;
+    margin-bottom: 0;
+    aspect-ratio: 4/5;
+  }
+
+  /* ── CULTURE セクション：「画像｜文章」に交互レイアウト ── */
+  .culture-intro-grid{
+    grid-template-columns: 1.05fr 1fr;
+    gap: 72px;
+  }
+  .culture-intro-grid .culture-photo{ order: 1; aspect-ratio: 4/5; }
+  .culture-intro-grid .body-text{ order: 2; }
+
+  /* ── 引用ブロックをより大きく、上品に ── */
+  .house-copy-over .big-quote{ font-size: clamp(1.5rem, 3.2vw, 2.3rem); }
+  .scripture-section{ padding: 140px 0; }
+  .scripture-ja{ font-size: clamp(1.1rem, 1.7vw, 1.4rem); max-width: 700px; }
+  .scripture-en{ max-width: 700px; }
+  .scripture-section::before{ font-size: 240px; }
+}
+
+/* ── サイドナビとメインカラムの比率を pastor.html に合わせて調整 ── */
+@media(min-width:1024px){
+  .about-layout{
+    grid-template-columns: minmax(0,1fr) 220px;
+    gap: 64px;
+  }
+}
+/* ===== END PC EDITORIAL LAYOUT REFINEMENT ===== */
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- ===== SITE NAVIGATION ===== -->
+<nav id="site-nav">
+  <a href="index.html" class="sn-logo">His Call Church</a>
+  <ul class="sn-links" id="sn-links">
+    <li><a href="index.html"><span class="sn-ja">ホーム</span><span class="sn-en">HOME</span></a></li>
+    <li><a href="about.html" class="sn-current"><span class="sn-ja">チャーチとは</span><span class="sn-en">ABOUT US</span></a></li>
+    <li><a href="pastor.html"><span class="sn-ja">牧師紹介</span><span class="sn-en">OUR PASTOR</span></a></li>
+    <li><a href="giving.html"><span class="sn-ja">献金 / Giving</span><span class="sn-en">GIVING</span></a></li>
+    <li><a href="index.html#news"><span class="sn-ja">イベント・お知らせ</span><span class="sn-en">EVENTS</span></a></li>
+    <li><a href="index.html#service"><span class="sn-ja">ミニストリー</span><span class="sn-en">MINISTRIES</span></a></li>
+    <li><a href="index.html#contact"><span class="sn-ja">お問い合わせ</span><span class="sn-en">CONTACT</span></a></li>
+    <li><a href="https://stellular-faloodeh-3b0805.netlify.app/" target="_blank" rel="noopener noreferrer" class="sn-ext"><span class="sn-ja">おかえりの家 ↗</span><span class="sn-en">OKAERI NO IE</span></a></li>
+  </ul>
+  <button class="sn-hbg" id="sn-hbg" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+</nav>
+<!-- モバイル閉じるボタン（PC表示では display:none） -->
+<button class="sn-close" id="sn-close" aria-label="メニューを閉じる">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+</button>
+
+
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <span class="hero-overline">About Us</span>
+    <h1 class="hero-h1">WHAT IS<br>HIS CALL?</h1>
+    <span class="hero-h1-ja">チャーチとは</span>
+    <p class="hero-copy">
+      名古屋・大須にある<br>
+      大きな家族のような教会です。<br>
+      <br>
+      A Protestant Church in Nagoya —<br>
+      Like One Big Family.
+    </p>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-body">
+  <div class="about-layout">
+
+    <!-- MAIN CONTENT -->
+    <main class="about-main">
+
+      <!-- ── SECTION 1: ABOUT INTRO ── -->
+      <section class="section-block" id="about-intro">
+        <div class="rv">
+          <span class="label-line">Section 01</span>
+          <span class="section-en">HIS CALL<br>CHURCH</span>
+          <span class="section-ja">ヒズコールチャーチとは</span>
+        </div>
+        <div class="intro-grid">
+          <div class="rv-l">
+            <div class="intro-photo">
+              <img src="images/about_image_03.jpg" alt="祈りとつながり">
+              <div class="intro-photo-tag">Nagoya · Osu · Since 2004</div>
+            </div>
+          </div>
+          <div class="rv-r">
+            <div class="body-text">
+              <p>ヒズコールチャーチは名古屋市中区大須にある、プロテスタントのキリスト教会です。</p>
+              <p>赤ちゃんからお年寄りまで、すべての世代が集う大きな家族のような教会です。</p>
+              <p>2004年に細江政人牧師・由美牧師夫妻によって名古屋で開拓されました。</p>
+            </div>
+            <div class="badge">文部科学省認可 宗教法人</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION 2: EVERYONE'S HOUSE ── -->
+      <section class="section-block" id="everyone-house">
+        <div class="rv">
+          <span class="label-line">Section 02</span>
+          <span class="section-en">EVERYONE'S<br>HOUSE</span>
+          <span class="section-ja">みんなの家に</span>
+        </div>
+        <div class="rv">
+          <div class="house-photo-block">
+            <img src="images/about_image_04.jpg" alt="みんなの家">
+            <div class="house-photo-block-overlay"></div>
+            <div class="house-copy-over">
+              <p class="big-quote">"初めての方も、<br>久しぶりの方も。<br>そのままで来てください。"</p>
+            </div>
+          </div>
+        </div>
+        <div class="three-points rv">
+          <div class="point-item">
+            <span class="point-num">01</span>
+            <p class="point-text">初めての方も久しぶりの方も、子どもも大人も安心して過ごせる場所でありたいと願っています。</p>
+          </div>
+          <div class="point-item">
+            <span class="point-num">02</span>
+            <p class="point-text">笑ったり、祈ったり、支え合ったり。教会は日曜日だけの場所ではありません。</p>
+          </div>
+          <div class="point-item">
+            <span class="point-num">03</span>
+            <p class="point-text">人生を共に歩む場所です。あなたの物語が、ここで続いていく。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION 3: INTERNATIONAL ── -->
+      <section class="section-block" id="international">
+        <div class="rv">
+          <span class="label-line">Section 03</span>
+          <span class="section-en">BEYOND<br>BORDERS</span>
+          <span class="section-ja">世代と国籍を超えて</span>
+        </div>
+        <div class="intl-content-grid">
+          <div class="intl-big-photo rv">
+            <img src="images/about_image_05.jpg" alt="インターナショナルコミュニティ">
+            <div class="intl-big-photo-overlay"></div>
+            <div class="intl-overlay-text">
+              <span class="big-word">INTER-<br>NATIONAL</span>
+            </div>
+          </div>
+          <div class="rv intl-text-col">
+            <div class="body-text">
+              <p>ヒズコールチャーチは家族のような雰囲気を持ちながら、同時にインターナショナルな教会でもあります。</p>
+            </div>
+            <div class="country-row">
+              <span class="ctag">🇯🇵 日本</span>
+              <span class="ctag">🇺🇸 アメリカ</span>
+              <span class="ctag">🇧🇷 ブラジル</span>
+              <span class="ctag">🇵🇭 フィリピン</span>
+              <span class="ctag">🇨🇳 中国</span>
+              <span class="ctag">🇰🇷 韓国</span>
+              <span class="ctag">🇷🇺 ロシア</span>
+            </div>
+            <div class="bilingual-box">
+              <span class="bl-label">Sunday Service Language</span>
+              <div class="bl-main">日本語 × 英語<br>バイリンガルサービス</div>
+              <div class="bl-sub">Portuguese interpretation available</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── WORSHIP PHOTOS ── -->
+      <div class="worship-split rv">
+        <div class="worship-photo-l">
+          <img src="images/about_image_06.jpg" alt="礼拝風景">
+        </div>
+        <div class="worship-photo-r">
+          <div class="worship-photo-sm">
+            <img src="images/about_image_07.jpg" alt="ミュージックミニストリー">
+          </div>
+          <div class="worship-info-card">
+            <span class="wic-label">Our Worship Style</span>
+            <div class="wic-main">CONTEMPORARY<br>WORSHIP</div>
+            <div class="wic-sub">コンテンポラリーな礼拝。<br>日本語・英語でともに賛美します。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FUN FRIENDLY FULL ── -->
+      <div class="fff-section rv">
+        <div class="fff-bg"></div>
+        <div class="fff-content">
+          <div class="fff-words">
+            <div class="fff-word lit" id="fff1">Fun</div>
+            <div class="fff-word gold-lit" id="fff2">Friendly</div>
+            <div class="fff-word lit" id="fff3">Full of Dreams</div>
+          </div>
+          <div class="fff-subline">— ヒズコールチャーチの3つのことば</div>
+        </div>
+      </div>
+
+      <!-- ── SCRIPTURE ── -->
+      <div class="scripture-section rv">
+        <div class="scripture-ornament"><span>✦</span></div>
+        <p class="scripture-ja">
+          「あなたがたの心の目がはっきり見えるようになって、<br>
+          神の召しによって与えられる望みがどのようなものか、<br>
+          聖徒の受け継ぐものがどのように栄光に富んだものかを<br>
+          知ることができますように。」
+        </p>
+        <p class="scripture-en">
+          "I pray that the eyes of your heart may be enlightened,<br>
+          so that you will know what is the hope of His calling,<br>
+          what are the riches of the glory of His inheritance in the saints."
+        </p>
+        <span class="scripture-ref">エペソ人への手紙 1:18 &nbsp;·&nbsp; Ephesians 1:18</span>
+      </div>
+
+      <!-- ── BELIEFS ── -->
+      <section class="section-block">
+        <div class="rv">
+          <span class="label-line">What We Believe</span>
+          <span class="section-en">WE<br>BELIEVE</span>
+          <span class="section-ja">私たちが信じること</span>
+        </div>
+        <div class="beliefs-grid rv">
+          <div class="belief-card">
+            <span class="belief-num">01</span>
+            <p class="belief-text">神様は全ての人を愛し、<br>良い計画を持っておられる</p>
+          </div>
+          <div class="belief-card">
+            <span class="belief-num">02</span>
+            <p class="belief-text">人は自分の力だけでは<br>自分を変えられない</p>
+          </div>
+          <div class="belief-card">
+            <span class="belief-num">03</span>
+            <p class="belief-text">イエス・キリストは十字架によって<br>私たちを自由にした</p>
+          </div>
+          <div class="belief-card">
+            <span class="belief-num">04</span>
+            <p class="belief-text">イエスを人生の中心に迎えることで、<br>神様と個人的な関係を持てる</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CULTURE ── -->
+      <section class="section-block" id="culture">
+        <div class="rv">
+          <span class="label-line">Section 08</span>
+          <span class="section-en">HIS CALL<br>CULTURE</span>
+          <span class="section-ja">ヒズコールカルチャー</span>
+        </div>
+        <div class="culture-intro-grid rv">
+          <div class="body-text">
+            <p>私たちが大切にする使命・価値観・習慣です。ここに集うすべての人がこれらの文化を共に生きます。</p>
+          </div>
+          <div class="culture-photo">
+            <img src="images/about_image_08.jpg" alt="カルチャー">
+          </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="culture-tab-head">
+          <button class="ctab-btn active" data-tab="mission">3×3 ミッション</button>
+          <button class="ctab-btn" data-tab="values">4つの価値観</button>
+          <button class="ctab-btn" data-tab="habits">6つの習慣</button>
+        </div>
+
+        <div class="culture-panel active" id="tab-mission">
+          <div class="culture-cards">
+            <div class="ccard"><span class="ccard-num">1</span><span class="ccard-title">神様を愛する</span><p class="ccard-desc">心を尽くして神様を愛し、礼拝することを最優先にします。</p></div>
+            <div class="ccard"><span class="ccard-num">2</span><span class="ccard-title">人を愛する</span><p class="ccard-desc">隣人を自分のように愛し、共に歩むコミュニティを築きます。</p></div>
+            <div class="ccard"><span class="ccard-num">3</span><span class="ccard-title">世界へ伝える</span><p class="ccard-desc">福音を名古屋から日本、そして世界へと届けていきます。</p></div>
+            <div class="ccard"><span class="ccard-num">4</span><span class="ccard-title">育てる</span><p class="ccard-desc">一人ひとりの信仰と賜物が育まれる場所を作ります。</p></div>
+            <div class="ccard"><span class="ccard-num">5</span><span class="ccard-title">つなぐ</span><p class="ccard-desc">世代・国籍・バックグラウンドを超えてつながります。</p></div>
+            <div class="ccard"><span class="ccard-num">6</span><span class="ccard-title">変える</span><p class="ccard-desc">教会から地域、社会を変える力を信じて行動します。</p></div>
+            <div class="ccard"><span class="ccard-num">7</span><span class="ccard-title">解放する</span><p class="ccard-desc">恐れや孤独から解放され、自由に生きられる場所を目指します。</p></div>
+            <div class="ccard"><span class="ccard-num">8</span><span class="ccard-title">祈る</span><p class="ccard-desc">すべての土台として、絶えず祈り続けるコミュニティです。</p></div>
+            <div class="ccard"><span class="ccard-num">9</span><span class="ccard-title">夢を持つ</span><p class="ccard-desc">神様が与えてくださる夢に向かって、共に歩みます。</p></div>
+          </div>
+        </div>
+
+        <div class="culture-panel" id="tab-values">
+          <div class="culture-cards">
+            <div class="ccard"><span class="ccard-num">01</span><span class="ccard-title">Presence</span><p class="ccard-desc">神様の臨在を求め、礼拝の中に生きること。</p></div>
+            <div class="ccard"><span class="ccard-num">02</span><span class="ccard-title">Community</span><p class="ccard-desc">本物のつながりと、家族のような絆を大切にすること。</p></div>
+            <div class="ccard"><span class="ccard-num">03</span><span class="ccard-title">Growth</span><p class="ccard-desc">信仰においても人間としても、成長し続けること。</p></div>
+            <div class="ccard"><span class="ccard-num">04</span><span class="ccard-title">Mission</span><p class="ccard-desc">自分たちの場所を越えて、世界に仕えること。</p></div>
+          </div>
+        </div>
+
+        <div class="culture-panel" id="tab-habits">
+          <div class="culture-cards">
+            <div class="ccard"><span class="ccard-num">1</span><span class="ccard-title">礼拝する</span><p class="ccard-desc">毎週の礼拝を人生の中心に置く習慣。</p></div>
+            <div class="ccard"><span class="ccard-num">2</span><span class="ccard-title">聖書を読む</span><p class="ccard-desc">日々のデボーションで神様の言葉に触れる習慣。</p></div>
+            <div class="ccard"><span class="ccard-num">3</span><span class="ccard-title">祈る</span><p class="ccard-desc">個人でも共同体でも、祈りを絶やさない習慣。</p></div>
+            <div class="ccard"><span class="ccard-num">4</span><span class="ccard-title">つながる</span><p class="ccard-desc">スモールグループや食事を通じてつながる習慣。</p></div>
+            <div class="ccard"><span class="ccard-num">5</span><span class="ccard-title">仕える</span><p class="ccard-desc">教会や地域のために自分の賜物を使う習慣。</p></div>
+            <div class="ccard"><span class="ccard-num">6</span><span class="ccard-title">分かち合う</span><p class="ccard-desc">神様に受けた恵みを、惜しみなく分かち合う習慣。</p></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── CTA ── -->
+      <div class="cta-section rv">
+        <div class="cta-big">COME AS<br>YOU <span>ARE</span></div>
+        <p class="cta-sub">
+          初めての方も久しぶりの方も<br>
+          そのままのあなたでお越しください。<br>
+          私たちはあなたにお会いできることを<br>楽しみにしています。
+        </p>
+        <div class="cta-btns">
+          <a href="index.html#service" class="btn-a">礼拝時間を見る →</a>
+          <a href="index.html#contact" class="btn-b">お問い合わせ</a>
+          <a href="index.html" class="btn-c">↑ トップへ戻る</a>
+        </div>
+      </div>
+
+    </main><!-- /about-main -->
+
+    <!-- SIDE NAV -->
+    <aside class="about-side-nav">
+      <nav class="sidenav-inner">
+        <span class="sidenav-title">チャーチとは</span>
+        <ul class="sidenav-links">
+          <li><a href="#about-intro" data-target="about-intro">ヒズコールチャーチとは</a></li>
+          <li><a href="#everyone-house" data-target="everyone-house">みんなの家に</a></li>
+          <li><a href="#international" data-target="international">世代と国籍を超えて</a></li>
+          <li><a href="#culture" data-target="culture">ヒズコールカルチャー</a></li>
+        </ul>
+        <div class="sidenav-bottom">
+          <p class="sidenav-quote">
+            "I pray that the eyes<br>of your heart may be<br>enlightened…"
+            <span class="sidenav-quote-ref">Eph 1:18</span>
+          </p>
+        </div>
+      </nav>
+    </aside>
+
+  </div><!-- /about-layout -->
+</div><!-- /page-body -->
+
+
+
+<script>
+
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.rv, .rv-l, .rv-r');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+// Side nav active state
+const sections = ['about-intro','everyone-house','international','culture'];
+const navLinks = document.querySelectorAll('.sidenav-links a');
+
+const secObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.sidenav-links a[data-target="${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.35 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) secObs.observe(el);
+});
+
+// Smooth scroll for sidenav links
+navLinks.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('data-target');
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Culture tabs
+const tabBtns = document.querySelectorAll('.ctab-btn');
+const tabPanels = document.querySelectorAll('.culture-panel');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    tabPanels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+<!-- ===== SITE FOOTER ===== -->
+<footer id="site-footer" style="background:#1C1008;color:rgba(255,255,255,.7);padding:64px 0 32px;font-family:'Plus Jakarta Sans','Noto Sans JP',sans-serif;font-size:13px;line-height:1.8;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 clamp(24px,5vw,64px);">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;">
+      <div>
+        <div style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:400;color:#fff;letter-spacing:.04em;margin-bottom:12px;">His Call <em>Church</em></div>
+        <p style="margin-bottom:16px;color:rgba(255,255,255,.6);">ヒズコールチャーチ<br>名古屋・大須<br>そのままのあなたで来てください。</p>
+        <a href="https://www.instagram.com/hiscallchurch/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);text-decoration:none;">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px;">Menu</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:8px;"><a href="index.html" style="color:rgba(255,255,255,.65);text-decoration:none;">ホーム</a></li>
+          <li style="margin-bottom:8px;"><a href="about.html" style="color:rgba(255,255,255,.65);text-decoration:none;">チャーチとは</a></li>
+          <li style="margin-bottom:8px;"><a href="pastor.html" style="color:rgba(255,255,255,.65);text-decoration:none;">牧師紹介</a></li>
+          <li style="margin-bottom:8px;"><a href="giving.html" style="color:rgba(255,255,255,.65);text-decoration:none;">献金 / Giving</a></li>
+          <li style="margin-bottom:8px;"><a href="https://stellular-faloodeh-3b0805.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:#F5A623;text-decoration:none;">おかえりの家 ↗</a></li>
+          <!-- 将来追加: <li style="margin-bottom:8px;"><a href="newvenue.html" style="color:rgba(255,255,255,.65);text-decoration:none;">新会場</a></li> -->
+          <!-- 将来追加: <li style="margin-bottom:8px;"><a href="serving.html" style="color:rgba(255,255,255,.65);text-decoration:none;">Serving</a></li> -->
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px;">Join Us</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:8px;"><a href="index.html#service" style="color:rgba(255,255,255,.65);text-decoration:none;">Sunday Service</a></li>
+          <li style="margin-bottom:8px;"><a href="index.html#service" style="color:rgba(255,255,255,.65);text-decoration:none;">Life Group</a></li>
+          <li style="margin-bottom:8px;"><a href="giving.html" style="color:rgba(255,255,255,.65);text-decoration:none;">献金 / Giving</a></li>
+          <li style="margin-bottom:8px;"><a href="index.html#contact" style="color:rgba(255,255,255,.65);text-decoration:none;">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px;">Info</div>
+        <address style="font-style:normal;color:rgba(255,255,255,.65);line-height:2;">
+          〒460-0011<br>愛知県名古屋市<br>中区大須1丁目7-26<br><br>
+          <a href="tel:052-228-7277" style="color:rgba(255,255,255,.65);text-decoration:none;">052-228-7277</a>
+        </address>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <p style="margin:0;color:rgba(255,255,255,.3);font-size:12px;">© 2025 His Call Church. All rights reserved.</p>
+      <a href="index.html" style="color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;transition:color .3s;">↑ トップへ戻る</a>
+    </div>
+  </div>
+</footer>
+<style>
+#site-footer a:hover{color:#F5A623!important;opacity:1!important;}
+@media(max-width:860px){#site-footer>div>div:first-of-type{grid-template-columns:1fr 1fr!important;}}
+@media(max-width:480px){#site-footer>div>div:first-of-type{grid-template-columns:1fr!important;}}
+</style>
+
+
+
+<script>
+  /* ===== FINAL FIX: MOBILE NAV JS（全ページ共通・最優先） ===== */
+  (function()
+  {
+    var nav = document.getElementById('site-nav');
+    var hbg = document.getElementById('sn-hbg');
+    var links = document.getElementById('sn-links');
+    var closeBtn = document.getElementById('sn-close');
+  
+    if (!nav || !hbg || !links) return;
+  
+    function setScrolled(){
+      nav.classList.toggle('scrolled', window.scrollY > 10 || window.innerWidth <= 860);
+    }
+  
+    setScrolled();
+  
+    window.addEventListener('scroll', setScrolled, { passive: true });
+  
+    window.addEventListener('resize', function(){
+      setScrolled();
+      if (window.innerWidth > 860) closeMenu();
+    }, { passive: true });
+  
+    function openMenu(){
+      links.classList.add('mob-open');
+      hbg.classList.add('mob-open');
+      if (closeBtn) closeBtn.classList.add('mob-open');
+      document.documentElement.classList.add('mob-menu-open');
+      document.body.classList.add('mob-menu-open');
+      hbg.setAttribute('aria-expanded','true');
+    }
+  
+    function closeMenu(){
+      links.classList.remove('mob-open');
+      hbg.classList.remove('mob-open');
+      if (closeBtn) closeBtn.classList.remove('mob-open');
+      document.documentElement.classList.remove('mob-menu-open');
+      document.body.classList.remove('mob-menu-open');
+      hbg.setAttribute('aria-expanded','false');
+    }
+  
+    function toggleMenu(e){
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+  
+      if (links.classList.contains('mob-open')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    }
+  
+    hbg.onclick = toggleMenu;
+  
+    if (closeBtn) {
+      closeBtn.onclick = function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenu();
+      };
+    }
+  
+    links.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', closeMenu);
+    });
+  
+    document.addEventListener('click', function(e){
+      if (!links.classList.contains('mob-open')) return;
+      if (
+        links.contains(e.target) ||
+        hbg.contains(e.target) ||
+        (closeBtn && closeBtn.contains(e.target))
+      ) return;
+  
+      closeMenu();
+    });
+  
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeMenu();
+    });
+  })();
+  /* ===== END FINAL FIX: MOBILE NAV JS ===== */
+  </script>
+  
+
+</body>
+</html>

@@ -1,0 +1,3053 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service &amp; Join | His Call Church</title>
+
+<!--
+  ============================================================
+  SERVICE / JOIN ページ（礼拝・ライフグループ・奉仕）
+  ------------------------------------------------------------
+  ・画像の差し替え：下の <script> 内、TEAMS 配列の各チームの
+    "img" の値（例: "images/worship.jpg"）を、実際の画像パス
+    （WordPressのメディアURLなど）に変更するだけでOKです。
+    画像が見つからない間は、自動的に薄いプレースホルダーが
+    表示されます（壊れたアイコンは出ません）。
+  ・テキストの差し替え：同じく TEAMS 配列内の各項目を編集して
+    ください（short / jp / en / vision など）。
+  ・全てのクラス名には "plugin-" の接頭辞をつけているため、
+    既存のWordPressテーマのCSSと衝突しにくい構成にしています。
+  ============================================================
+-->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Serif+JP:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500&display=swap');
+
+  .plugin-page {
+    --ivory: #F7F4EE;
+    --ivory-deep: #EFE9DC;
+    --paper: #FFFFFF;
+    --ink: #3A332C;
+    --ink-soft: #6B6357;
+    --taupe: #8C8273;
+    --gold: #A9854F;
+    --gold-deep: #8C6C3B;
+    --gold-tint: #FAF4E8;
+    --sage-tint: #F1F0E6;
+    --border: #E5DFD0;
+    --overlay: rgba(40, 35, 28, 0.55);
+
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .plugin-page * { box-sizing: border-box; }
+
+  .plugin-page img { max-width: 100%; display: block; }
+
+  /* ---------- shared type styles ---------- */
+  .plugin-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    color: var(--gold);
+    margin: 0 0 14px;
+    text-transform: uppercase;
+  }
+
+  .plugin-sprig { display: inline-block; width: 22px; height: 22px; vertical-align: -6px; margin-right: 8px; color: var(--gold); }
+
+  /* ---------- sunday service hero ---------- */
+  .svc-hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 96px 24px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .svc-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 5.4vw, 58px);
+    margin: 4px 0 22px;
+    color: var(--ink);
+  }
+
+  .svc-hero-badges {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 0 0 26px;
+  }
+
+  .svc-hero-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    color: var(--gold-deep);
+    background: var(--gold-tint);
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    border-radius: 4px;
+  }
+
+  .svc-hero-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 26px;
+    color: var(--ink);
+  }
+
+  .svc-hero-text {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.95;
+    margin: 0 0 18px;
+  }
+  .svc-hero-text:last-of-type { margin-bottom: 0; }
+
+  .svc-hero-en {
+    font-size: 13px;
+    color: var(--taupe);
+    line-height: 1.85;
+    margin: 0 0 18px;
+  }
+
+  .svc-hero-highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold-deep);
+    margin: 22px 0 0;
+  }
+
+  .svc-hero-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 4 / 3;
+    background-color: var(--ivory-deep);
+    background-size: cover;
+    background-position: center;
+  }
+
+  @media (max-width: 860px) {
+    .svc-hero { grid-template-columns: 1fr; padding: 72px 22px 48px; gap: 32px; }
+    .svc-hero-photo { aspect-ratio: 4 / 3; order: 2; }
+    .svc-hero-content { order: 1; }
+  }
+
+  /* ---------- service cards (3 col) ---------- */
+  .svc-cards-section { max-width: 1180px; margin: 0 auto; padding: 0 24px 24px; }
+
+  .svc-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .svc-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: visible;
+  text-align: center;
+  min-height: 340px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .6s ease, transform .6s ease, box-shadow .35s ease;
+}
+  .svc-card.is-visible { opacity: 1; transform: translateY(0); }
+  .svc-card:hover { box-shadow: 0 14px 32px rgba(58, 51, 44, 0.12); }
+
+  .svc-card-photo {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--ivory-deep);
+    background-size: cover;
+    background-position: center center;
+    border-radius: 4px 4px 0 0;
+    flex: 0 0 auto;
+  }
+
+  .svc-card-icon {
+    position: absolute;
+    left: 50%;
+    bottom: -28px;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    box-shadow: 0 6px 16px rgba(58, 51, 44, 0.08);
+  }
+  .svc-card-icon svg { width: 26px; height: 26px; }
+
+  .svc-card-body {
+    padding: 64px 28px 42px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .svc-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+
+  .svc-card-sub {
+    font-size: 12px;
+    color: var(--taupe);
+    margin: 0 0 14px;
+  }
+
+  .svc-card-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+
+  .svc-card-schedule {
+    font-size: 12px;
+    color: var(--taupe);
+    letter-spacing: 0.02em;
+    margin: 0 0 16px;
+  }
+
+  .svc-card-text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin: 0 0 12px;
+  }
+
+  .svc-card-en {
+    font-size: 11.5px;
+    color: var(--taupe);
+    line-height: 1.8;
+    margin: 0 0 20px;
+  }
+
+  .svc-card-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  .svc-card-buttons .plugin-btn {
+    min-width: 176px;
+    justify-content: center;
+  }
+
+  .svc-btn-en {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--taupe);
+    margin-top: 6px;
+  }
+
+  .plugin-btn-sm { padding: 9px 18px; font-size: 13px; }
+
+  @media (max-width: 860px) {
+    .svc-cards { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- life group / event news feature row ---------- */
+  .svc-feature-section { max-width: 1180px; margin: 0 auto; padding: 24px 24px 24px; }
+
+  .svc-feature-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+  }
+
+  .svc-feature {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    min-height: 320px;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .svc-feature-photo {
+    position: absolute;
+    inset: 0;
+    background-color: var(--ivory-deep);
+    background-size: cover;
+    background-position: center;
+  }
+  .svc-feature-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.55));
+  }
+
+  .svc-feature.svc-feature-plain {
+    background: var(--paper);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 36px 28px;
+  }
+
+  .svc-feature-logo {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--gold-tint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 0 0 18px;
+  }
+  .svc-feature-logo img { width: 60%; height: 60%; object-fit: contain; }
+
+  .svc-feature-content {
+    position: relative;
+    z-index: 1;
+    padding: 28px 30px 30px;
+    color: #FBF8F1;
+  }
+
+  .svc-feature-plain .svc-feature-content { padding: 0; color: var(--ink); }
+
+  .svc-feature .plugin-eyebrow { color: #DEC08A; }
+  .svc-feature-plain .plugin-eyebrow { color: var(--gold); }
+
+  .svc-feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 26px;
+    margin: 0 0 12px;
+  }
+
+  .svc-feature-text {
+    font-size: 13.5px;
+    line-height: 1.85;
+    margin: 0 0 6px;
+    opacity: 0.94;
+  }
+
+  .svc-feature-en {
+    font-size: 11.5px;
+    line-height: 1.8;
+    margin: 0 0 18px;
+    opacity: 0.78;
+  }
+
+  @media (max-width: 860px) {
+    .svc-feature-row { grid-template-columns: 1fr; }
+    .svc-feature { min-height: 260px; }
+  }
+
+  .lg-single-row { grid-template-columns: 1fr; margin-bottom: 24px; }
+
+  /* ---------- life group LINE invitation card ---------- */
+  .lg-invite-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--paper);
+    border: 1px solid #B7D9BE;
+    border-radius: 10px;
+    padding: 26px 30px;
+    margin-bottom: 20px;
+  }
+
+  .lg-invite-icon {
+    flex: 0 0 auto;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--gold-tint);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-deep);
+  }
+  .lg-invite-icon svg { width: 30px; height: 30px; }
+
+  .lg-invite-content { flex: 1 1 auto; min-width: 0; }
+
+  .lg-invite-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .lg-invite-text {
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+
+  .lg-invite-en {
+    font-size: 11.5px;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .lg-line-btn {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background: #06C755;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(6, 199, 85, 0.28);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .lg-line-btn:hover { background: #05B34C; transform: translateY(-1px); }
+
+  .lg-line-btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    color: #06C755;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .lg-line-btn-icon svg { width: 17px; height: 17px; }
+
+  .lg-line-btn-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: 'Noto Serif JP', serif;
+  }
+
+  .lg-line-btn-en {
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    margin-top: 2px;
+  }
+
+  .lg-line-btn-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .lg-line-btn-arrow svg { width: 16px; height: 16px; }
+
+  /* ---------- life group description ---------- */
+  .lg-description {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 8px 16px 4px;
+  }
+
+  .lg-description-ja {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+
+  .lg-description-en {
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .lg-invite-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px;
+    }
+    .lg-line-btn { width: 100%; justify-content: center; }
+    .lg-br-pc { display: none; }
+  }
+
+  /* ---------- church location & contact ---------- */
+  .svc-contact-section { max-width: 1180px; margin: 0 auto; padding: 24px 24px 96px; }
+
+  .svc-contact-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .svc-contact-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px 30px;
+  }
+
+  .svc-contact-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ink);
+    margin: 0 0 20px;
+  }
+  .svc-contact-heading svg { width: 22px; height: 22px; color: var(--gold); flex-shrink: 0; }
+
+  .svc-contact-text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.95;
+    margin: 0 0 16px;
+  }
+
+  .svc-contact-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+
+  .svc-contact-map {
+    margin-top: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .svc-contact-photo {
+    margin-top: 18px;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background-color: var(--ivory-deep);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+
+  .svc-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+  }
+  .svc-map-link:hover { border-color: var(--gold); }
+
+  @media (max-width: 860px) {
+    .svc-contact-row { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- teams section ---------- */
+  .plugin-teams { max-width: 1180px; margin: 0 auto; padding: 40px 24px 96px; }
+
+  .plugin-teams-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+
+  .plugin-teams-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(32px, 4.6vw, 48px);
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  .plugin-teams-sub {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 15px;
+    color: var(--taupe);
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .plugin-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px 22px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 980px) {
+    .plugin-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .plugin-grid { grid-template-columns: 1fr; gap: 22px; }
+  }
+
+  /* ---------- unified team photo sizing ---------- */
+  .plugin-grid .plugin-card {
+    height: 100%;
+  }
+
+  .plugin-grid .plugin-card .plugin-card-photo {
+    aspect-ratio: 4 / 5;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .plugin-grid .plugin-card .plugin-card-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .plugin-grid .plugin-card .plugin-card-photo .plugin-photo-fallback {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* per-team fine-tuning so faces aren't cropped out */
+  .plugin-grid .plugin-card[data-id="worship"] .plugin-card-photo img {
+    object-position: center top;
+  }
+
+  /* ---------- ministry team icon badge (overlaps photo bottom edge) ---------- */
+  .plugin-grid .plugin-card .plugin-card-photo-wrap {
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  .plugin-grid .plugin-card .plugin-card-icon-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    z-index: 2;
+    margin: 0;
+  }
+
+  .plugin-card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #F7F3EB;
+    border: 1px solid #E5DDCF;
+    box-shadow: 0 4px 14px rgba(30, 26, 20, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #A9854F;
+  }
+
+  .plugin-card-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* tighten the gap between photo and title, remove excess top padding */
+  .plugin-grid .plugin-card .plugin-card-body {
+    padding-top: 30px;
+  }
+
+  .plugin-grid .plugin-card .plugin-card-tagline {
+    margin-top: 0;
+  }
+
+  .plugin-grid .plugin-card .plugin-card-en {
+    margin-top: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 23px;
+    letter-spacing: 0.01em;
+  }
+
+  @media (max-width: 560px) {
+    .plugin-card-icon { width: 56px; height: 56px; }
+    .plugin-card-icon svg { width: 24px; height: 24px; }
+    .plugin-grid .plugin-card .plugin-card-body { padding-top: 28px; }
+    .plugin-grid .plugin-card .plugin-card-en { font-size: 22px; }
+  }
+
+  .plugin-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14.5px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+  }
+
+  .plugin-btn-primary {
+    background: var(--gold);
+    color: #FFFDF9;
+    border: 1px solid var(--gold);
+  }
+  .plugin-btn-primary:hover { background: var(--gold-deep); border-color: var(--gold-deep); }
+
+  .plugin-btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .kids-line-btn{
+  background:#06C755 !important;
+  border-color:#06C755 !important;
+  color:#fff !important;
+}
+
+.kids-line-btn:hover{
+  background:#05b44d !important;
+  border-color:#05b44d !important;
+}
+
+.kids-line-btn .svc-btn-en{
+  color:rgba(255,255,255,.85) !important;
+}
+  .plugin-btn-outline:hover { border-color: var(--gold); color: var(--gold-deep); }
+  .girls-line-btn{
+  background:#06C755 !important;
+  border-color:#06C755 !important;
+  color:#fff !important;
+}
+.plugin-map-card{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  text-align:center;
+}
+
+.plugin-map-header h3{
+  margin:0 0 8px;
+}
+
+.plugin-map-header p{
+  font-size:14px;
+  line-height:1.8;
+}
+
+.plugin-map-embed{
+  overflow:hidden;
+  border-radius:16px;
+  border:1px solid rgba(0,0,0,.06);
+}
+
+.plugin-map-address{
+  font-size:14px;
+  line-height:1.8;
+  color:#666;
+}
+
+.girls-line-btn:hover{
+  background:#05b44d !important;
+  border-color:#05b44d !important;
+}
+
+.girls-line-btn .svc-btn-en{
+  color:rgba(255,255,255,.85) !important;
+}
+
+  /* ---------- modal ---------- */
+  .plugin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease;
+    z-index: 999;
+  }
+  .plugin-modal-overlay.is-open { opacity: 1; visibility: visible; }
+
+  .plugin-modal {
+    background: var(--paper);
+    width: 100%;
+    max-width: 680px;
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 6px;
+    position: relative;
+    padding: 38px 34px 40px;
+    transform: translateY(16px);
+    opacity: 0;
+    transition: transform .35s ease, opacity .35s ease;
+    box-shadow: 0 30px 70px rgba(30, 26, 20, 0.3);
+  }
+  .plugin-modal-overlay.is-open .plugin-modal { transform: translateY(0); opacity: 1; }
+
+  .plugin-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color .2s, color .2s;
+  }
+  .plugin-modal-close:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+  .plugin-modal-head {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+
+  .plugin-modal-photo {
+    width: 96px;
+    flex: 0 0 96px;
+    aspect-ratio: 3 / 4;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+    background: var(--ivory-deep);
+  }
+  .plugin-modal-photo img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .plugin-modal-photo .plugin-photo-fallback span { font-size: 9px; }
+
+  .plugin-modal-titles { padding-top: 4px; }
+
+  .plugin-modal-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+
+  .plugin-modal-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 27px;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .plugin-modal-jp {
+    font-size: 13px;
+    color: var(--taupe);
+    margin: 6px 0 0;
+    letter-spacing: 0.04em;
+  }
+
+  .plugin-modal-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 10px;
+  }
+
+  .plugin-modal-section { margin-bottom: 26px; }
+  .plugin-modal-section p { font-size: 14.5px; color: var(--ink); margin: 0 0 12px; line-height: 1.95; }
+  .plugin-modal-section p:last-child { margin-bottom: 0; }
+
+  .plugin-modal-section.is-en p { color: var(--ink-soft); font-family: 'Cormorant Garamond', serif; font-size: 15.5px; line-height: 1.85; }
+
+  .plugin-modal-divider { height: 1px; background: var(--border); margin: 0 0 26px; }
+
+  .plugin-modal-vision {
+    background: var(--gold-tint);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 20px 22px;
+  }
+  .plugin-modal-vision p { font-size: 14px; margin: 0 0 10px; color: var(--ink); }
+  .plugin-modal-vision p:last-child { margin-bottom: 0; color: var(--ink-soft); font-family: 'Cormorant Garamond', serif; font-size: 14.5px; }
+  .plugin-modal-vision .plugin-modal-label { margin-bottom: 12px; }
+
+  @media (max-width: 560px) {
+    .plugin-modal { padding: 30px 22px 32px; }
+    .plugin-modal-head { gap: 16px; }
+    .plugin-modal-photo { width: 76px; flex: 0 0 76px; }
+    .plugin-modal-en { font-size: 23px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plugin-page * { transition: none !important; animation: none !important; }
+    .plugin-card { opacity: 1; transform: none; }
+    .svc-card { opacity: 1; transform: none; }
+  }
+
+  /* ---------- giving / access / contact (added) ---------- */
+  .plugin-info-section { max-width: 1180px; margin: 0 auto; padding: 24px 24px 96px; }
+
+  .plugin-info-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+
+  .plugin-info-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  .plugin-info-sub {
+    font-size: 13.5px;
+    color: var(--taupe);
+    margin: 0;
+  }
+
+  .plugin-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+  }
+
+  .plugin-info-block {
+    padding: 44px 32px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .plugin-info-block:last-child { border-right: none; }
+
+  .plugin-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--gold-tint);
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+  .plugin-info-icon svg { width: 20px; height: 20px; }
+
+  .plugin-info-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin: 0 0 6px;
+  }
+
+  .plugin-info-title-sm {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+
+  .plugin-info-text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    margin: 0 0 10px;
+  }
+
+  .plugin-info-en {
+    font-size: 11.5px;
+    color: var(--taupe);
+    line-height: 1.8;
+    margin: 0 0 18px;
+  }
+
+  .plugin-info-photo {
+    margin-top: 56px;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16 / 6;
+    background-color: var(--ivory-deep);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+
+  @media (max-width: 860px) {
+    .plugin-info-grid { grid-template-columns: 1fr; border-top: none; }
+    .plugin-info-block {
+      border-right: none;
+      border-top: 1px solid var(--border);
+      padding: 36px 8px;
+    }
+    .plugin-info-block:first-child { border-top: none; }
+    .plugin-info-photo { aspect-ratio: 4 / 3; margin-top: 40px; }
+  }
+
+  /* ================================================================
+     Ministry Teams — mobile-only compact list layout (<=768px)
+     PC layout is untouched; these rules only apply at this breakpoint.
+     ================================================================ */
+  @media (max-width: 768px) {
+    .plugin-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .plugin-grid .plugin-card {
+      position: relative;
+      height: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+      gap: 12px;
+      padding: 12px 38px 12px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(30, 26, 20, 0.06);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .plugin-grid .plugin-card:active {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(30, 26, 20, 0.10);
+    }
+
+    /* arrow indicator on the right edge (CSS-only, no markup change) */
+    .plugin-grid .plugin-card::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-top: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    /* photo: fixed square on the left */
+    .plugin-grid .plugin-card .plugin-card-photo-wrap {
+      position: static;
+      flex: 0 0 auto;
+      width: 104px;
+      height: 104px;
+      margin: 0;
+    }
+    .plugin-grid .plugin-card .plugin-card-photo {
+      width: 104px;
+      height: 104px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+    }
+
+    /* icon: moves off the photo, sits inline before the title */
+    .plugin-grid .plugin-card .plugin-card-icon-wrap {
+      position: absolute;
+      left: 128px;
+      top: 12px;
+      transform: none;
+      margin: 0;
+      z-index: 3;
+    }
+    .plugin-grid .plugin-card .plugin-card-icon {
+      width: 38px;
+      height: 38px;
+      box-shadow: none;
+    }
+    .plugin-grid .plugin-card .plugin-card-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* text block */
+    .plugin-grid .plugin-card .plugin-card-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0;
+      display: block;
+      text-align: left;
+    }
+    .plugin-grid .plugin-card .plugin-card-tagline,
+    .plugin-grid .plugin-card .plugin-card-rule,
+    .plugin-grid .plugin-card .plugin-card-link-cta {
+      display: none;
+    }
+    .plugin-grid .plugin-card .plugin-card-en {
+      display: flex;
+      align-items: center;
+      min-height: 38px;
+      padding-left: 46px;
+      margin: 0 0 2px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .plugin-grid .plugin-card .plugin-card-jp {
+      font-size: 12px;
+      color: var(--taupe);
+      margin: 0 0 4px;
+    }
+    .plugin-grid .plugin-card .plugin-card-intro {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+</style>
+<style>
+/* ===== UNIFIED SITE NAV ===== */
+
+/* ── バー本体 ── */
+#site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:9000;
+  height:62px;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:transparent;
+  transition:background .4s ease,box-shadow .4s ease;
+}
+#site-nav.scrolled{
+  background:rgba(254,252,248,.96);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 rgba(28,16,8,.08);
+}
+
+/* ── ロゴ ── */
+.sn-logo{
+  font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:400;
+  color:#fff;text-decoration:none;letter-spacing:.04em;
+  transition:color .3s;
+  position:relative;z-index:9050; /* ナビバー内で前面 */
+}
+#site-nav.scrolled .sn-logo{color:#1C1008;}
+
+/* ================================================================
+   PC (≥861px) : 横並びリスト
+   ================================================================ */
+.sn-links{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:4px;
+}
+.sn-links li{list-style:none;}
+.sn-links a{
+  font-size:12px;font-weight:500;letter-spacing:.06em;
+  color:rgba(255,255,255,.85);text-decoration:none;
+  padding:7px 13px;border-radius:20px;
+  display:inline-block;
+  transition:background .3s,color .3s;
+}
+#site-nav.scrolled .sn-links a{color:#4A3828;}
+.sn-links a:hover,.sn-links a.sn-current{background:rgba(255,255,255,.18);color:#fff;}
+#site-nav.scrolled .sn-links a:hover,
+#site-nav.scrolled .sn-links a.sn-current{background:#F0E8D8;color:#1C1008;}
+
+/* おかえりの家ボタン (PC) */
+.sn-ext{
+  background:#F5A623!important;color:#1C1008!important;
+  font-weight:600!important;padding:8px 18px!important;border-radius:20px!important;
+}
+.sn-ext:hover{background:#FFCC5C!important;transform:scale(1.03);}
+
+/* PC : ハンバーガー・閉じるボタン非表示 */
+.sn-hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.sn-hbg span{width:22px;height:1.5px;background:#fff;display:block;transition:all .4s;}
+#site-nav.scrolled .sn-hbg span{background:#1C1008;}
+.sn-close{display:none;}
+
+/* ================================================================
+   SP (≤860px)
+   ================================================================ */
+@media(max-width:860px){
+
+  /* ── ハンバーガーボタン表示 ── */
+  .sn-hbg{
+    display:flex;
+    position:relative;
+    z-index:9500;
+  }
+
+  /* ── フルスクリーン オーバーレイ ──
+     position:fixed + inset:0 で確実に全画面を覆う
+     z-index をバー(9000)・ハンバーガー(9500) より低い層に置き、
+     閉じるボタン(9600) が常に前面に出るようにする             */
+  .sn-links{
+    position:fixed!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    z-index:9200!important;
+    /* 白〜アイボリー・透け感のある上品な背景 */
+    background:rgba(254,252,248,.97)!important;
+    backdrop-filter:blur(24px)!important;
+    -webkit-backdrop-filter:blur(24px)!important;
+    /* 中央揃え縦並び */
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    padding:96px 40px 72px!important;
+    margin:0!important;
+    overflow:hidden!important;
+    /* 初期：非表示 */
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transform:translateY(10px) scale(.99)!important;
+    transition:opacity .32s ease, visibility .32s ease, transform .32s ease!important;
+  }
+
+  /* 表示時（JSで .mob-open を付与） */
+  .sn-links.mob-open{
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    transform:translateY(0) scale(1)!important;
+  }
+
+  /* ── 各 li ── */
+  .sn-links li{
+    width:100%!important;
+    max-width:300px!important;
+    list-style:none!important;
+    text-align:center!important;
+    margin:0!important;
+    padding:0!important;
+    border:none!important;
+  }
+
+  /* ── 通常リンク ── */
+  .sn-links a{
+    display:block!important;
+    width:100%!important;
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:19px!important;
+    font-weight:500!important;
+    letter-spacing:.02em!important;
+    color:#2C1A0E!important;
+    padding:15px 28px!important;
+    border-radius:16px!important;
+    text-align:center!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+    white-space:nowrap!important;
+    line-height:1.3!important;
+    transition:background .2s ease, color .2s ease, transform .2s ease!important;
+  }
+  .sn-links a:hover{
+    background:rgba(201,168,76,.13)!important;
+    color:#1C1008!important;
+    transform:none!important;
+  }
+
+  /* 現在ページ：薄いベージュ丸み背景 */
+  .sn-links a.sn-current{
+    background:rgba(240,232,216,.72)!important;
+    color:#1C1008!important;
+    font-weight:600!important;
+  }
+  .sn-links a.sn-current:hover{
+    background:rgba(240,232,216,.9)!important;
+  }
+
+  /* ── おかえりの家（最後の li）：セパレーターつき大ボタン ── */
+  .sn-links li:last-child{
+    width:100%!important;
+    max-width:260px!important;
+    margin-top:28px!important;
+    padding-top:28px!important;
+    border-top:1px solid rgba(28,16,8,.09)!important;
+  }
+  .sn-links li:last-child a,
+  .sn-links a.sn-ext{
+    display:block!important;
+    background:linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%)!important;
+    color:#1C1008!important;
+    font-weight:700!important;
+    font-size:16px!important;
+    padding:17px 32px!important;
+    border-radius:40px!important;
+    box-shadow:0 8px 28px rgba(245,166,35,.4)!important;
+    letter-spacing:.05em!important;
+    white-space:nowrap!important;
+    transition:transform .25s ease, box-shadow .25s ease!important;
+  }
+  .sn-links li:last-child a:hover,
+  .sn-links a.sn-ext:hover{
+    background:linear-gradient(135deg,#FFCC5C 0%,#F5A623 100%)!important;
+    transform:translateY(-2px)!important;
+    box-shadow:0 14px 36px rgba(245,166,35,.55)!important;
+  }
+
+  /* ── 閉じるボタン（メニュー外・固定） ── */
+  .sn-close{
+    display:none;               /* 初期は非表示、.mob-open で flex に */
+    position:fixed;
+    top:12px; right:14px;
+    z-index:9600;               /* すべての要素より前面 */
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1.5px solid rgba(28,16,8,.12);
+    background:rgba(254,252,248,.95);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    cursor:pointer;
+    padding:0;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 16px rgba(28,16,8,.12);
+    transition:background .2s, transform .2s;
+  }
+  .sn-close.mob-open{ display:flex; }
+  .sn-close:hover{
+    background:rgba(224,210,188,.97);
+    transform:scale(1.08);
+  }
+  .sn-close svg{
+    width:16px; height:16px;
+    stroke:#4A3828; stroke-width:2.4;
+    stroke-linecap:round; fill:none;
+    pointer-events:none;
+  }
+
+  /* ── スクロールロック ── */
+  body.mob-menu-open{
+    overflow:hidden!important;
+    touch-action:none!important;
+  }
+
+  /* scrolled 時のPC色指定をSPで上書き */
+  #site-nav.scrolled .sn-links a{ color:#2C1A0E!important; }
+}
+/* ===== END UNIFIED SITE NAV ===== */
+
+/* ===== FINAL FIX: MOBILE NAV OVERLAY（全ページ共通・最優先） ===== */
+@media (max-width: 860px) {
+  html.mob-menu-open,
+  body.mob-menu-open {
+    overflow: hidden !important;
+    height: 100% !important;
+    touch-action: none !important;
+  }
+
+  #site-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 99990 !important;
+    height: 62px !important;
+    background: rgba(254,252,248,.96) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    box-shadow: 0 1px 0 rgba(28,16,8,.08) !important;
+  }
+
+  #site-nav .sn-logo {
+    color: #1C1008 !important;
+    position: relative !important;
+    z-index: 100002 !important;
+  }
+
+  #site-nav .sn-hbg {
+    display: flex !important;
+    position: relative !important;
+    z-index: 100003 !important;
+  }
+  #site-nav .sn-hbg span { background: #1C1008 !important; }
+  body.mob-menu-open #site-nav .sn-hbg { opacity: 0 !important; pointer-events: none !important; }
+
+  #site-nav .sn-links {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 100000 !important;
+    margin: 0 !important;
+    padding: 104px 30px 64px !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    background: linear-gradient(180deg, rgba(254,252,248,.985) 0%, rgba(246,239,226,.985) 100%) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(8px) !important;
+    transition: opacity .25s ease, visibility .25s ease, transform .25s ease !important;
+    overflow: hidden !important;
+  }
+
+  #site-nav .sn-links.mob-open,
+  body.mob-menu-open #site-nav .sn-links {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  #site-nav .sn-links li {
+    width: min(100%, 310px) !important;
+    max-width: 310px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    list-style: none !important;
+    text-align: center !important;
+  }
+
+  #site-nav .sn-links a {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 22px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #1C1008 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .02em !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  #site-nav .sn-links a.sn-current {
+    background: rgba(240,232,216,.88) !important;
+    padding: 18px 24px !important;
+  }
+
+  #site-nav .sn-links li:last-child {
+    width: min(100%, 310px) !important;
+    max-width: 310px !important;
+    margin-top: 16px !important;
+    padding-top: 26px !important;
+    border-top: 1px solid rgba(28,16,8,.10) !important;
+  }
+  #site-nav .sn-links a.sn-ext,
+  #site-nav .sn-links li:last-child a {
+    background: linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%) !important;
+    color: #1C1008 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    padding: 18px 26px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 16px 36px rgba(245,166,35,.30) !important;
+  }
+
+  .sn-close {
+    display: none !important;
+    position: fixed !important;
+    top: 18px !important;
+    right: 18px !important;
+    z-index: 100005 !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(28,16,8,.14) !important;
+    background: rgba(254,252,248,.98) !important;
+    box-shadow: 0 8px 28px rgba(28,16,8,.12) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .sn-close.mob-open,
+  body.mob-menu-open .sn-close { display: flex !important; }
+  .sn-close svg { width: 20px !important; height: 20px !important; stroke: #2C1A0E !important; }
+}
+@media (min-width: 861px) {
+  .sn-close { display: none !important; }
+}
+/* ===== END FINAL FIX: MOBILE NAV OVERLAY ===== */
+
+/* ===== CHATGPT FIX: LEFT SLIDE DRAWER MENU - COMPACT JP/EN ===== */
+@media(min-width:861px){
+  .sn-links .sn-en{display:none!important;}
+  .sn-links .sn-ja{display:inline!important;}
+}
+
+@media(max-width:860px){
+  #site-nav{
+    z-index:9000!important;
+  }
+
+  #site-nav .sn-logo{
+    z-index:9050!important;
+  }
+
+  .sn-links{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:auto!important;
+    bottom:auto!important;
+    inset:auto!important;
+    width:min(78vw,330px)!important;
+    max-width:min(78vw,330px)!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    z-index:9300!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+
+    padding:86px 22px 24px!important;
+    margin:0!important;
+    overflow-y:auto!important;
+
+    background:linear-gradient(180deg,rgba(254,252,248,.985),rgba(255,248,238,.975))!important;
+    backdrop-filter:blur(18px)!important;
+    -webkit-backdrop-filter:blur(18px)!important;
+    border-right:1px solid rgba(28,16,8,.08)!important;
+    box-shadow:0 0 0 100vmax rgba(28,16,8,.58), 18px 0 42px rgba(28,16,8,.18)!important;
+
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:none!important;
+    transform:translateX(-105%)!important;
+    transition:transform .38s cubic-bezier(.22,.68,0,1), box-shadow .38s ease!important;
+  }
+
+  .sn-links.mob-open{
+    pointer-events:auto!important;
+    transform:translateX(0)!important;
+  }
+
+  .sn-links li{
+    width:100%!important;
+    max-width:none!important;
+    text-align:left!important;
+    border-bottom:1px solid rgba(74,56,40,.12)!important;
+  }
+
+  .sn-links a{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-height:58px!important;
+    padding:9px 4px!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:#2C1A0E!important;
+    text-align:left!important;
+    text-decoration:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+    box-shadow:none!important;
+  }
+
+  .sn-links .sn-ja{
+    display:block!important;
+    font-family:'Noto Sans JP','Plus Jakarta Sans',sans-serif!important;
+    font-size:17px!important;
+    font-weight:400!important;
+    letter-spacing:.045em!important;
+    line-height:1.22!important;
+    color:#2C1A0E!important;
+  }
+
+  .sn-links .sn-en{
+    display:block!important;
+    margin-top:3px!important;
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:9.5px!important;
+    font-weight:600!important;
+    letter-spacing:.18em!important;
+    line-height:1!important;
+    color:#9A6A28!important;
+  }
+
+  .sn-links a.sn-current{
+    background:linear-gradient(90deg,rgba(240,232,216,.82),rgba(240,232,216,0))!important;
+    padding-left:13px!important;
+    border-radius:14px!important;
+  }
+  .sn-links a.sn-current .sn-ja{
+    font-weight:600!important;
+    color:#1C1008!important;
+  }
+
+  .sn-links li:last-child{
+    border-bottom:none!important;
+    border-top:1px solid rgba(74,56,40,.13)!important;
+    margin-top:16px!important;
+    padding-top:18px!important;
+    max-width:none!important;
+  }
+
+  .sn-links li:last-child a,
+  .sn-links a.sn-ext{
+    align-items:center!important;
+    text-align:center!important;
+    min-height:58px!important;
+    background:linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%)!important;
+    color:#1C1008!important;
+    border-radius:999px!important;
+    padding:11px 20px!important;
+    box-shadow:0 10px 26px rgba(245,166,35,.26)!important;
+  }
+  .sn-links a.sn-ext .sn-ja{
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:15px!important;
+    font-weight:800!important;
+    letter-spacing:.04em!important;
+  }
+  .sn-links a.sn-ext .sn-en{
+    color:#4A3828!important;
+    font-size:9px!important;
+    letter-spacing:.22em!important;
+  }
+
+  .sn-close{
+    top:18px!important;
+    left:18px!important;
+    right:auto!important;
+    z-index:9600!important;
+    background:rgba(254,252,248,.96)!important;
+  }
+
+  .sn-hbg.mob-open{
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+
+  body.mob-menu-open{
+    overflow:hidden!important;
+  }
+}
+/* ===== END CHATGPT FIX: LEFT SLIDE DRAWER MENU - COMPACT JP/EN ===== */
+
+/* ── NEW バッジ（SNSナビ項目用） ── */
+.sn-badge{
+  display:inline-block;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:#fff;
+  background:#F5A623;
+  padding:2px 6px 1px;
+  border-radius:10px;
+  margin-left:5px;
+  vertical-align:top;
+  position:relative;
+  top:-4px;
+  line-height:1.4;
+}
+@media(max-width:860px){
+  .sn-badge{ top:-1px; }
+}
+
+
+
+/* ===== plugin.html 専用: 最初から白背景ナビ ===== */
+#site-nav{
+  background:rgba(254,252,248,.96)!important;
+  backdrop-filter:blur(16px)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  box-shadow:0 1px 0 rgba(28,16,8,.08)!important;
+}
+#site-nav .sn-logo{color:#1C1008!important;}
+#site-nav .sn-links a{color:#4A3828!important;}
+#site-nav .sn-links a:hover,
+#site-nav .sn-links a.sn-current{background:#F0E8D8!important;color:#1C1008!important;}
+#site-nav .sn-hbg span{background:#1C1008!important;}
+
+
+
+
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #b89a5c;
+  --gold-light: #d4b87a;
+  --gold-pale: #f5efd8;
+  --white: #ffffff;
+  --off-white: #faf9f6;
+  --text-dark: #1a1814;
+  --text-mid: #4a453c;
+  --text-muted: #7a7570;
+  --border: #e0d9cc;
+  --card-bg: #f8f5ee;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text-dark);
+  background: var(--off-white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== HERO ===== */
+.hcc-pastor-hero {
+  width: 100%;
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+.hcc-pastor-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.7;
+  display: block;
+}
+.hcc-pastor-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10,9,7,0.2) 0%, rgba(10,9,7,0.65) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 2.8rem 3.5rem;
+}
+.hcc-pastor-hero-label span {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 0.45rem;
+}
+.hcc-pastor-hero-label h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  font-style: italic;
+}
+
+/* ===== PAGE WRAPPER ===== */
+.hcc-page-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: 0;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  align-items: start;
+}
+
+/* ===== MAIN ===== */
+.hcc-pastor-main {
+  padding: 2.8rem 2.5rem 3rem 0;
+  min-width: 0;
+}
+
+/* ===== PASTOR SECTION ===== */
+.hcc-pastor-section { margin-bottom: 0; }
+
+/* 2-row layout per pastor */
+.hcc-pastor-block {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "photo ja"
+    "en    en";
+  gap: 0;
+}
+
+.hcc-pastor-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ===== PHOTO CARD ===== */
+.hcc-pastor-photo-card {
+  grid-area: photo;
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  background: #111;
+}
+.hcc-pastor-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22,1,0.36,1);
+}
+.hcc-pastor-photo-card:hover img {
+  transform: scale(1.04);
+}
+.hcc-pastor-photo-card {
+  transition: box-shadow 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+.hcc-pastor-photo-card:hover {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+.hcc-pastor-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5,4,3,0.94) 0%,
+    rgba(5,4,3,0.6) 38%,
+    rgba(5,4,3,0.08) 65%,
+    transparent 100%
+  );
+}
+.hcc-pastor-photo-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 1.8rem 1.8rem;
+  color: var(--white);
+  transform: translateY(10px);
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1) 0.35s,
+              transform 0.7s cubic-bezier(0.22,1,0.36,1) 0.35s;
+}
+.hcc-pastor-photo-card.hcc-revealed .hcc-pastor-photo-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+.hcc-pastor-photo-info::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 1rem;
+  opacity: 0;
+}
+.hcc-pastor-photo-card.hcc-revealed .hcc-pastor-photo-info::before {
+  animation: hcc-gold-line 0.7s cubic-bezier(0.22,1,0.36,1) 0.6s forwards;
+}
+.hcc-pastor-photo-church {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(212,184,122,0.85);
+  margin-bottom: 0.25rem;
+}
+.hcc-pastor-photo-church em {
+  color: var(--gold-light);
+  font-style: normal;
+}
+.hcc-pastor-photo-role {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 0.55rem;
+}
+.hcc-pastor-photo-name-ja {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 0.3rem;
+}
+.hcc-pastor-photo-name-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 1rem;
+}
+.hcc-pastor-photo-sns {
+  display: flex;
+  gap: 0.5rem;
+}
+.hcc-pastor-photo-sns a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 50%;
+  color: var(--white);
+  text-decoration: none;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.hcc-pastor-photo-sns a:hover {
+  border-color: var(--gold-light);
+  background: rgba(184,154,92,0.18);
+  transform: scale(1.15);
+}
+.hcc-pastor-photo-sns svg {
+  width: 13px; height: 13px;
+  fill: currentColor;
+}
+
+/* ===== JA COLUMN (top-right) ===== */
+.hcc-pastor-ja {
+  grid-area: ja;
+  padding: 2rem 2rem 2rem 2.2rem;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+/* ===== EN ROW (full-width bottom) ===== */
+.hcc-pastor-en {
+  grid-area: en;
+  background: var(--card-bg);
+  padding: 1.8rem 2.2rem;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  column-count: 2;
+  column-gap: 3rem;
+  column-rule: 1px solid var(--border);
+}
+
+/* En label */
+.hcc-pastor-en-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  column-span: all;
+}
+
+.hcc-pastor-ja p,
+.hcc-pastor-en p {
+  font-size: 0.83rem;
+  line-height: 1.9;
+  color: var(--text-mid);
+  margin-bottom: 0.85em;
+}
+.hcc-pastor-ja p:last-child,
+.hcc-pastor-en p:last-child { margin-bottom: 0; }
+.hcc-pastor-en p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.92rem;
+  line-height: 1.78;
+}
+.hcc-pastor-en em {
+  font-style: italic;
+  color: var(--text-dark);
+}
+
+/* ===== SIDE NAV ===== */
+.hcc-side-nav {
+  padding: 2.8rem 0 2.8rem 2.5rem;
+  position: sticky;
+  top: 2rem;
+}
+.hcc-side-nav-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.1rem;
+}
+.hcc-side-nav ul {
+  list-style: none;
+  border-left: 1px solid var(--border);
+}
+.hcc-side-nav li a {
+  display: block;
+  padding: 0.48rem 0 0.48rem 1.1rem;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.5;
+  transition: color 0.25s, border-color 0.25s, padding-left 0.25s;
+}
+.hcc-side-nav li a:hover {
+  color: var(--text-dark);
+  border-left-color: var(--border);
+  padding-left: 1.5rem;
+}
+.hcc-side-nav li.active a {
+  color: var(--gold);
+  border-left-color: var(--gold);
+  font-weight: 500;
+  padding-left: 1.5rem;
+}
+
+/* ===== BOTTOM CTA ===== */
+.hcc-pastor-cta {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.hcc-pastor-cta-inner { max-width: 1220px; margin: 0 auto; }
+.hcc-pastor-cta-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.hcc-pastor-cta-rule::before,
+.hcc-pastor-cta-rule::after {
+  content: '';
+  flex: 1;
+  max-width: 70px;
+  height: 1px;
+  background: var(--gold);
+}
+.hcc-pastor-cta h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text-dark);
+  font-style: italic;
+}
+.hcc-pastor-cta p {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  margin: 1rem 0 2rem;
+  line-height: 1.9;
+}
+.hcc-pastor-cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.hcc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: var(--gold);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  font-family: 'Noto Sans JP', sans-serif;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s, transform 0.2s;
+}
+.hcc-btn-primary::after,
+.hcc-btn-outline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.12);
+  transform: translateX(-110%) skewX(-12deg);
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.hcc-btn-primary:hover::after,
+.hcc-btn-outline:hover::after {
+  transform: translateX(110%) skewX(-12deg);
+}
+.hcc-btn-primary:hover { background: #a0885a; transform: translateY(-2px); }
+.hcc-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  font-family: 'Noto Sans JP', sans-serif;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s, transform 0.2s;
+}
+.hcc-btn-outline:hover { background: var(--gold-pale); transform: translateY(-2px); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes hcc-hero-ken-burns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+@keyframes hcc-hero-label-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes hcc-gold-line {
+  from { width: 0; opacity: 0; }
+  to   { width: 40px; opacity: 1; }
+}
+
+.hcc-pastor-hero img {
+  animation: hcc-hero-ken-burns 12s ease-out forwards;
+  transform-origin: center center;
+}
+.hcc-pastor-hero-label span {
+  opacity: 0;
+  animation: hcc-hero-label-in 0.9s cubic-bezier(0.22,1,0.36,1) 0.4s forwards;
+}
+.hcc-pastor-hero-label h1 {
+  opacity: 0;
+  animation: hcc-hero-label-in 1s cubic-bezier(0.22,1,0.36,1) 0.7s forwards;
+}
+
+/* scroll reveal base */
+.hcc-pastor-photo-card,
+.hcc-pastor-ja,
+.hcc-pastor-en,
+.hcc-pastor-divider,
+.hcc-pastor-cta {
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+              transform 0.85s cubic-bezier(0.22,1,0.36,1);
+}
+.hcc-pastor-photo-card { transform: translateY(24px); }
+.hcc-pastor-ja        { transform: translateY(24px); transition-delay: 0.1s; }
+.hcc-pastor-en        { transform: translateY(20px); transition-delay: 0.18s; }
+.hcc-pastor-divider   { transform: scaleX(0); transform-origin: left; }
+.hcc-pastor-cta       { transform: translateY(16px); }
+
+.hcc-pastor-photo-card.hcc-revealed,
+.hcc-pastor-ja.hcc-revealed,
+.hcc-pastor-en.hcc-revealed,
+.hcc-pastor-cta.hcc-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hcc-pastor-divider.hcc-revealed {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* paragraph stagger */
+.hcc-pastor-ja p,
+.hcc-pastor-en p {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1),
+              transform 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+.hcc-pastor-ja.hcc-revealed p:nth-child(1),
+.hcc-pastor-en.hcc-revealed p:nth-child(1) { opacity:1; transform:none; transition-delay:0.05s; }
+.hcc-pastor-ja.hcc-revealed p:nth-child(2),
+.hcc-pastor-en.hcc-revealed p:nth-child(2) { opacity:1; transform:none; transition-delay:0.12s; }
+.hcc-pastor-ja.hcc-revealed p:nth-child(3),
+.hcc-pastor-en.hcc-revealed p:nth-child(3) { opacity:1; transform:none; transition-delay:0.19s; }
+.hcc-pastor-ja.hcc-revealed p:nth-child(4),
+.hcc-pastor-en.hcc-revealed p:nth-child(4) { opacity:1; transform:none; transition-delay:0.26s; }
+.hcc-pastor-ja.hcc-revealed p:nth-child(5),
+.hcc-pastor-en.hcc-revealed p:nth-child(5) { opacity:1; transform:none; transition-delay:0.33s; }
+.hcc-pastor-ja.hcc-revealed p:nth-child(6),
+.hcc-pastor-en.hcc-revealed p:nth-child(6) { opacity:1; transform:none; transition-delay:0.40s; }
+
+/* ===== REVERSED BLOCK (Yumi - PC only) ===== */
+.hcc-pastor-block--reverse {
+  grid-template-columns: 1fr 420px;
+  grid-template-areas:
+    "ja photo"
+    "en en";
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1060px) {
+  .hcc-page-wrapper {
+    grid-template-columns: 1fr 190px;
+    padding: 0 1.5rem;
+  }
+  .hcc-pastor-block {
+    grid-template-columns: 360px 1fr;
+  }
+  .hcc-pastor-block--reverse {
+    grid-template-columns: 1fr 360px;
+  }
+  .hcc-pastor-photo-card { height: 440px; }
+}
+
+@media (max-width: 840px) {
+  .hcc-page-wrapper {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+  .hcc-pastor-main { padding: 2rem 0; }
+  .hcc-side-nav {
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .hcc-side-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    border-left: none;
+  }
+  .hcc-side-nav li a {
+    border: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    padding: 0.35rem 0.75rem;
+    margin-left: 0;
+  }
+  .hcc-side-nav li.active a {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+    padding-left: 0.75rem;
+  }
+  /* SP: single column */
+  .hcc-pastor-block,
+  .hcc-pastor-block--reverse {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "ja"
+      "en";
+  }
+  .hcc-pastor-photo-card { height: 72vw; max-height: 380px; }
+  .hcc-pastor-ja {
+    padding: 1.4rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hcc-pastor-en {
+    padding: 1.4rem 1rem;
+    column-count: 1;
+  }
+  .hcc-pastor-en p { font-size: 0.88rem; line-height: 1.72; }
+  .hcc-pastor-divider { margin: 1.8rem 0; }
+  .hcc-pastor-hero { height: 240px; }
+  .hcc-pastor-hero-label h1 { font-size: 1.9rem; }
+  .hcc-pastor-hero-overlay { padding: 2rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hcc-pastor-photo-card,
+  .hcc-pastor-ja, .hcc-pastor-en,
+  .hcc-pastor-divider, .hcc-pastor-cta,
+  .hcc-pastor-photo-info,
+  .hcc-pastor-hero-label span,
+  .hcc-pastor-hero-label h1,
+  .hcc-pastor-ja p, .hcc-pastor-en p {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+</style>
+
+</head>
+<body>
+<!-- ===== SITE NAVIGATION ===== -->
+<nav id="site-nav">
+  <a href="index.html" class="sn-logo">His Call Church</a>
+  <ul class="sn-links" id="sn-links">
+    <li><a href="index.html"><span class="sn-ja">ホーム</span><span class="sn-en">HOME</span></a></li>
+    <li><a href="about.html"><span class="sn-ja">チャーチとは</span><span class="sn-en">ABOUT US</span></a></li>
+    <li><a href="pastor.html"><span class="sn-ja">牧師紹介</span><span class="sn-en">OUR PASTOR</span></a></li>
+    <li><a href="giving.html"><span class="sn-ja">献金 / Giving</span><span class="sn-en">GIVING</span></a></li>
+    <li><a href="news-events.html"><span class="sn-ja">イベント・お知らせ</span><span class="sn-badge">NEW</span><span class="sn-en">EVENTS</span></a></li>
+    <li><a href="ministry.html" class="sn-current"><span class="sn-ja">ミニストリー</span><span class="sn-en">MINISTRIES</span></a></li>
+    <li><a href="sns.html"><span class="sn-ja">SNS</span><span class="sn-en">SNS</span></a></li>
+    <li><a href="index.html#contact"><span class="sn-ja">お問い合わせ</span><span class="sn-en">CONTACT</span></a></li>
+    <li><a href="https://stellular-faloodeh-3b0805.netlify.app/" target="_blank" rel="noopener noreferrer" class="sn-ext"><span class="sn-ja">おかえりの家 ↗</span><span class="sn-en">OKAERI NO IE</span></a></li>
+  </ul>
+  <button class="sn-hbg" id="sn-hbg" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+</nav>
+<!-- モバイル閉じるボタン（PC表示では display:none） -->
+<button class="sn-close" id="sn-close" aria-label="メニューを閉じる">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+</button>
+<!-- ===== END SITE NAVIGATION ===== -->
+
+
+
+<div class="plugin-page">
+
+  <!-- ============ SUNDAY SERVICE HERO ============ -->
+  <section class="svc-hero" id="sunday-service">
+    <div class="svc-hero-content">
+      <p class="plugin-eyebrow">Sunday Service</p>
+      <h1 class="svc-hero-title">礼拝</h1>
+      <div class="svc-hero-badges">
+        <span class="svc-hero-tag">日曜日メインサービス</span>
+        <span class="svc-hero-time">10:30 - 12:00</span>
+      </div>
+      <p class="svc-hero-text">
+        教会は赤ちゃんからお年寄りまで、また国籍を超えて集まり、イエス様を礼拝しています。
+      </p>
+      <p class="svc-hero-text">
+        礼拝では神様を賛美して歌い、聖書という神様からのラブレターから神様の愛が語られ、その約束を受け取る時間です。
+      </p>
+      <p class="svc-hero-en">
+        Our Sunday service is a place where people of all ages and backgrounds gather to worship Jesus.
+        Through worship, prayer, and the message from the Bible, we receive God&rsquo;s love and His promises.
+      </p>
+      <p class="svc-hero-highlight">初めての方も大歓迎です。</p>
+    </div>
+    <div class="svc-hero-photo" style="background-image: url('images/sunday-service-hero.jpg');">
+      <div class="plugin-photo-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="22"><path d="M12 21V8M12 8C12 8 6 8 6 3C10.5 3 12 6 12 8ZM12 8C12 8 18 8 18 3C13.5 3 12 6 12 8Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Photo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE CARDS (Kids Church / Prayer Meeting / Girls Night) ============ -->
+  <section class="svc-cards-section">
+    <div class="svc-cards">
+
+      <!-- Kids Church -->
+      <div class="svc-card">
+        <div class="svc-card-photo" style="background-image: url('images/kids-church.jpg');">
+          <div class="plugin-photo-fallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="20" height="20"><path d="M12 21V8M12 8C12 8 6 8 6 3C10.5 3 12 6 12 8ZM12 8C12 8 18 8 18 3C13.5 3 12 6 12 8Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            
+          </div>
+          <span class="svc-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3.5 2.2-6 5-6s5 2.5 5 6" stroke-linecap="round"/><path d="M11 20c0-3.5 2.2-6 5-6s5 2.5 5 6" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <div class="svc-card-body">
+          <h3 class="svc-card-title">キッズチャーチ</h3>
+          <p class="svc-card-sub">Kids Church</p>
+          <p class="svc-card-time">10:30 - 13:00</p>
+          <p class="svc-card-schedule">毎週日曜日 / Every Sunday</p>
+          <p class="svc-card-text">
+            聖書のお話や賛美、ゲームや工作などを通して、子どもたちが神様の愛を楽しく学ぶ時間です。
+          </p>
+          <p class="svc-card-en">
+            A fun and safe time where children learn about God&rsquo;s love through Bible stories, worship, games, and crafts.
+          </p>
+          <div class="svc-card-buttons">
+           <a href="https://lin.ee/kRaaZmL"class="plugin-btn plugin-btn-primary plugin-btn-sm kids-line-btn"target="_blank"rel="noopener noreferrer">Kids Church<BR>公式LINEへ<span aria-hidden="true">→</span><span class="svc-btn-en">Official LINE</span>
+</a>
+            <a href="news-events.html#kids-camp" class="plugin-btn plugin-btn-primary plugin-btn-sm">キッズキャンプ <span aria-hidden="true">→</span><span class="svc-btn-en">Kids Camp</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prayer Meeting -->
+      <div class="svc-card">
+        <div class="svc-card-photo" style="background-image: url('images/prayer-meeting.jpg');">
+          <div class="plugin-photo-fallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="20" height="20"><path d="M12 21V8M12 8C12 8 6 8 6 3C10.5 3 12 6 12 8ZM12 8C12 8 18 8 18 3C13.5 3 12 6 12 8Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="svc-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v15M9 6c0 3 1 5 3 6M15 6c0 3-1 5-3 6M7 9c0 4 2 7 5 8M17 9c0 4-2 7-5 8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="svc-card-body">
+          <h3 class="svc-card-title">祈り会</h3>
+          <p class="svc-card-sub">Prayer Meeting</p>
+          <p class="svc-card-time">19:30 - 21:00</p>
+          <p class="svc-card-schedule">毎月第三水曜日 / Every third Wednesday</p>
+          <p class="svc-card-text">
+            賛美やメッセージ、祈りを通して、神さまと出会い、励まされる時間です。どなたでも歓迎します。
+          </p>
+          <p class="svc-card-en">
+            A time to encounter God and be encouraged through worship, a short message, and prayer. Everyone is welcome.
+          </p>
+          <div class="svc-card-buttons">
+            <a href="news-events.html#prayer-meeting" class="plugin-btn plugin-btn-outline plugin-btn-sm">詳細を見る <span aria-hidden="true">→</span><span class="svc-btn-en">Learn More</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Girls Night -->
+      <div class="svc-card">
+        <div class="svc-card-photo" style="background-image: url('images/girls-night-day.jpg');">
+          <div class="plugin-photo-fallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="20" height="20"><path d="M12 21V8M12 8C12 8 6 8 6 3C10.5 3 12 6 12 8ZM12 8C12 8 18 8 18 3C13.5 3 12 6 12 8Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          </div>
+          <span class="svc-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="7" r="3.4"/><path d="M5 20c0-4.5 3-7.5 7-7.5s7 3 7 7.5" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <div class="svc-card-body">
+          <h3 class="svc-card-title">ガールズナイト</h3>
+          <p class="svc-card-sub">Girls Night &middot; 女性のみ / Women only</p>
+          <p class="svc-card-time">情報はオープンチャットにて更新</p>
+          <p class="svc-card-schedule">3ヶ月に一回 日曜日 / Once every three months on Sunday</p>
+          <p class="svc-card-text">
+            女性同士でつながり、励まし合う特別な時間。季節ごとのイベントも開催しています。
+          </p>
+          <p class="svc-card-en">
+            A special gathering for women to connect, share, and encourage one another. Seasonal events are also held.
+          </p>
+          <div class="svc-card-buttons">
+            <a href="https://line.me/ti/g2/L787w2YdnQC_-RL9PhWp5O4pkiAmhqcL31PM3g?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" class="plugin-btn plugin-btn-primary plugin-btn-sm girls-line-btn" target="_blank" rel="noopener noreferrer">Girls Night<BR>オープンチャットへ <span aria-hidden="true">→</span><span class="svc-btn-en">Open Chat</span></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ LIFE GROUP ============ -->
+  <section class="svc-feature-section">
+    <div class="svc-feature-row lg-single-row">
+
+      <!-- Life Group -->
+      <div class="svc-feature" id="life-group">
+        <div class="svc-feature-photo" style="background-image: url('images/life-group-feature.jpg');"></div>
+        <div class="svc-feature-content">
+          <p class="plugin-eyebrow">Life Group</p>
+          <h3 class="svc-feature-title">ライフグループ <span style="opacity:.8; font-size: 16px;">/ Life Group</span></h3>
+          <p class="svc-feature-text">
+            隔週でカフェやZoomに集まり、聖書を読みながら、日々のことや人生を分かち合い、共に祈る時間を過ごしています。どなたでも歓迎です。気軽にご参加ください。
+          </p>
+          <p class="svc-feature-en">
+            We gather every other week at caf&eacute;s or on Zoom to read the Bible, share about life, and pray together. Everyone is welcome. Please feel free to join us.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Life Group LINE Invitation -->
+    <div class="lg-invite-card">
+      <div class="lg-invite-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21c-4.5-3-8-6.2-8-10.2C4 6.9 6.9 4 10.4 4c1.5 0 2.9.7 3.6 1.9C14.7 4.7 16.1 4 17.6 4 21.1 4 24 6.9 24 10.8c0 4-3.5 7.2-8 10.2z" transform="translate(-3,0) scale(0.85)" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="lg-invite-content">
+        <h3 class="lg-invite-title">ライフグループに参加してみませんか？</h3>
+        <p class="lg-invite-text">ライフグループは、信仰を分かち合い、祈り合い、励まし合う場です。<br class="lg-br-pc">人生の喜びや悩みを共にし、共に成長していくことを目的としています。</p>
+        <p class="lg-invite-en">Feel free to visit or join anytime! Contact us on LINE.</p>
+      </div>
+      <a href="#" class="lg-line-btn">
+        <span class="lg-line-btn-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.68 2 11.2c0 4.05 3.58 7.44 8.42 8.08.33.07.77.22.88.5.1.26.07.66.03.92l-.14.86c-.04.26-.2 1 .88.55 1.08-.46 5.82-3.43 7.94-5.87C21.36 14.6 22 13 22 11.2 22 6.68 17.52 3 12 3z" fill="currentColor"/></svg>
+        </span>
+        <span class="lg-line-btn-text">
+          情報は公式LINEより
+          <span class="lg-line-btn-en">Contact us on LINE</span>
+        </span>
+        <span class="lg-line-btn-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Life Group Description -->
+    <div class="lg-description">
+      <p class="lg-description-en">
+        Life Groups are places to share faith, pray together, and encourage one another.<br class="lg-br-pc">
+        We share the joys and challenges of life and grow together.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ TEAMS ============ -->
+  <section class="plugin-teams" id="serving">
+    <div class="plugin-teams-head">
+      <p class="plugin-eyebrow">04 — Ministry Teams</p>
+      <h2 class="plugin-teams-title">奉仕チーム</h2>
+      <p class="plugin-teams-sub">
+        His Call Churchには、礼拝や教会の働きを支えるさまざまなチームがあります。<br>
+        それぞれの賜物を活かしながら、共に仕えています。
+      </p>
+    </div>
+
+    <div class="plugin-grid" id="pluginGrid"></div>
+  </section>
+
+  <!-- ============ GIVING / ACCESS / CONTACT ============ -->
+  <section class="plugin-info-section" id="plugin-info">
+    <div class="plugin-info-head">
+      <p class="plugin-eyebrow">05 — Giving · Access · Contact</p>
+      <h2 class="plugin-info-title">ご案内</h2>
+      <p class="plugin-info-sub">献金、アクセス、お問い合わせについてのご案内です。</p>
+    </div>
+
+    <div class="plugin-info-grid">
+
+      <!-- 献金 -->
+      <div class="plugin-info-block" id="plugin-giving">
+        <span class="plugin-info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20s-7.2-4.4-9.6-8.8C0.7 8 2.3 4 6 4c2 0 3.6 1.3 6 4 2.4-2.7 4-4 6-4 3.7 0 5.3 4 3.6 7.2C19.2 15.6 12 20 12 20z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="plugin-info-tag">Giving</p>
+        <h3 class="plugin-info-title-sm">献金</h3>
+        <p class="plugin-info-text">
+          礼拝に集い捧げる献金は、教会の働きとミニストリーを支える大切な土台です。
+        </p>
+        <p class="plugin-info-en">
+          Giving is one meaningful way we support the ministry and mission of our church together.
+        </p>
+        <a href="giving.html" class="svc-map-link">献金について詳しく見る <span aria-hidden="true">→</span></a>
+      </div>
+
+      <!-- アクセス -->
+      <div class="plugin-info-block" id="plugin-access">
+        <span class="plugin-info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+        </span>
+        <p class="plugin-info-tag">Access</p>
+        <h3 class="plugin-info-title-sm">アクセス</h3>
+        <p class="plugin-info-text">
+          〒460-0011 愛知県名古屋市中区大須1丁目7－26<br>
+          鶴舞線「大須観音駅」4番出口から徒歩約1分
+        </p>
+        <p class="plugin-info-en">
+          1-7-26 Osu, Naka-ku, Nagoya, Aichi 460-0011, Japan.<br>
+          1-min walk from Exit 4, Osukannon Station (Tsurumai Line).
+        </p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=愛知県名古屋市中区大須1丁目7-26" target="_blank" rel="noopener noreferrer" class="svc-map-link">Google Mapで開く <span aria-hidden="true">→</span></a>
+      </div>
+
+      <!-- お問い合わせ -->
+      <div class="plugin-info-block" id="plugin-contact">
+        <span class="plugin-info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M4 6.5l8 6.5 8-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="plugin-info-tag">Contact</p>
+        <h3 class="plugin-info-title-sm">お問い合わせ</h3>
+        <p class="plugin-info-text">
+          ご質問・お問い合わせはお電話にて承っております。<br>
+          TEL：052-228-7277 ／ FAX：052-228-7790
+        </p>
+        <p class="plugin-info-en">
+          For inquiries, please feel free to contact us by phone.
+        </p>
+        <a href="tel:0522287277" class="svc-map-link">電話をかける <span aria-hidden="true">→</span></a>
+      </div>
+
+    </div>
+
+    <div class="plugin-info-photo" style="background-image: url('images/giving-access-contact.jpg');">
+      <div class="plugin-map-card">
+
+  <div class="plugin-map-header">
+    <span class="plugin-map-label">Google Map</span>
+   
+  </div>
+
+  <div class="plugin-map-embed">
+    <iframe
+      src="https://www.google.com/maps?q=愛知県名古屋市中区大須1丁目7-26&output=embed"
+      width="100%"
+      height="220"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <div class="plugin-map-address">
+    〒460-0011<br>
+    愛知県名古屋市中区大須1丁目7-26
+  </div>
+
+  <a
+    href="https://maps.google.com/?q=愛知県名古屋市中区大須1丁目7-26"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="plugin-btn plugin-btn-outline plugin-btn-sm">
+    Google Mapで開く →
+  </a>
+
+</div>
+    </div>
+  </section>
+
+  <!-- ============ MODAL ============ -->
+  <div class="plugin-modal-overlay" id="pluginOverlay">
+    <div class="plugin-modal" role="dialog" aria-modal="true" aria-labelledby="pluginModalEn">
+      <button class="plugin-modal-close" id="pluginClose" aria-label="閉じる">×</button>
+
+      <div class="plugin-modal-head">
+        <div class="plugin-modal-photo" id="pluginModalPhoto"></div>
+        <div class="plugin-modal-titles">
+          <p class="plugin-modal-tagline" id="pluginModalTagline"></p>
+          <h3 class="plugin-modal-en" id="pluginModalEn"></h3>
+          <p class="plugin-modal-jp" id="pluginModalJp"></p>
+        </div>
+      </div>
+
+      <div id="pluginModalBody"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+
+  var LEAF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="20" height="20"><path d="M12 21V8M12 8C12 8 6 8 6 3C10.5 3 12 6 12 8ZM12 8C12 8 18 8 18 3C13.5 3 12 6 12 8Z" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // ----------------------------------------------------------------
+  // チームアイコン（線画SVG・ゴールド単色・丸背景と組み合わせて使用）
+  // ----------------------------------------------------------------
+  var ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
+  var TEAM_ICONS = {
+    worship: '<svg ' + ICON_ATTRS + '><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+    welcome: '<svg ' + ICON_ATTRS + '><path d="M12 20s-7-4.35-9.5-8.8C.9 8 2.4 4.6 6 4.6c2 0 3.4 1.2 6 3.9 2.6-2.7 4-3.9 6-3.9 3.6 0 5.1 3.4 3.5 6.6C19 15.65 12 20 12 20z"/></svg>',
+    technical: '<svg ' + ICON_ATTRS + '><line x1="6" y1="4" x2="6" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/><circle cx="6" cy="9" r="1.7"/><circle cx="12" cy="15" r="1.7"/><circle cx="18" cy="7" r="1.7"/></svg>',
+    platform: '<svg ' + ICON_ATTRS + '><rect x="5" y="4" width="14" height="17" rx="1.6"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><line x1="8" y1="10.5" x2="16" y2="10.5"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="17.5" x2="13" y2="17.5"/></svg>',
+    interpretation: '<svg ' + ICON_ATTRS + '><path d="M8.5 3.5h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H16l-2 2.5v-2.5h-1.5"/><path d="M3.5 9.5h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-2 2.3v-2.3H3.5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/></svg>',
+    messenger: '<svg ' + ICON_ATTRS + '><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg>',
+    contents: '<svg ' + ICON_ATTRS + '><path d="M4 8h3l1.5-2.5h7L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="14" r="3.6"/></svg>',
+    kids: '<svg ' + ICON_ATTRS + '><path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 16.9 6.4 20.1l1.4-6.3-4.8-4.3 6.4-.6L12 3z"/></svg>',
+    hospitality: '<svg ' + ICON_ATTRS + '><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10.2h1.5a2.4 2.4 0 0 1 0 4.8H16"/><path d="M8.3 5.5c0-1 .8-1 .8-2M12 5.5c0-1 .8-1 .8-2"/></svg>'
+  };
+
+  function teamIconMarkup(id) {
+    return '<div class="plugin-card-icon-wrap"><span class="plugin-card-icon">' + (TEAM_ICONS[id] || '') + '</span></div>';
+  }
+
+  // ----------------------------------------------------------------
+  // チームデータ（画像パスとテキストはここで編集してください）
+  // img: 実際の画像URL/パスに差し替え可能。見つからない間は
+  //      自動的にプレースホルダーが表示されます。
+  // ----------------------------------------------------------------
+  var TEAMS = [
+    {
+      id: 'worship',
+      img: 'images/worship.jpg',
+      en: 'Worship Team',
+      jp: 'ワーシップチーム',
+      short: '歌と楽器を通して、神様への愛と喜びに満ちた賛美を導きます。',
+      jpDesc: [
+        '日曜礼拝や祈り会、各集会の中で、神様への愛と信仰、喜びと勝利に満ちた賛美を、歌や楽器を通して導くチームです。',
+        '礼拝賛美を最前線で導くミュージシャン、ボーカリストとして仕えます。メッセンジャーと協力し、賛美からメッセージへとつなげていきます。'
+      ],
+      enDesc: [
+        'Leads praise and worship filled with love, faith, joy, and victory through songs and instruments during Sunday services, prayer meetings, and gatherings.',
+        'Musicians and vocalists serve on the front line of worship and work together with messengers to lead people into God\u2019s presence.'
+      ],
+      visionLabel: 'Vision',
+      vision: {
+        jp: '礼拝の中で、主の御名だけが崇められ、会衆が神様に近づき、聖霊が自由に働かれることを願って仕えます。',
+        en: 'To glorify the Lord alone, draw people near to God, and create an atmosphere where the Holy Spirit can move freely.'
+      }
+    },
+    {
+      id: 'welcome',
+      img: 'images/welcome.jpg',
+      en: 'Welcome Team',
+      jp: 'ウェルカムチーム',
+      short: '初めての方も、毎週来る方も、安心して迎えるチームです。',
+      jpDesc: [
+        '初めて来た方も、毎週来る方も、誰もが安心して教会に来られるように迎えるチームです。',
+        'コーヒーの準備、ウェルカムボード、献金準備、案内、ロビーの環境づくりなどを担当します。',
+        '感謝と喜びをもって、先に愛することを大切にしています。'
+      ],
+      enDesc: [
+        'Welcomes everyone so that both first-time guests and regular attenders can feel at home.',
+        'This team prepares coffee, welcome areas, offering materials, and creates a warm atmosphere throughout the church.',
+        'We value loving first with gratitude and joy.'
+      ]
+    },
+    {
+      id: 'technical',
+      img: 'images/technical.jpg',
+      en: 'Technical Team',
+      jp: 'テクニカルチーム',
+      tagline: 'PA \u00b7 VJ \u00b7 Lighting',
+      short: '音響・映像・照明を整え、礼拝がスムーズに届くよう支えます。',
+      jpDesc: [
+        '礼拝がスムーズに届けられるよう、音響、映像、照明を担当するチームです。',
+        'PA：音響調整／VJ：歌詞やスライド投影／Lighting：会場照明',
+        '一人ひとりが礼拝に集中できる環境を整えます。'
+      ],
+      enDesc: [
+        'Responsible for sound, visuals, and lighting during worship.',
+        'PA: Sound engineering / VJ: Lyrics and presentation slides / Lighting: Stage and venue lighting',
+        'The team prepares an environment where everyone can focus on worship.'
+      ]
+    },
+    {
+      id: 'platform',
+      img: 'images/platform.jpg',
+      en: 'Platform Team',
+      jp: 'プラットフォームチーム',
+      short: 'マイクやタイムキープなど、礼拝の進行を支えるチームです。',
+      jpDesc: [
+        '礼拝全体がスムーズに進むようサポートするチームです。',
+        'マイクの受け渡し、タイムキープ、ランシート管理、空調調整、奉仕者確認などを担当します。',
+        '小さなことに忠実に仕えることを大切にしています。'
+      ],
+      enDesc: [
+        'Supports the overall flow of the service by handling microphones, timekeeping, run sheets, and practical arrangements.',
+        'We value faithfulness in the little things.'
+      ],
+      visionLabel: 'Scripture',
+      vision: {
+        jp: '「最も小さいことに忠実な人は、大きなことにも忠実です。」 ― ルカ16:10',
+        en: '\u201cWhoever is faithful in very little is also faithful in much.\u201d \u2014 Luke 16:10'
+      }
+    },
+    {
+      id: 'interpretation',
+      img: 'images/interpretation.jpg',
+      en: 'Interpretation Team',
+      jp: '通訳チーム',
+      short: '言葉の壁を越えて、誰もが共に礼拝できるよう支えます。',
+      jpDesc: [
+        '言葉の壁を越えて、すべての人が同じ礼拝に参加できるよう支えるチームです。',
+        '礼拝やイベントの通訳、メッセージノートや資料の翻訳を行います。',
+        '対応言語：日本語 / 英語 / ポルトガル語'
+      ],
+      enDesc: [
+        'Provides interpretation and translation so that everyone can worship together regardless of language.',
+        'Supports worship services, events, message notes, and church materials.',
+        'Languages: Japanese / English / Portuguese.'
+      ]
+    },
+    {
+      id: 'messenger',
+      img: 'images/messenger.jpg',
+      en: 'Messenger Team',
+      jp: 'メッセンジャーチーム',
+      short: '聖書を土台に、日常へつながるメッセージを届けます。',
+      jpDesc: [
+        '神様のことばを分かち合い、教会を励まし導くチームです。',
+        '聖書を土台に、日常生活につながるメッセージを届けます。'
+      ],
+      enDesc: [
+        'Shares God\u2019s Word to encourage and lead the church.',
+        'Messages are rooted in Scripture and connected to everyday life.'
+      ]
+    },
+    {
+      id: 'contents',
+      img: 'images/contents.jpg',
+      en: 'Contents Team',
+      jp: 'コンテンツチーム',
+      tagline: 'Video \u00b7 Design \u00b7 SNS \u00b7 Camera \u00b7 Website',
+      short: '写真・動画・デザイン・SNSで、教会の歩みを届けます。',
+      jpDesc: [
+        '教会の歩みや神様の働きを、写真、動画、デザイン、SNS、ホームページを通して届けるチームです。',
+        'イベント告知、振り返り動画、週報写真、Web更新などを担当します。',
+        '教会の外にも神の国を広げていく働きです。'
+      ],
+      enDesc: [
+        'Creates and shares church stories through photography, video, design, social media, and the website.',
+        'The team communicates God\u2019s work both inside and outside the church.'
+      ]
+    },
+    {
+      id: 'kids',
+      img: 'images/kids.jpg',
+      en: 'Kids Team',
+      jp: 'キッズチーム',
+      tagline: 'Kids Church \u00b7 Baby Team',
+      short: '子どもたちが神様の愛を知り、関係を築けるよう支えます。',
+      jpDesc: [
+        '子どもたちが神様の愛を知り、神様との個人的な関係を築いていけるようサポートするチームです。',
+        '4〜12歳のKids Church、0〜3歳のBaby Teamがあります。'
+      ],
+      enDesc: [
+        'Helps children encounter God\u2019s love and build a personal relationship with Him.',
+        'Includes both Kids Church (ages 4\u201312) and Baby Team (ages 0\u20133).'
+      ]
+    },
+    {
+      id: 'hospitality',
+      img: 'images/hospitality.jpg',
+      en: 'Hospitality Team',
+      jp: 'ホスピタリティチーム',
+      tagline: 'Lunch \u00b7 Fellowship \u00b7 Baptism \u00b7 Prayer Night',
+      short: '食事や交わりを通して、教会の家族らしさを育みます。',
+      jpDesc: [
+        '食事や交わり、イベントサポートを通して、教会の家族らしさを支えるチームです。',
+        'ランチ準備、洗礼サポート、プレイヤーナイト設営、ゲスト接待などを担当します。',
+        '交わりの時間を大切にしています。'
+      ],
+      enDesc: [
+        'Supports fellowship and church events through meals, hospitality, baptisms, and special gatherings.',
+        'We value sharing life together as God\u2019s family.'
+      ]
+    }
+  ];
+
+  // ----------------------------------------------------------------
+  // カードの描画
+  // ----------------------------------------------------------------
+  var grid = document.getElementById('pluginGrid');
+
+  function photoMarkup(src, alt, fallbackText) {
+    return '<div class="plugin-photo-fallback">' + LEAF_SVG + '<span>' + fallbackText + '</span></div>' +
+      '<img src="' + src + '" alt="' + alt + '" loading="lazy" onerror="this.style.display=\'none\'">';
+  }
+
+  TEAMS.forEach(function (team) {
+    var isExternal = !!team.externalLink;
+    var card = document.createElement(isExternal ? 'a' : 'button');
+    if (isExternal) {
+      card.href = team.externalLink;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+    } else {
+      card.type = 'button';
+    }
+    card.className = 'plugin-card';
+    card.setAttribute('data-id', team.id);
+
+    var taglineHtml = team.tagline ? '<p class="plugin-card-tagline">' + team.tagline + '</p>' : '';
+    var linkHtml = isExternal ? '<p class="plugin-card-link-cta">' + team.linkLabel + '</p>' : '';
+
+    card.innerHTML =
+      '<div class="plugin-card-photo-wrap">' +
+        '<div class="plugin-card-photo">' + photoMarkup(team.img, team.en, '') + '</div>' +
+        teamIconMarkup(team.id) +
+      '</div>' +
+      '<div class="plugin-card-body">' +
+        taglineHtml +
+        '<h3 class="plugin-card-en">' + team.en + '</h3>' +
+        '<p class="plugin-card-jp">' + team.jp + '</p>' +
+        '<div class="plugin-card-rule"></div>' +
+        '<p class="plugin-card-intro">' + team.short + '</p>' +
+        linkHtml +
+      '</div>';
+
+    if (!isExternal) {
+      card.addEventListener('click', function () { openModal(team); });
+    }
+    grid.appendChild(card);
+  });
+
+  // 画面内に入ったカードを静かにフェードイン
+  var cards = grid.querySelectorAll('.plugin-card');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(function (c) { io.observe(c); });
+  } else {
+    cards.forEach(function (c) { c.classList.add('is-visible'); });
+  }
+
+  // ----------------------------------------------------------------
+  // モーダル
+  // ----------------------------------------------------------------
+  var overlay = document.getElementById('pluginOverlay');
+  var closeBtn = document.getElementById('pluginClose');
+  var modalPhoto = document.getElementById('pluginModalPhoto');
+  var modalTagline = document.getElementById('pluginModalTagline');
+  var modalEn = document.getElementById('pluginModalEn');
+  var modalJp = document.getElementById('pluginModalJp');
+  var modalBody = document.getElementById('pluginModalBody');
+  var lastFocused = null;
+
+  function paragraphs(arr) {
+    return arr.map(function (t) { return '<p>' + t + '</p>'; }).join('');
+  }
+
+  function openModal(team) {
+    lastFocused = document.activeElement;
+
+    modalPhoto.innerHTML = photoMarkup(team.img, team.en, 'Photo');
+    modalTagline.textContent = team.tagline || '';
+    modalTagline.style.display = team.tagline ? 'block' : 'none';
+    modalEn.textContent = team.en;
+    modalJp.textContent = team.jp;
+
+    var html =
+      '<div class="plugin-modal-section">' +
+        '<p class="plugin-modal-label">日本語説明</p>' +
+        paragraphs(team.jpDesc) +
+      '</div>' +
+      '<div class="plugin-modal-divider"></div>' +
+      '<div class="plugin-modal-section is-en">' +
+        '<p class="plugin-modal-label">English Description</p>' +
+        paragraphs(team.enDesc) +
+      '</div>';
+
+    if (team.vision) {
+      html +=
+        '<div class="plugin-modal-divider"></div>' +
+        '<div class="plugin-modal-vision">' +
+          '<p class="plugin-modal-label">' + (team.visionLabel || 'Vision') + '</p>' +
+          '<p>' + team.vision.jp + '</p>' +
+          '<p>' + team.vision.en + '</p>' +
+        '</div>';
+    }
+
+    modalBody.innerHTML = html;
+
+    overlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+  });
+
+})();
+</script>
+
+<script>
+(function () {
+  var serviceRows = document.querySelectorAll('.svc-card');
+  if ('IntersectionObserver' in window) {
+    var ioService = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          ioService.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    serviceRows.forEach(function (row) { ioService.observe(row); });
+  } else {
+    serviceRows.forEach(function (row) { row.classList.add('is-visible'); });
+  }
+})();
+</script>
+
+
+<script>
+/* ===== FINAL FIX: MOBILE NAV JS（全ページ共通・最優先） ===== */
+(function(){
+  var nav = document.getElementById('site-nav');
+  var hbg = document.getElementById('sn-hbg');
+  var links = document.getElementById('sn-links');
+  var closeBtn = document.getElementById('sn-close');
+  if (!nav || !hbg || !links) return;
+
+  function setScrolled(){
+    nav.classList.toggle('scrolled', window.scrollY > 10 || window.innerWidth <= 860);
+  }
+  setScrolled();
+  window.addEventListener('scroll', setScrolled, {passive:true});
+  window.addEventListener('resize', function(){
+    setScrolled();
+    if (window.innerWidth > 860) closeMenu();
+  }, {passive:true});
+
+  function openMenu(){
+    links.classList.add('mob-open');
+    hbg.classList.add('mob-open');
+    if (closeBtn) closeBtn.classList.add('mob-open');
+    document.documentElement.classList.add('mob-menu-open');
+    document.body.classList.add('mob-menu-open');
+    hbg.setAttribute('aria-expanded','true');
+  }
+  function closeMenu(){
+    links.classList.remove('mob-open');
+    hbg.classList.remove('mob-open');
+    if (closeBtn) closeBtn.classList.remove('mob-open');
+    document.documentElement.classList.remove('mob-menu-open');
+    document.body.classList.remove('mob-menu-open');
+    hbg.setAttribute('aria-expanded','false');
+  }
+  function toggleMenu(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (links.classList.contains('mob-open')) closeMenu(); else openMenu();
+  }
+
+  hbg.onclick = toggleMenu;
+  if (closeBtn) closeBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); closeMenu(); };
+  links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('click', function(e){
+    if (!links.classList.contains('mob-open')) return;
+    if (links.contains(e.target) || hbg.contains(e.target) || (closeBtn && closeBtn.contains(e.target))) return;
+    closeMenu();
+  });
+
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+})();
+/* ===== END FINAL FIX: MOBILE NAV JS ===== */
+</script>
+
+</body>
+</html>

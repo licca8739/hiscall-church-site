@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News &amp; Events | His Call Church</title>
+<meta name="description" content="His Call Churchの最新情報・イベントのご案内。Summer Camp、Kids Camp、祈り会、おかえりの家、Girls Night、Special Seminarなど、教会の活動を一覧でご紹介します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Noto+Serif+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== UNIFIED SITE NAV ===== */
+
+/* ── バー本体 ── */
+#site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:9000;
+  height:62px;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:transparent;
+  transition:background .4s ease,box-shadow .4s ease;
+}
+#site-nav.scrolled{
+  background:rgba(254,252,248,.96);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 rgba(28,16,8,.08);
+}
+
+/* ── ロゴ ── */
+.sn-logo{
+  font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:400;
+  color:#fff;text-decoration:none;letter-spacing:.04em;
+  transition:color .3s;
+  position:relative;z-index:9050; /* ナビバー内で前面 */
+}
+#site-nav.scrolled .sn-logo{color:#1C1008;}
+
+/* ================================================================
+   PC (≥861px) : 横並びリスト
+   ================================================================ */
+.sn-links{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:4px;
+}
+.sn-links li{list-style:none;}
+.sn-links a{
+  font-size:12px;font-weight:500;letter-spacing:.06em;
+  color:rgba(255,255,255,.85);text-decoration:none;
+  padding:7px 13px;border-radius:20px;
+  display:inline-block;
+  transition:background .3s,color .3s;
+}
+#site-nav.scrolled .sn-links a{color:#4A3828;}
+.sn-links a:hover,.sn-links a.sn-current{background:rgba(255,255,255,.18);color:#fff;}
+#site-nav.scrolled .sn-links a:hover,
+#site-nav.scrolled .sn-links a.sn-current{background:#F0E8D8;color:#1C1008;}
+
+/* おかえりの家ボタン (PC) */
+.sn-ext{
+  background:#F5A623!important;color:#1C1008!important;
+  font-weight:600!important;padding:8px 18px!important;border-radius:20px!important;
+}
+.sn-ext:hover{background:#FFCC5C!important;transform:scale(1.03);}
+
+/* PC : ハンバーガー・閉じるボタン非表示 */
+.sn-hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.sn-hbg span{width:22px;height:1.5px;background:#fff;display:block;transition:all .4s;}
+#site-nav.scrolled .sn-hbg span{background:#1C1008;}
+.sn-close{display:none;}
+
+/* ================================================================
+   SP (≤860px)
+   ================================================================ */
+@media(max-width:860px){
+
+  /* ── ハンバーガーボタン表示 ── */
+  .sn-hbg{
+    display:flex;
+    position:relative;
+    z-index:9500;
+  }
+
+  /* ── フルスクリーン オーバーレイ ──
+     position:fixed + inset:0 で確実に全画面を覆う
+     z-index をバー(9000)・ハンバーガー(9500) より低い層に置き、
+     閉じるボタン(9600) が常に前面に出るようにする             */
+  .sn-links{
+    position:fixed!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    z-index:9200!important;
+    /* 白〜アイボリー・透け感のある上品な背景 */
+    background:rgba(254,252,248,.97)!important;
+    backdrop-filter:blur(24px)!important;
+    -webkit-backdrop-filter:blur(24px)!important;
+    /* 中央揃え縦並び */
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    padding:96px 40px 72px!important;
+    margin:0!important;
+    overflow:hidden!important;
+    /* 初期：非表示 */
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transform:translateY(10px) scale(.99)!important;
+    transition:opacity .32s ease, visibility .32s ease, transform .32s ease!important;
+  }
+
+  /* 表示時（JSで .mob-open を付与） */
+  .sn-links.mob-open{
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    transform:translateY(0) scale(1)!important;
+  }
+
+  /* ── 各 li ── */
+  .sn-links li{
+    width:100%!important;
+    max-width:300px!important;
+    list-style:none!important;
+    text-align:center!important;
+    margin:0!important;
+    padding:0!important;
+    border:none!important;
+  }
+
+  /* ── 通常リンク ── */
+  .sn-links a{
+    display:block!important;
+    width:100%!important;
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:19px!important;
+    font-weight:500!important;
+    letter-spacing:.02em!important;
+    color:#2C1A0E!important;
+    padding:15px 28px!important;
+    border-radius:16px!important;
+    text-align:center!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+    white-space:nowrap!important;
+    line-height:1.3!important;
+    transition:background .2s ease, color .2s ease, transform .2s ease!important;
+  }
+  .sn-links a:hover{
+    background:rgba(201,168,76,.13)!important;
+    color:#1C1008!important;
+    transform:none!important;
+  }
+
+  /* 現在ページ：薄いベージュ丸み背景 */
+  .sn-links a.sn-current{
+    background:rgba(240,232,216,.72)!important;
+    color:#1C1008!important;
+    font-weight:600!important;
+  }
+  .sn-links a.sn-current:hover{
+    background:rgba(240,232,216,.9)!important;
+  }
+
+  /* ── おかえりの家（最後の li）：セパレーターつき大ボタン ── */
+  .sn-links li:last-child{
+    width:100%!important;
+    max-width:260px!important;
+    margin-top:28px!important;
+    padding-top:28px!important;
+    border-top:1px solid rgba(28,16,8,.09)!important;
+  }
+  .sn-links li:last-child a,
+  .sn-links a.sn-ext{
+    display:block!important;
+    background:linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%)!important;
+    color:#1C1008!important;
+    font-weight:700!important;
+    font-size:16px!important;
+    padding:17px 32px!important;
+    border-radius:40px!important;
+    box-shadow:0 8px 28px rgba(245,166,35,.4)!important;
+    letter-spacing:.05em!important;
+    white-space:nowrap!important;
+    transition:transform .25s ease, box-shadow .25s ease!important;
+  }
+  .sn-links li:last-child a:hover,
+  .sn-links a.sn-ext:hover{
+    background:linear-gradient(135deg,#FFCC5C 0%,#F5A623 100%)!important;
+    transform:translateY(-2px)!important;
+    box-shadow:0 14px 36px rgba(245,166,35,.55)!important;
+  }
+
+  /* ── 閉じるボタン（メニュー外・固定） ── */
+  .sn-close{
+    display:none;               /* 初期は非表示、.mob-open で flex に */
+    position:fixed;
+    top:12px; right:14px;
+    z-index:9600;               /* すべての要素より前面 */
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1.5px solid rgba(28,16,8,.12);
+    background:rgba(254,252,248,.95);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    cursor:pointer;
+    padding:0;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 16px rgba(28,16,8,.12);
+    transition:background .2s, transform .2s;
+  }
+  .sn-close.mob-open{ display:flex; }
+  .sn-close:hover{
+    background:rgba(224,210,188,.97);
+    transform:scale(1.08);
+  }
+  .sn-close svg{
+    width:16px; height:16px;
+    stroke:#4A3828; stroke-width:2.4;
+    stroke-linecap:round; fill:none;
+    pointer-events:none;
+  }
+
+  /* ── スクロールロック ── */
+  body.mob-menu-open{
+    overflow:hidden!important;
+    touch-action:none!important;
+  }
+
+  /* scrolled 時のPC色指定をSPで上書き */
+  #site-nav.scrolled .sn-links a{ color:#2C1A0E!important; }
+}
+/* ===== END UNIFIED SITE NAV ===== */
+/* ===== FINAL FIX: MOBILE NAV OVERLAY（全ページ共通・最優先） ===== */
+@media (max-width: 860px) {
+  html.mob-menu-open,
+  body.mob-menu-open {
+    overflow: hidden !important;
+    height: 100% !important;
+    touch-action: none !important;
+  }
+
+  #site-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 99990 !important;
+    height: 62px !important;
+    background: rgba(254,252,248,.96) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    box-shadow: 0 1px 0 rgba(28,16,8,.08) !important;
+  }
+
+  #site-nav .sn-logo {
+    color: #1C1008 !important;
+    position: relative !important;
+    z-index: 100002 !important;
+  }
+
+  #site-nav .sn-hbg {
+    display: flex !important;
+    position: relative !important;
+    z-index: 100003 !important;
+  }
+  #site-nav .sn-hbg span { background: #1C1008 !important; }
+  body.mob-menu-open #site-nav .sn-hbg { opacity: 0 !important; pointer-events: none !important; }
+
+  #site-nav .sn-links {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 100000 !important;
+    margin: 0 !important;
+    padding: 104px 30px 64px !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    background: linear-gradient(180deg, rgba(254,252,248,.985) 0%, rgba(246,239,226,.985) 100%) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(8px) !important;
+    transition: opacity .25s ease, visibility .25s ease, transform .25s ease !important;
+    overflow: hidden !important;
+  }
+
+  #site-nav .sn-links.mob-open,
+  body.mob-menu-open #site-nav .sn-links {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  #site-nav .sn-links li {
+    width: min(100%, 310px) !important;
+    max-width: 310px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    list-style: none !important;
+    text-align: center !important;
+  }
+
+  #site-nav .sn-links a {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 22px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #1C1008 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .02em !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  #site-nav .sn-links a.sn-current {
+    background: rgba(240,232,216,.88) !important;
+    padding: 18px 24px !important;
+  }
+
+  #site-nav .sn-links li:last-child {
+    width: min(100%, 310px) !important;
+    max-width: 310px !important;
+    margin-top: 16px !important;
+    padding-top: 26px !important;
+    border-top: 1px solid rgba(28,16,8,.10) !important;
+  }
+  #site-nav .sn-links a.sn-ext,
+  #site-nav .sn-links li:last-child a {
+    background: linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%) !important;
+    color: #1C1008 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    padding: 18px 26px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 16px 36px rgba(245,166,35,.30) !important;
+  }
+
+  .sn-close {
+    display: none !important;
+    position: fixed !important;
+    top: 18px !important;
+    right: 18px !important;
+    z-index: 100005 !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(28,16,8,.14) !important;
+    background: rgba(254,252,248,.98) !important;
+    box-shadow: 0 8px 28px rgba(28,16,8,.12) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .sn-close.mob-open,
+  body.mob-menu-open .sn-close { display: flex !important; }
+  .sn-close svg { width: 20px !important; height: 20px !important; stroke: #2C1A0E !important; }
+}
+@media (min-width: 861px) {
+  .sn-close { display: none !important; }
+}
+/* ===== END FINAL FIX: MOBILE NAV OVERLAY ===== */
+/* ===== CHATGPT FIX: LEFT SLIDE DRAWER MENU - COMPACT JP/EN ===== */
+@media(min-width:861px){
+  .sn-links .sn-en{display:none!important;}
+  .sn-links .sn-ja{display:inline!important;}
+}
+
+@media(max-width:860px){
+  #site-nav{
+    z-index:9000!important;
+  }
+
+  #site-nav .sn-logo{
+    z-index:9050!important;
+  }
+
+  .sn-links{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:auto!important;
+    bottom:auto!important;
+    inset:auto!important;
+    width:min(78vw,330px)!important;
+    max-width:min(78vw,330px)!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    z-index:9300!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+
+    padding:86px 22px 24px!important;
+    margin:0!important;
+    overflow-y:auto!important;
+
+    background:linear-gradient(180deg,rgba(254,252,248,.985),rgba(255,248,238,.975))!important;
+    backdrop-filter:blur(18px)!important;
+    -webkit-backdrop-filter:blur(18px)!important;
+    border-right:1px solid rgba(28,16,8,.08)!important;
+    box-shadow:0 0 0 100vmax rgba(28,16,8,.58), 18px 0 42px rgba(28,16,8,.18)!important;
+
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:none!important;
+    transform:translateX(-105%)!important;
+    transition:transform .38s cubic-bezier(.22,.68,0,1), box-shadow .38s ease!important;
+  }
+
+  .sn-links.mob-open{
+    pointer-events:auto!important;
+    transform:translateX(0)!important;
+  }
+
+  .sn-links li{
+    width:100%!important;
+    max-width:none!important;
+    text-align:left!important;
+    border-bottom:1px solid rgba(74,56,40,.12)!important;
+  }
+
+  .sn-links a{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-height:58px!important;
+    padding:9px 4px!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:#2C1A0E!important;
+    text-align:left!important;
+    text-decoration:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+    box-shadow:none!important;
+  }
+
+  .sn-links .sn-ja{
+    display:block!important;
+    font-family:'Noto Sans JP','Plus Jakarta Sans',sans-serif!important;
+    font-size:17px!important;
+    font-weight:400!important;
+    letter-spacing:.045em!important;
+    line-height:1.22!important;
+    color:#2C1A0E!important;
+  }
+
+  .sn-links .sn-en{
+    display:block!important;
+    margin-top:3px!important;
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:9.5px!important;
+    font-weight:600!important;
+    letter-spacing:.18em!important;
+    line-height:1!important;
+    color:#9A6A28!important;
+  }
+
+  .sn-links a.sn-current{
+    background:linear-gradient(90deg,rgba(240,232,216,.82),rgba(240,232,216,0))!important;
+    padding-left:13px!important;
+    border-radius:14px!important;
+  }
+  .sn-links a.sn-current .sn-ja{
+    font-weight:600!important;
+    color:#1C1008!important;
+  }
+
+  .sn-links li:last-child{
+    border-bottom:none!important;
+    border-top:1px solid rgba(74,56,40,.13)!important;
+    margin-top:16px!important;
+    padding-top:18px!important;
+    max-width:none!important;
+  }
+
+  .sn-links li:last-child a,
+  .sn-links a.sn-ext{
+    align-items:center!important;
+    text-align:center!important;
+    min-height:58px!important;
+    background:linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%)!important;
+    color:#1C1008!important;
+    border-radius:999px!important;
+    padding:11px 20px!important;
+    box-shadow:0 10px 26px rgba(245,166,35,.26)!important;
+  }
+  .sn-links a.sn-ext .sn-ja{
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:15px!important;
+    font-weight:800!important;
+    letter-spacing:.04em!important;
+  }
+  .sn-links a.sn-ext .sn-en{
+    color:#4A3828!important;
+    font-size:9px!important;
+    letter-spacing:.22em!important;
+  }
+
+  .sn-close{
+    top:18px!important;
+    left:18px!important;
+    right:auto!important;
+    z-index:9600!important;
+    background:rgba(254,252,248,.96)!important;
+  }
+
+  .sn-hbg.mob-open{
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+
+  body.mob-menu-open{
+    overflow:hidden!important;
+}
+/* ===== END CHATGPT FIX: LEFT SLIDE DRAWER MENU - COMPACT JP/EN ===== */
+
+
+/* ===================================================
+   RESET / BASE
+=================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; background:#FFFFFF; color:var(--ink);
+  font-family:'Plus Jakarta Sans','Noto Sans JP',sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.7;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+ul{ margin:0; padding:0; }
+h1,h2,h3,p{ margin:0; }
+button{ font-family:inherit; }
+
+:root{
+  --ink:#2B2420;
+  --ink-soft:#6B6258;
+  --ink-faint:rgba(43,36,32,.08);
+  --paper:#FFFFFF;
+  --gold-1:#E0B36C;
+  --gold-2:#BD8A3E;
+  --font-en:'Fraunces','Noto Serif JP',serif;
+  --font-jp:'Noto Serif JP',serif;
+  --font-sans:'Plus Jakarta Sans','Noto Sans JP',sans-serif;
+  --overlay-grad: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.45));
+}
+
+/* ===================================================
+   TOP ACCENT STRIP
+=================================================== */
+.top-strip{
+  height:4px; width:100%;
+  background:linear-gradient(90deg,
+    #6FA3D6 0%, #6FA3D6 16.6%,
+    #D9B25C 16.6%, #D9B25C 33.2%,
+    #6FA98A 33.2%, #6FA98A 49.8%,
+    #D08A7C 49.8%, #D08A7C 66.4%,
+    #9C7FC0 66.4%, #9C7FC0 83%,
+    #B59164 83%, #B59164 100%);
+  opacity:.55;
+}
+
+/* ===================================================
+   HEADER
+=================================================== */
+.site-logo{
+  font-family:var(--font-en); font-size:17px; font-weight:400;
+  letter-spacing:.03em; text-decoration:none; color:var(--ink);
+}
+.site-logo em{ font-style:italic; color:var(--gold-2); }
+
+/* ===================================================
+   HERO
+=================================================== */
+.hero{
+  position:relative; padding:88px clamp(24px,6vw,72px) 100px;
+  text-align:left; background:linear-gradient(180deg,#FFFFFF 0%, #FBF9F5 100%);
+  overflow:hidden;
+}
+.hero-branch{ position:absolute; top:-10px; right:clamp(8px,4vw,64px); width:clamp(170px,20vw,300px); opacity:.45; z-index:0; pointer-events:none; }
+@media (max-width:780px){ .hero-branch{ display:none; } }
+.hero-inner{ position:relative; z-index:1; max-width:600px; }
+.hero-eyebrow{ font-size:13.5px; color:var(--ink-soft); margin-bottom:18px; opacity:0; transform:translateY(10px); }
+.hero h1{
+  font-family:var(--font-en); font-weight:400; font-size:clamp(46px,7.5vw,84px);
+  letter-spacing:.005em; color:var(--ink); margin-bottom:24px;
+  opacity:0; transform:translateY(14px);
+}
+.hero h1 .amp{ font-style:italic; color:var(--gold-2); padding:0 .08em; }
+.hero .hero-intro{
+  font-size:14.5px; line-height:1.95; color:var(--ink-soft); max-width:480px; margin-bottom:64px;
+  opacity:0; transform:translateY(14px);
+}
+.hero.loaded .hero-eyebrow, .hero.loaded h1, .hero.loaded .hero-intro{
+  opacity:1; transform:none; transition:opacity .8s ease, transform .8s ease;
+}
+
+/* ===================================================
+   PROGRAM CARDS — mini covers
+=================================================== */
+.card-grid{
+  position:relative; z-index:1; max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(2,1fr); gap:22px; text-align:left;
+}
+.event-card{
+  position:relative;
+  min-height:250px;
+  padding:32px;
+  border-radius:20px;
+  overflow:hidden;
+  text-decoration:none;
+  color:#fff;
+  cursor:pointer;
+  background-size:cover;
+  background-position:center;
+  transition:transform .35s ease, box-shadow .35s ease;
+  opacity:0; transform:translateY(16px);
+}
+.event-card::before{
+  content:''; position:absolute; inset:0;
+  background:var(--overlay-grad);
+  z-index:0;
+}
+.event-card > *{ position:relative; z-index:1; }
+.hero.loaded .event-card{ opacity:1; transform:none; transition:opacity .7s ease, transform .7s ease; }
+.card-grid .event-card:nth-child(1){ transition-delay:.05s; }
+.card-grid .event-card:nth-child(2){ transition-delay:.1s; }
+.card-grid .event-card:nth-child(3){ transition-delay:.15s; }
+.card-grid .event-card:nth-child(4){ transition-delay:.2s; }
+.card-grid .event-card:nth-child(5){ transition-delay:.25s; }
+.card-grid .event-card:nth-child(6){ transition-delay:.3s; }
+.event-card:hover{ transform:translateY(-6px); box-shadow:0 24px 48px -22px rgba(43,36,32,.4); }
+.card-top{ text-align:left; padding-right:56px; }
+.card-top .card-number{
+  display:block; font-family:var(--font-en); font-weight:400; font-size:12px;
+  letter-spacing:.22em; text-transform:uppercase; opacity:.75; color:#fff; margin-bottom:20px;
+}
+.card-top .card-title{
+  display:block; font-family:var(--font-en); font-weight:500; font-size:25px;
+  line-height:1.1; letter-spacing:.03em; text-transform:uppercase; color:#fff; margin-bottom:14px;
+}
+.card-top .card-desc{
+  display:block; font-family:var(--font-sans); font-size:13px; line-height:1.85;
+  opacity:.9; color:#fff; max-width:90%;
+}
+.card-arrow{
+  position:absolute; bottom:26px; right:26px; z-index:2;
+  width:38px; height:38px; border-radius:50%;
+  border:1.4px solid rgba(255,255,255,.65);
+  background:rgba(0,0,0,.1);
+  display:flex; align-items:center; justify-content:center;
+  transition:background .3s ease, transform .3s ease;
+}
+.card-arrow svg{ width:14px; height:14px; }
+.event-card:hover .card-arrow{ background:rgba(255,255,255,.22); transform:translateX(3px); }
+@media (max-width:720px){ .card-grid{ grid-template-columns:1fr; } }
+
+/* ===================================================
+   SHARED COVER-OVERLAY TEXT (number / eyebrow / title / tagline)
+   Reused across every layout type below.
+=================================================== */
+.cover-overlay{
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; gap:10px;
+  padding:clamp(28px,4vw,52px); background:var(--overlay-grad); color:#fff;
+  pointer-events:none; z-index:2;
+}
+.cover-num{ font-family:var(--font-en); font-size:15px; letter-spacing:.1em; opacity:.92; }
+.cover-eyebrow{ font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; opacity:.88; }
+.cover-title{ font-family:var(--font-jp); font-weight:600; font-size:clamp(32px,4.6vw,54px); line-height:1.12; margin:4px 0 2px; }
+.cover-title.title-en{ font-family:var(--font-en); font-weight:400; }
+.cover-title .en{ font-family:var(--font-en); font-weight:400; }
+.cover-tagline{ font-size:13.5px; line-height:1.7; opacity:.94; max-width:420px; }
+
+.zoom-hint{
+  position:absolute; top:16px; right:16px; z-index:3; width:32px; height:32px; border-radius:50%;
+  background:rgba(255,255,255,.92); color:var(--ink); display:flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity .3s ease; pointer-events:none; box-shadow:0 6px 16px -6px rgba(43,36,32,.3);
+}
+.zoom-hint svg{ width:15px; height:15px; }
+.cursor-zoom:hover .zoom-hint{ opacity:1; }
+
+/* ===================================================
+   SHARED COPY TEXT BLOCKS (body / quote / highlight / meta / number)
+=================================================== */
+.copy-number{
+  position:absolute; top:-26px; right:4px; font-family:var(--font-en); font-weight:300;
+  font-size:clamp(150px,18vw,280px); line-height:1; color:var(--ink); opacity:.07;
+  z-index:0; pointer-events:none; user-select:none;
+}
+.copy-inner{ position:relative; z-index:1; max-width:560px; }
+.copy-inner.center{ margin:0 auto; }
+
+.event-body{ margin-bottom:40px; }
+.lead-text{ font-size:16px; line-height:2.05; color:var(--ink-soft); margin-bottom:6px; }
+.event-desc{ font-size:14.5px; line-height:1.95; color:var(--ink-soft); margin-bottom:6px; }
+
+.message-card{ background:rgba(255,255,255,.7); border:1px solid var(--ink-faint); border-radius:18px; padding:28px 30px; margin:26px 0; }
+.message-card p{ font-size:14.5px; line-height:2; color:var(--ink); margin-bottom:14px; }
+.message-card p:last-child{ margin-bottom:0; }
+
+.quote-block{ position:relative; padding:4px 0 4px 26px; margin:34px 0; border-left:3px solid var(--accent); }
+.quote-block .quote-en{ display:block; font-family:var(--font-en); font-style:italic; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+.quote-block .quote-jp{ font-family:var(--font-jp); font-weight:500; font-size:24px; color:var(--ink); line-height:1.6; }
+
+.highlight-box{
+  background:color-mix(in srgb, var(--accent) 10%, white);
+  border:1.5px solid color-mix(in srgb, var(--accent) 38%, white);
+  border-radius:14px; padding:22px 26px; margin:30px 0;
+}
+.highlight-label{ display:inline-flex; align-items:center; gap:6px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--accent); margin-bottom:10px; }
+.highlight-box p{ font-size:14px; line-height:1.9; color:var(--ink); margin-bottom:10px; }
+.highlight-box p:last-child{ margin-bottom:0; }
+.highlight-box strong{ color:var(--accent); }
+
+.event-body strong{ font-weight:700; color:var(--ink); }
+.event-body strong.mark{ color:var(--ink); background-color:color-mix(in srgb, var(--accent) 22%, white); padding:0 4px; border-radius:3px; }
+
+.event-meta{ display:flex; flex-direction:column; gap:13px; margin-bottom:36px; }
+.meta-row{ display:flex; align-items:flex-start; gap:10px; font-size:13.5px; line-height:1.6; color:var(--ink); }
+.meta-row svg{ width:16px; height:16px; flex-shrink:0; margin-top:1px; color:var(--accent); }
+.meta-label{ color:var(--ink-soft); }
+
+.reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.is-visible{ opacity:1; transform:none; }
+
+.sec-blue{ background:#DCEAFB; --accent:#3D6FA6; }
+.sec-yellow{ background:#FCEAC0; --accent:#B8862E; }
+.sec-green{ background:#DCEEE3; --accent:#4F7F66; }
+.sec-pink{ background:#FBDFD9; --accent:#B85F55; }
+.sec-lavender{ background:#E6DAF7; --accent:#7C5FA0; }
+.sec-beige{ background:#F0E1C8; --accent:#97714A; }
+
+.story-section{ position:relative; overflow:hidden; }
+
+/* ===================================================
+   LAYOUT A — SUMMER CAMP : full-width landscape banner
+=================================================== */
+.layout-banner .banner-visual{
+    width:100%;
+    min-height:0;
+    max-height:none;
+    padding:0;
+    display:block;
+    background:none;
+    overflow:hidden;
+}
+
+.layout-banner .banner-visual img{
+    width:100%;
+    height:auto;
+    display:block;
+    object-fit:contain;
+    object-position:center center;
+    cursor:zoom-in;
+}
+@media (max-width:900px){
+
+  #summer-camp .banner-visual img{
+      transform:scale(1.3);
+      object-position:center 30%;
+  }
+
+}
+
+.feature-quote{
+  position:relative; text-align:center;
+  padding:clamp(56px,7vw,96px) clamp(24px,8vw,120px) clamp(32px,4vw,56px);
+}
+.feature-quote-mark{
+  font-family:var(--font-en); font-size:clamp(56px,7vw,84px); line-height:1;
+  color:var(--accent); opacity:.55; display:block; margin-bottom:4px;
+}
+.feature-quote-text{
+  font-family:var(--font-jp); font-weight:500; font-size:clamp(24px,3.2vw,38px);
+  line-height:1.6; color:var(--ink); max-width:760px; margin:0 auto;
+}
+#summer-camp .banner-copy{ padding-top:clamp(40px,5vw,64px) !important; padding-bottom:clamp(120px,12vw,200px) !important; }
+.layout-banner .banner-copy{ position:relative; overflow:hidden; padding:clamp(100px,9vw,160px) clamp(24px,6vw,72px); display:flex; justify-content:center; }
+.inset-photo{
+  margin:32px 0; border-radius:16px; overflow:hidden; background:rgba(255,255,255,.5);
+  border:1px solid rgba(43,36,32,.06); padding:18px; display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.inset-photo img{ max-width:100%; max-height:380px; width:auto; height:auto; object-fit:contain; cursor:zoom-in; border-radius:8px; }
+.inset-caption{ font-size:11px; letter-spacing:.08em; color:var(--ink-soft); }
+@media (max-width:720px){
+
+  #summer-camp .banner-visual{
+    min-height:0 !important;
+    max-height:none !important;
+    height:auto !important;
+    padding:0 !important;
+    background:none !important;
+  }
+
+  #summer-camp .banner-visual img{
+    width:100% !important;
+    height:auto !important;
+    max-height:none !important;
+    object-fit:contain !important;
+    transform:none !important;
+  }
+
+}
+
+/* ===================================================
+   LAYOUT B — KIDS CAMP : vertical poster + day-photo split
+=================================================== */
+.layout-poster .poster-grid{ display:grid; grid-template-columns:1fr; }
+@media (min-width:900px){ .layout-poster .poster-grid{ grid-template-columns: minmax(300px,38%) 1fr; align-items:stretch; } }
+#kids-camp .poster-grid{ }
+@media (min-width:900px){ #kids-camp .poster-grid{ grid-template-columns: 1.35fr 1fr; } }
+.poster-visual{
+  position:relative; min-height:520px; display:flex; align-items:center; justify-content:center;
+  background:color-mix(in srgb, var(--accent) 16%, white); padding:20px;
+}
+.poster-visual img{ max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; cursor:zoom-in; }
+.poster-copy{ position:relative; overflow:hidden; padding:clamp(100px,8vw,140px) clamp(28px,6vw,64px); }
+
+/* ---- KIDS CAMP bespoke: narrative lives on the photo itself ---- */
+#kids-camp .poster-visual{
+  background-size:cover; background-position:center 32%;
+  min-height:880px; padding:0; display:block;
+}
+#kids-camp .poster-grad{
+    background:
+        linear-gradient(
+            to top,
+            rgba(193,155,79,.75) 0%,
+            rgba(230,200,130,.38) 30%,
+            rgba(243,226,178,.08) 55%,
+            rgba(243,226,178,0) 75%
+        );
+}
+@media (max-width:900px){ #kids-camp .poster-visual{ min-height:680px; } }
+.giant-num{
+  position:absolute; top:28px; left:32px; z-index:2;
+  font-family:var(--font-en); font-weight:300;
+  font-size:clamp(110px,13vw,200px); line-height:1;
+  color:rgba(255,255,255,.22);
+  pointer-events:none; user-select:none;
+}
+.poster-grad{
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.15) 30%, rgba(0,0,0,.72) 78%, rgba(0,0,0,.82) 100%);
+}
+.poster-text-stack{
+  position:relative; z-index:2; height:100%;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:clamp(28px,4vw,56px) clamp(28px,5vw,56px) clamp(40px,5vw,64px);
+  color:#fff;
+}
+.poster-text-stack .cover-title{ font-size:clamp(56px,7.5vw,116px); font-weight:400; margin:2px 0 6px; line-height:.95; }
+.poster-text-stack .cover-tagline{ font-family:var(--font-jp); font-weight:500; font-size:clamp(20px,2.4vw,30px); opacity:1; max-width:none; }
+.onimg-block{ margin-top:clamp(20px,3vw,32px); }
+.onimg-lead{ font-size:clamp(13.5px,1.5vw,15.5px); line-height:1.9; color:rgba(255,255,255,.92); margin-bottom:4px; }
+.onimg-theme-label{ display:block; font-family:var(--font-en); font-style:italic; font-size:14px; color:#E0B36C; letter-spacing:.04em; margin-top:6px; }
+.onimg-theme-word{ font-family:var(--font-jp); font-weight:600; font-size:clamp(30px,4vw,46px); color:#fff; margin-top:2px; }
+.onimg-quote{ font-family:var(--font-jp); font-style:italic; font-weight:500; font-size:clamp(19px,2.2vw,26px); color:#fff; line-height:1.55; margin-top:4px; }
+.color-tint{ position:absolute; inset:0; z-index:0; mix-blend-mode:multiply; pointer-events:none; }
+.color-tint.tint-blue{ background:linear-gradient(180deg, rgba(220,232,247,.28), rgba(220,232,247,.18)); }
+.color-tint.tint-gold{ background:linear-gradient(180deg, rgba(243,226,178,.28), rgba(243,226,178,.18)); }
+.color-tint.tint-green{ background:linear-gradient(180deg, rgba(220,233,226,.28), rgba(220,233,226,.18)); }
+.color-tint.tint-pink{ background:linear-gradient(180deg, rgba(245,223,217,.28), rgba(245,223,217,.18)); }
+.color-tint.tint-lavender{
+    background:linear-gradient(180deg,
+    rgba(230,221,247,.28),
+    rgba(230,221,247,.18));
+}
+.color-tint.tint-beige{ background:linear-gradient(180deg, rgba(231,221,207,.28), rgba(231,221,207,.18)); }
+
+/* per-section visual sizing/position */
+#prayer-meeting .poster-visual{ background-size:cover; background-position:center 28%; min-height:880px; padding:0; }
+#prayer-meeting .poster-grad{
+    background:
+        linear-gradient(
+            to top,
+            rgba(88,125,103,.78) 0%,
+            rgba(134,170,145,.45) 30%,
+            rgba(220,233,226,.10) 55%,
+            rgba(220,233,226,0) 75%
+        );
+}
+#okaeri-no-ie .poster-visual{ background-size:cover; background-position:center 38%; min-height:880px; padding:0; }
+#okaeri-no-ie .poster-grad{
+    background:
+        linear-gradient(
+            to top,
+            rgba(201,150,140,.72) 0%,
+            rgba(230,190,180,.40) 30%,
+            rgba(245,223,217,.10) 55%,
+            rgba(245,223,217,0) 75%
+        );
+}
+#girls-night .poster-visual{ background-size:cover; background-position:center; min-height:880px; padding:0; }
+#girls-night .poster-grad{
+    background:
+        linear-gradient(
+            to top,
+            rgba(145,100,220,.72) 0%,
+            rgba(180,150,230,.42) 30%,
+            rgba(230,221,247,.10) 55%,
+            rgba(230,221,247,0) 75%
+        );
+}
+#special-seminar .poster-visual{ background-size:cover; background-position:center; min-height:880px; padding:0; }
+#special-seminar .poster-grad{
+    background:
+        linear-gradient(
+            to top,
+            rgba(145,125,100,.72) 0%,
+            rgba(200,180,155,.35) 30%,
+            rgba(231,221,207,.08) 55%,
+            rgba(231,221,207,0) 75%
+        );
+}
+@media (max-width:900px){
+  #prayer-meeting .poster-visual, #okaeri-no-ie .poster-visual,
+  #girls-night .poster-visual, #special-seminar .poster-visual{ min-height:640px; }
+}
+@media (min-width:900px){
+  #prayer-meeting .poster-grid, #okaeri-no-ie .poster-grid,
+  #girls-night .poster-grid, #special-seminar .poster-grid{ grid-template-columns: 1.35fr 1fr; }
+}
+
+.poster-bottom-row{ display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start; margin-top:8px; }
+.poster-bottom-row .event-meta{ flex:1 1 200px; margin-bottom:0; }
+.poster-aside{ flex:1 1 260px; max-width:340px; display:flex; flex-direction:column; gap:20px; }
+.poster-aside .btn{ width:100%; }
+.inset-photo.small img{ max-height:280px; }
+
+/* ===================================================
+   LAYOUT C — PRAYER MEETING / おかえりの家 : full-bleed bg photo
+=================================================== */
+.layout-fullbg .fullbg-visual{
+  position:relative; width:100%; min-height:540px; max-height:82vh;
+  background-size:cover; background-position:center; cursor:zoom-in;
+}
+.layout-fullbg .fullbg-visual .cover-overlay{ position:absolute; }
+.layout-fullbg .fullbg-copy{ position:relative; overflow:hidden; padding:clamp(100px,9vw,160px) clamp(24px,6vw,72px); display:flex; justify-content:center; }
+@media (max-width:720px){ .layout-fullbg .fullbg-visual{ min-height:420px; max-height:64vh; } }
+
+/* ===================================================
+   LAYOUT D — GIRLS NIGHT : centered poster + gallery + text
+=================================================== */
+.layout-centered .centered-visual{
+  padding:clamp(40px,6vw,72px) clamp(20px,6vw,64px) 0;
+  display:flex; flex-direction:column; align-items:center; gap:24px;
+}
+.centered-poster{
+  position:relative; max-width:480px; width:100%; border-radius:20px; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  background:color-mix(in srgb, var(--accent) 16%, white);
+}
+.centered-poster img{ max-width:100%; max-height:620px; width:auto; height:auto; object-fit:contain; cursor:zoom-in; border-radius:6px; }
+.gallery-strip{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; max-width:680px; }
+.gallery-item{
+  position:relative; background:rgba(255,255,255,.55); border:1px solid rgba(43,36,32,.06);
+  border-radius:14px; padding:14px; display:flex; flex-direction:column; align-items:center; gap:8px; flex:0 1 280px;
+}
+.gallery-item img{ max-width:100%; max-height:240px; width:auto; height:auto; object-fit:contain; cursor:zoom-in; border-radius:6px; }
+.centered-copy{
+  position:relative; overflow:hidden;
+  padding:clamp(100px,8vw,140px) clamp(24px,6vw,72px) clamp(120px,9vw,160px);
+  display:flex; justify-content:center;
+}
+#girls-night .centered-copy{ padding-top:clamp(40px,5vw,64px) !important; }
+
+/* ===================================================
+   LAYOUT E (existing, retained as-is) — alternating 2-col
+   used for Special Seminar only
+=================================================== */
+.story-grid{ display:grid; grid-template-columns:1fr; }
+@media (min-width:900px){
+  .story-grid{ grid-template-columns:3fr 2fr; }
+  .story-section.flip .story-grid{ grid-template-columns:2fr 3fr; }
+  .story-section.flip .story-media{ order:2; }
+  .story-section.flip .story-copy{ order:1; }
+}
+.story-media{ position:relative; display:flex; flex-direction:column; }
+.media-stack{ display:flex; flex-direction:column; flex:1; min-height:460px; }
+@media (min-width:900px){ .media-stack{ min-height:640px; } }
+.cover-photo{
+  position:relative; flex:1 1 auto; display:flex; align-items:center; justify-content:center;
+  background:color-mix(in srgb, var(--accent) 16%, white); padding:clamp(16px,3vw,32px); overflow:hidden;
+}
+.cover-photo img{ max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; cursor:zoom-in; position:relative; z-index:1; }
+.story-copy{ position:relative; overflow:hidden; padding:clamp(100px,9vw,160px) clamp(28px,6vw,72px); display:flex; align-items:center; }
+
+/* ===================================================
+   BUTTONS
+=================================================== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  height:56px; min-width:260px; padding:0 36px; border-radius:14px;
+  font-family:var(--font-sans); font-size:15px; font-weight:700; letter-spacing:.03em;
+  text-decoration:none; border:1.5px solid transparent; cursor:pointer;
+  transition:transform .3s ease, box-shadow .3s ease, background .3s ease, color .3s ease;
+}
+.btn-primary{ color:#fff; background:linear-gradient(135deg, var(--gold-1), var(--gold-2)); box-shadow:0 18px 36px -14px rgba(189,138,62,.55); }
+.btn-primary:hover{ transform:translateY(-4px); box-shadow:0 26px 44px -16px rgba(189,138,62,.6); }
+.btn-secondary{ color:var(--accent); background:transparent; border-width:2px; border-color:var(--accent); }
+.btn-secondary:hover{ background:var(--accent); color:#fff; transform:translateY(-4px); box-shadow:0 20px 34px -18px rgba(43,36,32,.32); }
+@media (prefers-reduced-motion: reduce){ .btn-primary:hover, .btn-secondary:hover{ transform:none; } }
+
+/* ===================================================
+   FIRST TIME CTA
+=================================================== */
+.first-time{ background:#FBF7EF; padding:130px clamp(20px,6vw,64px); text-align:center; }
+.first-time .ft-eyebrow{ font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-2); font-weight:700; margin-bottom:20px; }
+.first-time h2{ font-family:var(--font-en); font-weight:400; font-size:clamp(34px,5.5vw,58px); color:var(--ink); margin-bottom:18px; }
+.first-time p{ font-size:15px; color:var(--ink-soft); margin-bottom:42px; }
+.first-time .btn-primary{ margin:0 auto; }
+
+/* ===================================================
+   FOOTER
+=================================================== */
+.site-footer{ background:#FAF7F2; padding:60px clamp(20px,6vw,64px) 28px; font-size:13px; color:var(--ink-soft); }
+.footer-inner{ max-width:1100px; margin:0 auto; }
+.footer-top{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px; padding-bottom:36px; }
+.footer-brand .site-logo{ font-size:18px; }
+.footer-brand p{ margin-top:10px; max-width:280px; line-height:1.9; }
+.footer-links{ display:flex; gap:48px; }
+.footer-col h4{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(107,98,88,.7); margin-bottom:14px; font-weight:700; }
+.footer-col ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+.footer-col a{ text-decoration:none; color:var(--ink-soft); transition:color .25s ease; }
+.footer-col a:hover{ color:var(--ink); }
+.footer-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:24px; border-top:1px solid var(--ink-faint); font-size:12px; }
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+@media (max-width:720px){
+  .story-copy, .banner-copy, .poster-copy, .fullbg-copy, .centered-copy{ padding-top:100px; padding-bottom:100px; }
+  .event-meta{ gap:12px; }
+  .first-time{ padding:110px 24px; }
+  .footer-links{ gap:32px; }
+  .btn{ width:100%; min-width:0; }
+}
+@media (max-width:600px){
+  .story-copy, .banner-copy, .poster-copy, .fullbg-copy, .centered-copy{ padding-left:5%; padding-right:5%; }
+  .copy-inner{ max-width:100%; }
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .hero-eyebrow, .hero h1, .hero .hero-intro, .event-card, .reveal{ transition:none !important; opacity:1 !important; transform:none !important; }
+}
+
+/* ===================================================
+   LIGHTBOX
+=================================================== */
+body.lightbox-open{ overflow:hidden; }
+.lightbox{
+  position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center;
+  padding:48px clamp(20px,6vw,64px); background:rgba(43,36,32,.92);
+  opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s ease;
+}
+.lightbox.is-open{ opacity:1; visibility:visible; }
+.lightbox-inner{ position:relative; max-width:100%; max-height:100%; display:flex; flex-direction:column; align-items:center; gap:16px; }
+.lightbox-inner img{
+  max-width:100%; max-height:84vh; width:auto; height:auto; object-fit:contain;
+  border-radius:8px; box-shadow:0 40px 80px -24px rgba(0,0,0,.5); transform:scale(.96); transition:transform .3s ease;
+}
+.lightbox.is-open .lightbox-inner img{ transform:scale(1); }
+.lightbox-caption{ font-size:12px; letter-spacing:.08em; color:rgba(255,255,255,.78); }
+.lightbox-close{
+  position:fixed; top:24px; right:28px; width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3); color:#fff;
+  font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:background .25s ease;
+}
+.lightbox-close:hover{ background:rgba(255,255,255,.2); }
+@media (max-width:720px){ .lightbox{ padding:24px; } .lightbox-close{ top:16px; right:16px; width:40px; height:40px; } }
+@media (prefers-reduced-motion: reduce){ .lightbox, .lightbox-inner img{ transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="top-strip"></div>
+
+<!-- ===== SITE NAVIGATION ===== -->
+<nav id="site-nav" class="scrolled sn-always-white">
+  <a href="index.html" class="sn-logo">His Call Church</a>
+  <ul class="sn-links" id="sn-links">
+    <li><a href="index.html"><span class="sn-ja">ホーム</span><span class="sn-en">HOME</span></a></li>
+    <li><a href="about.html"><span class="sn-ja">チャーチとは</span><span class="sn-en">ABOUT US</span></a></li>
+    <li><a href="pastor.html"><span class="sn-ja">牧師紹介</span><span class="sn-en">OUR PASTOR</span></a></li>
+    <li><a href="giving.html"><span class="sn-ja">献金 / Giving</span><span class="sn-en">GIVING</span></a></li>
+    <li><a href="news-events.html" class="sn-current"><span class="sn-ja">イベント・お知らせ</span><span class="sn-en">EVENTS</span></a></li>
+    <li><a href="plugin.html"><span class="sn-ja">ミニストリー</span><span class="sn-en">MINISTRIES</span></a></li>
+    <li><a href="index.html#contact"><span class="sn-ja">お問い合わせ</span><span class="sn-en">CONTACT</span></a></li>
+    <li><a href="okaeri.html" class="sn-ext"><span class="sn-ja">おかえりの家 ↗</span><span class="sn-en">OKAERI NO IE</span></a></li>
+  </ul>
+  <button class="sn-hbg" id="sn-hbg" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+</nav>
+<!-- モバイル閉じるボタン（PC表示では display:none） -->
+<button class="sn-close" id="sn-close" aria-label="メニューを閉じる">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+</button>
+<!-- ===== END SITE NAVIGATION ===== -->
+
+<!-- ========================= HERO ========================= -->
+<section class="hero" id="hero">
+  <svg class="hero-branch" viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M150 370 C140 300 160 250 140 180 C120 110 160 60 150 10" stroke="#9CAF9A" stroke-width="2"/>
+    <ellipse cx="138" cy="160" rx="26" ry="12" transform="rotate(-35 138 160)" stroke="#9CAF9A" stroke-width="1.6"/>
+    <ellipse cx="158" cy="120" rx="24" ry="11" transform="rotate(35 158 120)" stroke="#9CAF9A" stroke-width="1.6"/>
+    <ellipse cx="132" cy="90" rx="22" ry="10" transform="rotate(-30 132 90)" stroke="#9CAF9A" stroke-width="1.6"/>
+    <ellipse cx="160" cy="220" rx="28" ry="13" transform="rotate(40 160 220)" stroke="#9CAF9A" stroke-width="1.6"/>
+    <ellipse cx="130" cy="250" rx="24" ry="11" transform="rotate(-40 130 250)" stroke="#9CAF9A" stroke-width="1.6"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">教会の最新情報・イベントのご案内</p>
+    <h1>News <span class="amp">&amp;</span> Events</h1>
+    <p class="hero-intro">His Call Churchでは、神様と出会い、共に歩むためのさまざまな集まりやイベントを行っています。<br>どなたでもお気軽にご参加ください。</p>
+  </div>
+
+  <div class="card-grid">
+
+    <a href="#summer-camp" class="event-card" style="background-image:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.45)), url('images/summer-camp-flyer.jpg');">
+      <div class="card-top">
+        <span class="card-number">01</span>
+        <span class="card-title">Summer Camp</span>
+        <span class="card-desc">神様が語ろうとしている声を、共に受け取る3日間</span>
+      </div>
+      <span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a href="#kids-camp" class="event-card" style="background-image:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.45)), url('images/kids-camp.jpg');">
+      <div class="card-top">
+        <span class="card-number">02</span>
+        <span class="card-title">Kids Camp</span>
+        <span class="card-desc">神さまに愛されている宝物だと知るワクワクいっぱいの2日間！</span>
+      </div>
+      <span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a href="#prayer-meeting" class="event-card" style="background-image:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.45)), url('images/prayer-meeting.jpg');">
+      <div class="card-top">
+        <span class="card-number">03</span>
+        <span class="card-title">Prayer Meeting</span>
+        <span class="card-desc">月に一度、神様の前に静まり、共に祈る時間</span>
+      </div>
+      <span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a href="#okaeri-no-ie" class="event-card" style="background-image:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.45)), url('images/okaeri-no-ie.jpg');">
+      <div class="card-top">
+        <span class="card-number">04</span>
+        <span class="card-title">おかえりの家</span>
+        <span class="card-desc">地域の子どもたちやご家族のための子ども食堂</span>
+      </div>
+      <span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a href="#girls-night" class="event-card" style="background-image:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.45)), url('images/girls-night-day.jpg');">
+      <div class="card-top">
+        <span class="card-number">05</span>
+        <span class="card-title">Girls Night</span>
+        <span class="card-desc">女性のための特別な集まり、ありのままの自分で過ごせる時間</span>
+      </div>
+      <span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a href="#special-seminar" class="event-card" style="background:linear-gradient(180deg, rgba(151,113,74,.55), rgba(151,113,74,.78));">
+      <div class="card-top">
+        <span class="card-number">06</span>
+        <span class="card-title">Special Seminar</span>
+        <span class="card-desc">講演会や特別イベントを通して、新しい気づきや出会いを</span>
+      </div>
+      <span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+  </div>
+</section>
+
+<main>
+
+  <!-- ========================= 1. SUMMER CAMP — 横長バナー全面表示 ========================= -->
+  <section id="summer-camp" class="story-section sec-blue layout-banner layout-banner-special">
+
+    <div class="banner-visual cursor-zoom reveal">
+      <img src="images/summer-camp-flyer.jpg" alt="HOLY − 聖なる − 告知画像">
+    </div>
+
+    <div class="feature-quote reveal">
+      <span class="feature-quote-mark">&#8220;</span>
+      <p class="feature-quote-text">神様がみなさん一人ひとりに語ろうとしていることを、共に受け取る準備はできていますか？</p>
+    </div>
+
+    <div class="banner-copy reveal">
+      <span class="copy-number">01</span>
+      <div class="copy-inner center">
+        <div class="event-body">
+          <p class="lead-text">みなさんこんにちは！</p>
+          <p class="lead-text">ついにLove God Love Japan Camp 2026の申し込みが開始しました！</p>
+          <p class="lead-text">スケジュールや参加費などの詳細はホームページからご確認ください。</p>
+
+          <p class="event-desc">今年のテーマは</p>
+          <div class="quote-block">
+            <span class="quote-en">Theme</span>
+            <span class="quote-jp">「HOLY − 聖なる −」</span>
+          </div>
+
+          <div class="inset-photo">
+            <img src="images/summer-camp.jpg" alt="Love God Love Japan Camp 当日の様子">
+            <span class="inset-caption">当日の様子</span>
+          </div>
+
+          <p class="event-desc">賛美、メッセージ、祈り、そして交わりを通して、神様と深く出会う特別な3日間です。</p>
+          <p class="event-desc">ぜひお友達や初めての方も誘って、一緒にこの夏を過ごしましょう。</p>
+
+          <div class="highlight-box">
+            <span class="highlight-label">申し込みについて</span>
+            <p>応募締め切りは<strong>7/19(日)</strong>です。（応募から1週間以内にお振込みをお願いします。）</p>
+            <p><strong>7/20(月)〜8/7(金)</strong>の期間も追加受付を行います。</p>
+            <p>この期間に誘える人や、新しく教会に来たいと思っている方がいれば、ぜひ積極的に声をかけてください！</p>
+          </div>
+        </div>
+
+        <div class="event-meta">
+          <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><span><span class="meta-label">日程：</span>2026年8月9日(日)〜11日(火)</span></div>
+          <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg><span><span class="meta-label">場所：</span>白浜荘（滋賀・琵琶湖）</span></div>
+          <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14a5.5 5.5 0 0 1 5 6"/></svg><span><span class="meta-label">対象：</span>中学生以上</span></div>
+        </div>
+
+        <a href="https://camp2026-holy.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">詳細・お申し込みはこちら</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= 2. KIDS CAMP — 写真にナラティブを統合 ========================= -->
+  <section id="kids-camp" class="story-section sec-yellow layout-poster">
+    <div class="poster-grid">
+
+      <div class="poster-visual cursor-zoom reveal" style="background-image:url('images/kids-camp.jpg');" data-lightbox-src="images/kids-camp.jpg" data-lightbox-alt="キッズキャンプ2026 当日の様子">
+        <div class="color-tint tint-gold"></div>
+        <span class="giant-num">02</span>
+        <div class="poster-grad"></div>
+        <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+
+        <div class="poster-text-stack">
+          <span class="cover-eyebrow">Kids Camp 2026</span>
+          <h2 class="cover-title title-en">TREASURE</h2>
+          <p class="cover-tagline">神さまに愛されている宝物</p>
+
+          <div class="onimg-block">
+            <p class="onimg-lead">【キッズキャンプ2026 申込スタート！】</p>
+            <p class="onimg-lead">今年のキッズキャンプは、なんと大須で行うラストキャンプ！</p>
+          </div>
+
+          <div class="onimg-block">
+            <p class="onimg-lead">テーマは</p>
+            <span class="onimg-theme-label">Theme</span>
+            <p class="onimg-theme-word">「宝」</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-copy reveal">
+        <div class="copy-inner">
+
+          <div class="event-body">
+            <p class="event-desc">礼拝、賛美、ゲーム、グループタイム、そして楽しい食事を通して、子どもたち一人ひとりが、<br><strong class="mark">「神さまに愛されている宝物」</strong>であることを知る、ワクワクいっぱいの2日間です！</p>
+            <p class="event-desc">笑顔いっぱい、思い出いっぱいのラストキャンプへ、ぜひご参加ください！</p>
+            <p class="event-desc">申し込み締め切りは<strong>7/5(日)</strong>です。</p>
+          </div>
+
+          <div class="poster-bottom-row">
+            <div class="event-meta">
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><span><span class="meta-label">日程：</span>2026年7月19日(日)〜20日(月・祝)</span></div>
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14a5.5 5.5 0 0 1 5 6"/></svg><span><span class="meta-label">対象：</span>3歳以上〜小学6年生</span></div>
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg><span><span class="meta-label">場所：</span>His Call Church</span></div>
+            </div>
+
+            <div class="poster-aside">
+              <div class="inset-photo small">
+                <img src="images/kids-camp-flyer.jpg" alt="キッズキャンプ2026 TREASURE 告知ポスター">
+                <span class="inset-caption">今回のイベント</span>
+              </div>
+              <a href="https://forms.gle/kHnDW3SekdMNsRV46" target="_blank" rel="noopener" class="btn btn-primary">参加申し込みをする</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================= 3. PRAYER MEETING — 写真にナラティブを統合 ========================= -->
+  <section id="prayer-meeting" class="story-section sec-green layout-poster">
+    <div class="poster-grid">
+
+      <div class="poster-visual cursor-zoom reveal" style="background-image:url('images/prayer-meeting.jpg');" data-lightbox-src="images/prayer-meeting.jpg" data-lightbox-alt="祈り会の様子">
+        <div class="color-tint tint-green"></div>
+        <span class="giant-num">03</span>
+        <div class="poster-grad"></div>
+        <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+
+        <div class="poster-text-stack">
+          <span class="cover-eyebrow">Prayer Meeting</span>
+          <h2 class="cover-title">祈り会</h2>
+          <p class="cover-tagline">共に祈り、心を整える時間</p>
+
+          <div class="onimg-block">
+            <p class="onimg-lead">His Call Churchでは、月に一度、水曜日19:30より祈り会を行っています。</p>
+            <p class="onimg-lead">教会のため、家族のため、地域のため、そして一人ひとりの人生のために、共に神様へ祈る時間です。忙しい毎日の中で、神様の前に静まり、心を整え、共に祈ることを大切にしています。</p>
+          </div>
+
+          <div class="onimg-block">
+            <p class="onimg-quote">一緒に神様の前に静まり、祈りませんか。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-copy reveal">
+        <div class="copy-inner">
+
+          <div class="event-body">
+            <p class="event-desc">初めての方も歓迎しています。</p>
+          </div>
+
+          <div class="event-meta">
+            <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><span><span class="meta-label">日時：</span>毎月1回　水曜日　19:30〜</span></div>
+            <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14a5.5 5.5 0 0 1 5 6"/></svg><span><span class="meta-label">対象：</span>どなたでも（申し込み不要）</span></div>
+            <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg><span><span class="meta-label">場所：</span>His Call Church</span></div>
+          </div>
+
+          <!-- 🔧 次回日程の案内先（Instagram・LINEなど）に差し替えてください -->
+          <a href="#" class="btn btn-secondary">次回開催を見る</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================= 4. おかえりの家 — 写真にナラティブを統合 ========================= -->
+  <section id="okaeri-no-ie" class="story-section sec-pink layout-poster">
+    <div class="poster-grid">
+
+      <div class="poster-visual cursor-zoom reveal" style="background-image:url('images/okaeri-no-ie.jpg');" data-lightbox-src="images/okaeri-no-ie.jpg" data-lightbox-alt="おかえりの家の様子">
+        <div class="color-tint tint-pink"></div>
+        <span class="giant-num">04</span>
+        <div class="poster-grad"></div>
+        <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+
+        <div class="poster-text-stack">
+          <span class="cover-eyebrow">Community Children's Café</span>
+          <h2 class="cover-title">おかえりの家</h2>
+          <p class="cover-tagline">「おかえり。」と言える場所</p>
+
+          <div class="onimg-block">
+            <p class="onimg-theme-word">「おかえり。」</p>
+          </div>
+
+          <div class="onimg-block">
+            <p class="onimg-lead">そんな言葉が自然と聞こえる場所を目指して、地域の子どもたちやご家族のために子ども食堂を開催しています。</p>
+            <p class="onimg-lead">みんなで食卓を囲み、遊び、笑い、安心して過ごせる居場所。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-copy reveal">
+        <div class="copy-inner">
+
+          <div class="event-body">
+            <p class="event-desc">初めての方も大歓迎です。</p>
+            <p class="event-desc">子どもたちだけでなく、保護者の方や地域の皆さんもぜひお気軽にお越しください。</p>
+          </div>
+
+          <a href="https://okaerinoie.netlify.app/" target="_blank" rel="noopener" class="btn btn-secondary">活動について詳しく見る</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================= 5. GIRLS NIGHT — 写真にナラティブを統合（ラベンダー） ========================= -->
+  <section id="girls-night" class="story-section sec-lavender layout-poster">
+    <div class="poster-grid">
+
+      <div class="poster-visual cursor-zoom reveal" style="background-image:url('images/girls-night-day.jpg');" data-lightbox-src="images/girls-night-day.jpg" data-lightbox-alt="Girls Night 当日の様子">
+        <div class="color-tint tint-lavender"></div>
+        <span class="giant-num">05</span>
+        <div class="poster-grad"></div>
+        <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+
+        <div class="poster-text-stack">
+          <span class="cover-eyebrow">Girls Night</span>
+          <h2 class="cover-title title-en">Girls Night</h2>
+          <p class="cover-tagline">ありのままの自分で過ごせる場所</p>
+
+          <div class="onimg-block">
+            <p class="onimg-lead">Girls Nightは、女性のための特別な集まりです。</p>
+            <p class="onimg-lead">おいしい食事やデザートを囲みながら、日々のこと、人生のこと、信仰のことをリラックスした雰囲気の中で分かち合います。</p>
+          </div>
+
+          <div class="onimg-block">
+            <p class="onimg-quote">ありのままの自分で過ごせる、あたたかな時間を一緒に過ごしませんか？</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-copy reveal">
+        <div class="copy-inner">
+
+          <div class="event-body">
+            <p class="event-desc">教会が初めての方も大歓迎です。</p>
+            <p class="event-desc">女性同士だからこそ話せること、励まし合えることがあります。毎回さまざまな企画やテーマを用意して、皆さんをお待ちしています。</p>
+          </div>
+
+          <div class="poster-bottom-row">
+            <div class="event-meta">
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><span><span class="meta-label">開催：</span>月1回</span></div>
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14a5.5 5.5 0 0 1 5 6"/></svg><span><span class="meta-label">対象：</span>女性ならどなたでも</span></div>
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg><span><span class="meta-label">場所：</span>His Call Church</span></div>
+            </div>
+
+            <div class="poster-aside">
+              <div class="inset-photo small">
+                <img src="images/girls-night-flyer.jpg" alt="Girls Night 告知画像">
+                <span class="inset-caption">今回のイベント</span>
+              </div>
+              <!-- 🔧 次回日程の案内先に差し替えてください -->
+              <a href="#" class="btn btn-secondary">次回開催を見る</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================= 6. SPECIAL SEMINAR — 写真にナラティブを統合 ========================= -->
+  <section id="special-seminar" class="story-section sec-beige layout-poster">
+    <div class="poster-grid">
+
+      <div class="poster-visual cursor-zoom reveal" style="background-image:url('https://placehold.co/1600x1200/FBF8F2/97714A?text=Special+Seminar');" data-lightbox-src="https://placehold.co/1600x1200/FBF8F2/97714A?text=Special+Seminar" data-lightbox-alt="講演会・特別イベントの様子（差し替え予定）">
+        <div class="color-tint tint-beige"></div>
+        <span class="giant-num">06</span>
+        <div class="poster-grad"></div>
+        <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+
+        <div class="poster-text-stack">
+          <span class="cover-eyebrow">Special Seminar</span>
+          <h2 class="cover-title">講演会・特別イベント</h2>
+          <p class="cover-tagline">新しい気づきや出会いが生まれる時間</p>
+
+          <div class="onimg-block">
+            <p class="onimg-lead">His Call Churchでは、さまざまなゲストを迎え、講演会や特別イベントを開催しています。</p>
+            <p class="onimg-lead">人生、子育て、信仰、社会課題など、多様なテーマを通して、新しい気づきや出会いが生まれる時間です。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-copy reveal">
+        <div class="copy-inner">
+
+          <div class="event-body">
+            <p class="event-desc">どなたでもご参加いただけます。ぜひお気軽にご参加ください。</p>
+          </div>
+
+          <div class="event-meta">
+            <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><span><span class="meta-label">開催：</span>不定期</span></div>
+            <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14a5.5 5.5 0 0 1 5 6"/></svg><span><span class="meta-label">対象：</span>どなたでも</span></div>
+          </div>
+
+          <!-- 🔧 イベント一覧ページのURLに差し替えてください -->
+          <a href="#" class="btn btn-secondary">イベント一覧を見る</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================= FIRST TIME CTA ========================= -->
+  <section class="first-time">
+    <p class="ft-eyebrow">First Time?</p>
+    <h2>はじめての方へ</h2>
+    <p>初めて教会に来られる方はこちら</p>
+    <a href="about.html" class="btn btn-primary">教会について詳しく見る</a>
+  </section>
+
+</main>
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo">His Call <em>Church</em></a>
+        <p>ヒズコールチャーチ<br>名古屋・大須<br>そのままのあなたで来てください。</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="about.html">私たちについて</a></li>
+            <li><a href="pastor.html">牧師メッセージ</a></li>
+            <li><a href="giving.html">献金</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>News &amp; Events</h4>
+          <ul>
+            <li><a href="#summer-camp">Summer Camp</a></li>
+            <li><a href="#kids-camp">Kids Camp</a></li>
+            <li><a href="#prayer-meeting">Prayer Meeting</a></li>
+            <li><a href="#okaeri-no-ie">おかえりの家</a></li>
+            <li><a href="#girls-night">Girls Night</a></li>
+            <li><a href="#special-seminar">Special Seminar</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 His Call Church. All rights reserved.</span>
+      <a href="https://www.instagram.com/hiscallchurch/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ========================= LIGHTBOX ========================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+  <button class="lightbox-close" id="lightboxClose" aria-label="閉じる">&times;</button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <span class="lightbox-caption" id="lightboxCaption"></span>
+  </div>
+</div>
+
+<script>
+(function(){
+  window.addEventListener('DOMContentLoaded', function(){
+    document.getElementById('hero').classList.add('loaded');
+  });
+
+  var targets = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('is-visible'); });
+  }
+
+  // Lightbox
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  var lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, alt){
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    lightboxCaption.textContent = alt || '';
+    lightbox.classList.add('is-open');
+    document.body.classList.add('lightbox-open');
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('is-open');
+    document.body.classList.remove('lightbox-open');
+    lightboxImg.src = '';
+  }
+
+  // 通常の <img> クリックで拡大
+  document.querySelectorAll('main img, .card-grid img').forEach(function(img){
+    img.addEventListener('click', function(){ openLightbox(img.src, img.alt); });
+  });
+  // 背景画像（全面背景セクション）のクリックで拡大
+  document.querySelectorAll('[data-lightbox-src]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      if(e.target.closest('.zoom-hint')) return;
+      openLightbox(el.dataset.lightboxSrc, el.dataset.lightboxAlt || '');
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox){ closeLightbox(); } });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lightbox.classList.contains('is-open')){ closeLightbox(); }
+  });
+})();
+</script>
+
+<script>
+/* ===== FINAL FIX: MOBILE NAV JS（全ページ共通・最優先） ===== */
+(function(){
+  var nav = document.getElementById('site-nav');
+  var hbg = document.getElementById('sn-hbg');
+  var links = document.getElementById('sn-links');
+  var closeBtn = document.getElementById('sn-close');
+  if (!nav || !hbg || !links) return;
+
+  function setScrolled(){
+    if (nav.classList.contains('sn-always-white')) { nav.classList.add('scrolled'); return; }
+    nav.classList.toggle('scrolled', window.scrollY > 10 || window.innerWidth <= 860);
+  }
+  setScrolled();
+  window.addEventListener('scroll', setScrolled, {passive:true});
+  window.addEventListener('resize', function(){
+    setScrolled();
+    if (window.innerWidth > 860) closeMenu();
+  }, {passive:true});
+
+  function openMenu(){
+    links.classList.add('mob-open');
+    hbg.classList.add('mob-open');
+    if (closeBtn) closeBtn.classList.add('mob-open');
+    document.documentElement.classList.add('mob-menu-open');
+    document.body.classList.add('mob-menu-open');
+    hbg.setAttribute('aria-expanded','true');
+  }
+  function closeMenu(){
+    links.classList.remove('mob-open');
+    hbg.classList.remove('mob-open');
+    if (closeBtn) closeBtn.classList.remove('mob-open');
+    document.documentElement.classList.remove('mob-menu-open');
+    document.body.classList.remove('mob-menu-open');
+    hbg.setAttribute('aria-expanded','false');
+  }
+  function toggleMenu(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (links.classList.contains('mob-open')) closeMenu(); else openMenu();
+  }
+
+  hbg.onclick = toggleMenu;
+  if (closeBtn) closeBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); closeMenu(); };
+  links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('click', function(e){
+    if (!links.classList.contains('mob-open')) return;
+    if (links.contains(e.target) || hbg.contains(e.target) || (closeBtn && closeBtn.contains(e.target))) return;
+    closeMenu();
+  });
+
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+})();
+/* ===== END FINAL FIX: MOBILE NAV JS ===== */
+</script>
+
+</body>
+</html>

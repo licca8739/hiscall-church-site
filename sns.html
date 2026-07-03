@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SNS | HIS CALL CHURCH</title>
+<meta name="description" content="His Call Church の Instagram・YouTube・LINE・Facebook をまとめてご紹介。あなたに合った方法で、ぜひ教会とつながってください。">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Noto+Serif+JP:wght@300;400;500&amp;family=Noto+Sans+JP:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== UNIFIED SITE NAV ===== */
+
+/* ── バー本体 ── */
+#site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:9000;
+  height:62px;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:transparent;
+  transition:background .4s ease,box-shadow .4s ease;
+}
+#site-nav.scrolled{
+  background:rgba(254,252,248,.96);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 rgba(28,16,8,.08);
+}
+
+/* ── ロゴ ── */
+.sn-logo{
+  font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:400;
+  color:#fff;text-decoration:none;letter-spacing:.04em;
+  transition:color .3s;
+  position:relative;z-index:9050; /* ナビバー内で前面 */
+}
+#site-nav.scrolled .sn-logo{color:#1C1008;}
+
+/* ================================================================
+   PC (≥861px) : 横並びリスト
+   ================================================================ */
+.sn-links{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:4px;
+}
+.sn-links li{list-style:none;}
+.sn-links a{
+  font-size:12px;font-weight:500;letter-spacing:.06em;
+  color:rgba(255,255,255,.85);text-decoration:none;
+  padding:7px 13px;border-radius:20px;
+  display:inline-block;
+  transition:background .3s,color .3s;
+}
+#site-nav.scrolled .sn-links a{color:#4A3828;}
+.sn-links a:hover,.sn-links a.sn-current{background:rgba(255,255,255,.18);color:#fff;}
+#site-nav.scrolled .sn-links a:hover,
+#site-nav.scrolled .sn-links a.sn-current{background:#F0E8D8;color:#1C1008;}
+
+/* おかえりの家ボタン (PC) */
+.sn-ext{
+  background:#F5A623!important;color:#1C1008!important;
+  font-weight:600!important;padding:8px 18px!important;border-radius:20px!important;
+}
+.sn-ext:hover{background:#FFCC5C!important;transform:scale(1.03);}
+
+/* PC : ハンバーガー・閉じるボタン非表示 */
+.sn-hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.sn-hbg span{width:22px;height:1.5px;background:#fff;display:block;transition:all .4s;}
+#site-nav.scrolled .sn-hbg span{background:#1C1008;}
+.sn-close{display:none;}
+
+/* ================================================================
+   SP (≤860px)
+   ================================================================ */
+@media(max-width:860px){
+
+  /* ── ハンバーガーボタン表示 ── */
+  .sn-hbg{
+    display:flex;
+    position:relative;
+    z-index:9500;
+  }
+
+  /* ── フルスクリーン オーバーレイ ──
+     position:fixed + inset:0 で確実に全画面を覆う
+     z-index をバー(9000)・ハンバーガー(9500) より低い層に置き、
+     閉じるボタン(9600) が常に前面に出るようにする             */
+  .sn-links{
+    position:fixed!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    z-index:9200!important;
+    /* 白〜アイボリー・透け感のある上品な背景 */
+    background:rgba(254,252,248,.97)!important;
+    backdrop-filter:blur(24px)!important;
+    -webkit-backdrop-filter:blur(24px)!important;
+    /* 中央揃え縦並び */
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    padding:96px 40px 72px!important;
+    margin:0!important;
+    overflow:hidden!important;
+    /* 初期：非表示 */
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transform:translateY(10px) scale(.99)!important;
+    transition:opacity .32s ease, visibility .32s ease, transform .32s ease!important;
+  }
+
+  /* 表示時（JSで .mob-open を付与） */
+  .sn-links.mob-open{
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    transform:translateY(0) scale(1)!important;
+  }
+
+  /* ── 各 li ── */
+  .sn-links li{
+    width:100%!important;
+    max-width:300px!important;
+    list-style:none!important;
+    text-align:center!important;
+    margin:0!important;
+    padding:0!important;
+    border:none!important;
+  }
+
+  /* ── 通常リンク ── */
+  .sn-links a{
+    display:block!important;
+    width:100%!important;
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:19px!important;
+    font-weight:500!important;
+    letter-spacing:.02em!important;
+    color:#2C1A0E!important;
+    padding:15px 28px!important;
+    border-radius:16px!important;
+    text-align:center!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+    white-space:nowrap!important;
+    line-height:1.3!important;
+    transition:background .2s ease, color .2s ease, transform .2s ease!important;
+  }
+  .sn-links a:hover{
+    background:rgba(201,168,76,.13)!important;
+    color:#1C1008!important;
+    transform:none!important;
+  }
+
+  /* 現在ページ：薄いベージュ丸み背景 */
+  .sn-links a.sn-current{
+    background:rgba(240,232,216,.72)!important;
+    color:#1C1008!important;
+    font-weight:600!important;
+  }
+  .sn-links a.sn-current:hover{
+    background:rgba(240,232,216,.9)!important;
+  }
+
+  /* ── おかえりの家（最後の li）：セパレーターつき大ボタン ── */
+  .sn-links li:last-child{
+    width:100%!important;
+    max-width:260px!important;
+    margin-top:28px!important;
+    padding-top:28px!important;
+    border-top:1px solid rgba(28,16,8,.09)!important;
+  }
+  .sn-links li:last-child a,
+  .sn-links a.sn-ext{
+    display:block!important;
+    background:linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%)!important;
+    color:#1C1008!important;
+    font-weight:700!important;
+    font-size:16px!important;
+    padding:17px 32px!important;
+    border-radius:40px!important;
+    box-shadow:0 8px 28px rgba(245,166,35,.4)!important;
+    letter-spacing:.05em!important;
+    white-space:nowrap!important;
+    transition:transform .25s ease, box-shadow .25s ease!important;
+  }
+  .sn-links li:last-child a:hover,
+  .sn-links a.sn-ext:hover{
+    background:linear-gradient(135deg,#FFCC5C 0%,#F5A623 100%)!important;
+    transform:translateY(-2px)!important;
+    box-shadow:0 14px 36px rgba(245,166,35,.55)!important;
+  }
+
+  /* ── 閉じるボタン（メニュー外・固定） ── */
+  .sn-close{
+    display:none;               /* 初期は非表示、.mob-open で flex に */
+    position:fixed;
+    top:12px; right:14px;
+    z-index:9600;               /* すべての要素より前面 */
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1.5px solid rgba(28,16,8,.12);
+    background:rgba(254,252,248,.95);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    cursor:pointer;
+    padding:0;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 16px rgba(28,16,8,.12);
+    transition:background .2s, transform .2s;
+  }
+  .sn-close.mob-open{ display:flex; }
+  .sn-close:hover{
+    background:rgba(224,210,188,.97);
+    transform:scale(1.08);
+  }
+  .sn-close svg{
+    width:16px; height:16px;
+    stroke:#4A3828; stroke-width:2.4;
+    stroke-linecap:round; fill:none;
+    pointer-events:none;
+  }
+
+  /* ── スクロールロック ── */
+  body.mob-menu-open{
+    overflow:hidden!important;
+    touch-action:none!important;
+  }
+
+  /* scrolled 時のPC色指定をSPで上書き */
+  #site-nav.scrolled .sn-links a{ color:#2C1A0E!important; }
+}
+/* ===== END UNIFIED SITE NAV ===== */
+
+
+
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #b89a5c;
+  --gold-light: #d4b87a;
+  --gold-pale: #f5efd8;
+  --white: #ffffff;
+  --off-white: #faf9f6;
+  --text-dark: #1a1814;
+  --text-mid: #4a453c;
+  --text-muted: #7a7570;
+  --border: #e0d9cc;
+  --card-bg: #f8f5ee;
+  --greige: #f4f0e6;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text-dark);
+  background: var(--off-white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== FINAL FIX: MOBILE NAV OVERLAY（全ページ共通・最優先） ===== */
+@media (max-width: 860px) {
+  html.mob-menu-open,
+  body.mob-menu-open {
+    overflow: hidden !important;
+    height: 100% !important;
+    touch-action: none !important;
+  }
+
+  #site-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 99990 !important;
+    height: 62px !important;
+    background: rgba(254,252,248,.96) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    box-shadow: 0 1px 0 rgba(28,16,8,.08) !important;
+  }
+
+  #site-nav .sn-logo {
+    color: #1C1008 !important;
+    position: relative !important;
+    z-index: 100002 !important;
+  }
+
+  #site-nav .sn-hbg {
+    display: flex !important;
+    position: relative !important;
+    z-index: 100003 !important;
+  }
+  #site-nav .sn-hbg span { background: #1C1008 !important; }
+  body.mob-menu-open #site-nav .sn-hbg { opacity: 0 !important; pointer-events: none !important; }
+
+  #site-nav .sn-links {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 100000 !important;
+    margin: 0 !important;
+    padding: 104px 30px 64px !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    background: linear-gradient(180deg, rgba(254,252,248,.985) 0%, rgba(246,239,226,.985) 100%) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(8px) !important;
+    transition: opacity .25s ease, visibility .25s ease, transform .25s ease !important;
+    overflow: hidden !important;
+  }
+
+  #site-nav .sn-links.mob-open,
+  body.mob-menu-open #site-nav .sn-links {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  #site-nav .sn-links li {
+    width: min(100%, 310px) !important;
+    max-width: 310px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    list-style: none !important;
+    text-align: center !important;
+  }
+
+  #site-nav .sn-links a {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 22px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #1C1008 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .02em !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  #site-nav .sn-links a.sn-current {
+    background: rgba(240,232,216,.88) !important;
+    padding: 18px 24px !important;
+  }
+
+  #site-nav .sn-links li:last-child {
+    width: min(100%, 310px) !important;
+    max-width: 310px !important;
+    margin-top: 16px !important;
+    padding-top: 26px !important;
+    border-top: 1px solid rgba(28,16,8,.10) !important;
+  }
+  #site-nav .sn-links a.sn-ext,
+  #site-nav .sn-links li:last-child a {
+    background: linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%) !important;
+    color: #1C1008 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    padding: 18px 26px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 16px 36px rgba(245,166,35,.30) !important;
+  }
+
+  .sn-close {
+    display: none !important;
+    position: fixed !important;
+    top: 18px !important;
+    right: 18px !important;
+    z-index: 100005 !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(28,16,8,.14) !important;
+    background: rgba(254,252,248,.98) !important;
+    box-shadow: 0 8px 28px rgba(28,16,8,.12) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .sn-close.mob-open,
+  body.mob-menu-open .sn-close { display: flex !important; }
+  .sn-close svg { width: 20px !important; height: 20px !important; stroke: #2C1A0E !important; }
+}
+@media (min-width: 861px) {
+  .sn-close { display: none !important; }
+}
+/* ===== END FINAL FIX: MOBILE NAV OVERLAY ===== */
+
+/* ===== CHATGPT FIX: LEFT SLIDE DRAWER MENU - COMPACT JP/EN ===== */
+@media(min-width:861px){
+  .sn-links .sn-en{display:none!important;}
+  .sn-links .sn-ja{display:inline!important;}
+}
+
+@media(max-width:860px){
+  #site-nav{
+    z-index:9000!important;
+  }
+
+  #site-nav .sn-logo{
+    z-index:9050!important;
+  }
+
+  .sn-links{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:auto!important;
+    bottom:auto!important;
+    inset:auto!important;
+    width:min(78vw,330px)!important;
+    max-width:min(78vw,330px)!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    z-index:9300!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+
+    padding:86px 22px 24px!important;
+    margin:0!important;
+    overflow-y:auto!important;
+
+    background:linear-gradient(180deg,rgba(254,252,248,.985),rgba(255,248,238,.975))!important;
+    backdrop-filter:blur(18px)!important;
+    -webkit-backdrop-filter:blur(18px)!important;
+    border-right:1px solid rgba(28,16,8,.08)!important;
+    box-shadow:0 0 0 100vmax rgba(28,16,8,.58), 18px 0 42px rgba(28,16,8,.18)!important;
+
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:none!important;
+    transform:translateX(-105%)!important;
+    transition:transform .38s cubic-bezier(.22,.68,0,1), box-shadow .38s ease!important;
+  }
+
+  .sn-links.mob-open{
+    pointer-events:auto!important;
+    transform:translateX(0)!important;
+  }
+
+  .sn-links li{
+    width:100%!important;
+    max-width:none!important;
+    text-align:left!important;
+    border-bottom:1px solid rgba(74,56,40,.12)!important;
+  }
+
+  .sn-links a{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-height:58px!important;
+    padding:9px 4px!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:#2C1A0E!important;
+    text-align:left!important;
+    text-decoration:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+    box-shadow:none!important;
+  }
+
+  .sn-links .sn-ja{
+    display:block!important;
+    font-family:'Noto Sans JP','Plus Jakarta Sans',sans-serif!important;
+    font-size:17px!important;
+    font-weight:400!important;
+    letter-spacing:.045em!important;
+    line-height:1.22!important;
+    color:#2C1A0E!important;
+  }
+
+  .sn-links .sn-en{
+    display:block!important;
+    margin-top:3px!important;
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:9.5px!important;
+    font-weight:600!important;
+    letter-spacing:.18em!important;
+    line-height:1!important;
+    color:#9A6A28!important;
+  }
+
+  .sn-links a.sn-current{
+    background:linear-gradient(90deg,rgba(240,232,216,.82),rgba(240,232,216,0))!important;
+    padding-left:13px!important;
+    border-radius:14px!important;
+  }
+  .sn-links a.sn-current .sn-ja{
+    font-weight:600!important;
+    color:#1C1008!important;
+  }
+
+  .sn-links li:last-child{
+    border-bottom:none!important;
+    border-top:1px solid rgba(74,56,40,.13)!important;
+    margin-top:16px!important;
+    padding-top:18px!important;
+    max-width:none!important;
+  }
+
+  .sn-links li:last-child a,
+  .sn-links a.sn-ext{
+    align-items:center!important;
+    text-align:center!important;
+    min-height:58px!important;
+    background:linear-gradient(135deg,#F5A623 0%,#FFCC5C 100%)!important;
+    color:#1C1008!important;
+    border-radius:999px!important;
+    padding:11px 20px!important;
+    box-shadow:0 10px 26px rgba(245,166,35,.26)!important;
+  }
+  .sn-links a.sn-ext .sn-ja{
+    font-family:'Plus Jakarta Sans',sans-serif!important;
+    font-size:15px!important;
+    font-weight:800!important;
+    letter-spacing:.04em!important;
+  }
+  .sn-links a.sn-ext .sn-en{
+    color:#4A3828!important;
+    font-size:9px!important;
+    letter-spacing:.22em!important;
+  }
+
+  .sn-close{
+    top:18px!important;
+    left:18px!important;
+    right:auto!important;
+    z-index:9600!important;
+    background:rgba(254,252,248,.96)!important;
+  }
+
+  .sn-hbg.mob-open{
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+
+  body.mob-menu-open{
+    overflow:hidden!important;
+  }
+}
+/* ===== END CHATGPT FIX: LEFT SLIDE DRAWER MENU - COMPACT JP/EN ===== */
+
+/* ── NEW バッジ（SNSナビ項目用） ── */
+.sn-badge{
+  display:inline-block;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:#fff;
+  background:#F5A623;
+  padding:2px 6px 1px;
+  border-radius:10px;
+  margin-left:5px;
+  vertical-align:top;
+  position:relative;
+  top:-4px;
+  line-height:1.4;
+}
+@media(max-width:860px){
+  .sn-badge{ top:-1px; }
+}
+
+
+
+/* ===== SNS PAGE NAV FIX: no hero image, so nav is white from first view ===== */
+#site-nav{
+  background:rgba(254,252,248,.96)!important;
+  backdrop-filter:blur(16px)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  box-shadow:0 1px 0 rgba(28,16,8,.08)!important;
+}
+#site-nav .sn-logo{color:#1C1008!important;}
+#site-nav .sn-links a{color:#4A3828!important;}
+#site-nav .sn-links a:hover,
+#site-nav .sn-links a.sn-current{background:#F0E8D8!important;color:#1C1008!important;}
+#site-nav .sn-hbg span{background:#1C1008!important;}
+
+/* ===============================================================
+   SNS PAGE — ここから固有スタイル
+   =============================================================== */
+
+.sns-container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 clamp(24px,5vw,64px);
+}
+
+/* ── Feature Section（写真＋見出し＋SNSカード）共通 ── */
+.sns-feature{
+  position:relative;
+  background:var(--off-white);
+  overflow:hidden;
+}
+.sns-feature--main{ margin-top:62px; }
+.sns-feature-grid{
+  display:grid;
+  grid-template-columns:40% 1fr;
+  max-width:1600px;
+  margin:0 auto;
+  align-items:stretch;
+}
+.sns-feature--kids .sns-feature-grid{ grid-template-columns:1fr 40%; }
+.sns-feature-photo{
+  position:relative;
+  min-height:420px;
+}
+.sns-feature--kids .sns-feature-photo{ order:2; }
+.sns-feature--kids .sns-feature-content{ order:1; }
+.sns-feature-photo img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.sns-feature-photo-fade{ position:absolute; inset:0; }
+.sns-feature--main .sns-feature-photo-fade{
+  background:linear-gradient(to right, rgba(255,255,255,.12) 0%, rgba(255,255,255,.18) 42%, var(--off-white) 96%);
+}
+.sns-feature--kids .sns-feature-photo-fade{
+  background:linear-gradient(to left, rgba(255,255,255,.12) 0%, rgba(255,255,255,.18) 42%, var(--off-white) 96%);
+}
+.sns-feature-content{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:44px;
+  padding:88px clamp(24px,5vw,64px) 88px 56px;
+}
+.sns-feature--kids .sns-feature-content{
+  padding:88px 56px 88px clamp(24px,5vw,64px);
+}
+.sns-feature-text{ max-width:520px; }
+.sns-feature-label{
+  display:block;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+.sns-feature-title{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(30px,3.4vw,44px);
+  font-weight:400;
+  letter-spacing:.02em;
+  color:var(--text-dark);
+  margin-bottom:16px;
+}
+.sns-feature-desc{
+  font-size:14.5px;
+  color:var(--text-mid);
+  line-height:2;
+}
+
+/* ── Simple SNS Card ── */
+.sns-simple-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  align-items:stretch;
+}
+.sns-feature--kids .sns-simple-grid{
+  grid-template-columns:repeat(2,1fr);
+  max-width:520px;
+}
+.sns-simple-card{
+  background:#fff;
+  border-radius:24px;
+  padding:30px 24px;
+  box-shadow:0 12px 28px rgba(28,16,8,.06);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  height:100%;
+  text-align:left;
+}
+.sns-simple-icon{
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+  flex-shrink:0;
+}
+.sns-simple-icon svg{ width:24px; height:24px; }
+.sns-simple-title{
+  font-family:'Plus Jakarta Sans','Noto Sans JP',sans-serif;
+  font-size:15.5px;
+  font-weight:700;
+  color:var(--text-dark);
+  letter-spacing:.01em;
+  margin-bottom:10px;
+}
+.sns-simple-desc{
+  font-size:12.5px;
+  color:var(--text-mid);
+  line-height:1.85;
+  margin-bottom:22px;
+}
+.sns-simple-cta{
+  margin-top:auto;
+  width:100%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--text-dark);
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:30px;
+  text-decoration:none;
+  transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.sns-simple-cta:hover{
+  background:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(28,16,8,.08);
+}
+.sns-simple-cta svg{ width:11px; height:11px; }
+
+/* ブランドアイコン背景色 */
+.sns-simple-icon--instagram{ background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); }
+.sns-simple-icon--instagram svg{ stroke:#fff; }
+.sns-simple-icon--youtube{ background:#FF0000; }
+.sns-simple-icon--youtube svg{ fill:#fff; }
+.sns-simple-icon--line{ background:#06C755; }
+.sns-simple-icon--line svg{ fill:#fff; }
+.sns-simple-icon--facebook{ background:#1877F2; }
+.sns-simple-icon--facebook svg{ fill:#fff; }
+
+/* Instagramアイコン巨大化防止（サイズ固定・維持） */
+.sns-simple-icon--instagram svg{
+  width:24px!important;
+  height:24px!important;
+  max-width:24px!important;
+  max-height:24px!important;
+  flex-shrink:0!important;
+  display:block!important;
+}
+
+/* PC中間幅：4列だと窮屈な場合は2列に自動調整 */
+@media(max-width:1180px) and (min-width:861px){
+  .sns-simple-grid{ grid-template-columns:repeat(2,1fr); }
+}
+
+/* ── 下部 CTA ── */
+.sns-cta{
+  padding:96px 0;
+  background:var(--greige);
+}
+.sns-cta-inner{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:48px;
+  align-items:center;
+}
+.sns-cta h2{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(28px,4vw,38px);
+  font-weight:400;
+  line-height:1.5;
+  color:var(--text-dark);
+  margin-bottom:20px;
+}
+.sns-cta p{
+  font-size:14px;
+  color:var(--text-mid);
+  line-height:2;
+  margin-bottom:8px;
+}
+.sns-cta-script{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:22px;
+  color:var(--gold);
+  margin:16px 0 32px;
+}
+.sns-cta-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#1C1008;
+  color:#fff;
+  text-decoration:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.05em;
+  padding:16px 32px;
+  border-radius:40px;
+  transition:transform .25s ease, background .25s ease;
+}
+.sns-cta-btn:hover{ background:#3a2a18; transform:translateY(-2px); }
+.sns-cta-illustration{ display:flex; justify-content:center; }
+.sns-cta-illustration svg{ width:100%; max-width:280px; height:auto; }
+
+/* ── レスポンシブ ── */
+@media(max-width:860px){
+  .sns-feature--main{ margin-top:62px; }
+  .sns-feature-grid{ grid-template-columns:1fr; }
+  .sns-feature-photo{
+    order:0;
+    min-height:0;
+    height:240px;
+  }
+  .sns-feature--kids .sns-feature-photo{ order:0; }
+  .sns-feature--kids .sns-feature-content{ order:1; }
+  .sns-feature-photo-fade{ display:none; }
+  .sns-feature-content{
+    padding:32px 24px 64px;
+    gap:32px;
+  }
+  .sns-feature--kids .sns-feature-content{ padding:32px 24px 64px; }
+  .sns-feature-text{ max-width:none; }
+  .sns-simple-grid{ grid-template-columns:1fr; max-width:none; }
+  .sns-cta{ padding:72px 0; }
+  .sns-cta-inner{ grid-template-columns:1fr; text-align:center; }
+  .sns-cta-btn{ margin:0 auto; }
+}
+
+
+/* ===== CHATGPT FINAL FIX: image path + mobile kids layout ===== */
+.sns-feature-photo img{
+  background: var(--card-bg);
+}
+.sns-feature--main .sns-feature-photo img{
+  object-position: center center;
+}
+.sns-feature--kids .sns-feature-photo img{
+  object-position: center center;
+}
+
+@media(max-width:860px){
+  .sns-feature-grid,
+  .sns-feature--kids .sns-feature-grid{
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+  }
+
+  .sns-feature--main .sns-feature-photo,
+  .sns-feature--kids .sns-feature-photo{
+    order:1!important;
+    width:100%!important;
+    height:250px!important;
+    min-height:250px!important;
+    position:relative!important;
+  }
+
+  .sns-feature--main .sns-feature-content,
+  .sns-feature--kids .sns-feature-content{
+    order:2!important;
+    width:100%!important;
+    padding:34px 22px 64px!important;
+    gap:30px!important;
+  }
+
+  .sns-feature-photo img{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    display:block!important;
+  }
+
+  .sns-feature--main .sns-feature-photo img{
+    object-position:center center!important;
+  }
+
+  .sns-feature--kids .sns-feature-photo img{
+    object-position:center center!important;
+  }
+
+  .sns-feature-photo-fade{
+    display:block!important;
+    background:linear-gradient(to bottom, rgba(250,249,246,0) 40%, var(--off-white) 100%)!important;
+  }
+
+  .sns-feature-text{
+    max-width:100%!important;
+    text-align:left!important;
+  }
+
+  .sns-simple-grid,
+  .sns-feature--kids .sns-simple-grid{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    max-width:100%!important;
+    width:100%!important;
+    gap:16px!important;
+  }
+
+  .sns-simple-card{
+    width:100%!important;
+    min-width:0!important;
+  }
+}
+/* ===== END CHATGPT FINAL FIX ===== */
+
+</style>
+</head>
+<body>
+<!-- ===== SITE NAVIGATION ===== -->
+<nav id="site-nav">
+  <a href="index.html" class="sn-logo">His Call Church</a>
+  <ul class="sn-links" id="sn-links">
+    <li><a href="index.html"><span class="sn-ja">ホーム</span><span class="sn-en">HOME</span></a></li>
+    <li><a href="about.html"><span class="sn-ja">チャーチとは</span><span class="sn-en">ABOUT US</span></a></li>
+    <li><a href="pastor.html"><span class="sn-ja">牧師紹介</span><span class="sn-en">OUR PASTOR</span></a></li>
+    <li><a href="giving.html"><span class="sn-ja">献金 / Giving</span><span class="sn-en">GIVING</span></a></li>
+    <li><a href="news-events.html"><span class="sn-ja">イベント・お知らせ</span><span class="sn-badge">NEW</span><span class="sn-en">EVENTS</span></a></li>
+    <li><a href="ministry.html"><span class="sn-ja">ミニストリー</span><span class="sn-en">MINISTRIES</span></a></li>
+    <li><a href="sns.html" class="sn-current"><span class="sn-ja">SNS</span><span class="sn-en">SNS</span></a></li>
+    <li><a href="index.html#contact"><span class="sn-ja">お問い合わせ</span><span class="sn-en">CONTACT</span></a></li>
+    <li><a href="https://stellular-faloodeh-3b0805.netlify.app/" target="_blank" rel="noopener noreferrer" class="sn-ext"><span class="sn-ja">おかえりの家 ↗</span><span class="sn-en">OKAERI NO IE</span></a></li>
+  </ul>
+  <button class="sn-hbg" id="sn-hbg" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+</nav>
+<!-- モバイル閉じるボタン（PC表示では display:none） -->
+<button class="sn-close" id="sn-close" aria-label="メニューを閉じる">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+</button>
+<!-- ===== END SITE NAVIGATION ===== -->
+
+
+<main>
+
+<!-- ===== His Call Church（フィーチャーセクション） ===== -->
+<section class="sns-feature sns-feature--main">
+  <div class="sns-feature-grid">
+
+    <div class="sns-feature-photo">
+      <img src="images/sunday-service-hero.jpg" alt="His Call Church" onerror="this.style.background='var(--card-bg)'">
+      <div class="sns-feature-photo-fade"></div>
+    </div>
+
+    <div class="sns-feature-content">
+      <div class="sns-feature-text">
+        <span class="sns-feature-label">MAIN CHURCH</span>
+        <h2 class="sns-feature-title">His Call Church</h2>
+        <p class="sns-feature-desc">
+          礼拝メッセージ、教会の日々の様子、<br>
+          イベント情報などを発信しています。
+        </p>
+      </div>
+
+      <div class="sns-simple-grid">
+
+        <!-- Instagram -->
+        <article class="sns-simple-card">
+          <div class="sns-simple-icon sns-simple-icon--instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <h3 class="sns-simple-title">Instagram</h3>
+          <p class="sns-simple-desc">教会の日常やイベントの様子を写真でお届けします。</p>
+          <a href="https://www.instagram.com/hiscallchurch/" target="_blank" rel="noopener noreferrer" class="sns-simple-cta">
+            Instagramを見る
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <!-- YouTube -->
+        <article class="sns-simple-card">
+          <div class="sns-simple-icon sns-simple-icon--youtube">
+            <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          </div>
+          <h3 class="sns-simple-title">YouTube</h3>
+          <p class="sns-simple-desc">礼拝メッセージや特別な映像をご覧いただけます。</p>
+          <a href="https://www.youtube.com/@hiscallchurch" target="_blank" rel="noopener noreferrer" class="sns-simple-cta">
+            YouTubeを見る
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <!-- LINE -->
+        <article class="sns-simple-card">
+          <div class="sns-simple-icon sns-simple-icon--line">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.86 2 10.6c0 4.24 3.55 7.79 8.35 8.46.32.07.76.21.87.49.1.25.07.65.03.9l-.14.85c-.04.25-.19 1 .87.55 1.06-.46 5.7-3.36 7.78-5.75C21.15 14.03 22 12.4 22 10.6 22 5.86 17.52 2 12 2z"/></svg>
+          </div>
+          <h3 class="sns-simple-title">LINE公式アカウント</h3>
+          <p class="sns-simple-desc">最新情報やイベントをLINEでお届けします。</p>
+          <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=544wnlvw" target="_blank" rel="noopener noreferrer" class="sns-simple-cta">
+            LINEを追加する
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <!-- Facebook -->
+        <article class="sns-simple-card">
+          <div class="sns-simple-icon sns-simple-icon--facebook">
+            <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+          </div>
+          <h3 class="sns-simple-title">Facebook</h3>
+          <p class="sns-simple-desc">お知らせや教会の情報をシェアしています。</p>
+          <a href="https://www.facebook.com/Hiscallchurch" target="_blank" rel="noopener noreferrer" class="sns-simple-cta">
+            Facebookを見る
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== His Call Kids（フィーチャーセクション） ===== -->
+<section class="sns-feature sns-feature--kids">
+  <div class="sns-feature-grid">
+
+    <div class="sns-feature-photo">
+      <img src="images/kids.jpg" alt="His Call Kids" onerror="this.style.background='var(--card-bg)'">
+      <div class="sns-feature-photo-fade"></div>
+    </div>
+
+    <div class="sns-feature-content">
+      <div class="sns-feature-text">
+        <span class="sns-feature-label">KIDS CHURCH</span>
+        <h2 class="sns-feature-title">His Call Kids</h2>
+        <p class="sns-feature-desc">
+          キッズチャーチの様子や、<br>
+          お子さま向けのお知らせを発信しています。
+        </p>
+      </div>
+
+      <div class="sns-simple-grid">
+
+        <!-- His Call Kids Instagram -->
+        <article class="sns-simple-card">
+          <div class="sns-simple-icon sns-simple-icon--instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <h3 class="sns-simple-title">His Call Kids Instagram</h3>
+          <p class="sns-simple-desc">キッズチャーチの様子やイベントのお知らせを発信しています。</p>
+          <a href="https://www.instagram.com/hiscallkidschurch?igsh=NWdmazVpbGptcXE=" target="_blank" rel="noopener noreferrer" class="sns-simple-cta">
+            Kids Instagramを見る
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <!-- Kids公式LINE -->
+        <article class="sns-simple-card">
+          <div class="sns-simple-icon sns-simple-icon--line">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.86 2 10.6c0 4.24 3.55 7.79 8.35 8.46.32.07.76.21.87.49.1.25.07.65.03.9l-.14.85c-.04.25-.19 1 .87.55 1.06-.46 5.7-3.36 7.78-5.75C21.15 14.03 22 12.4 22 10.6 22 5.86 17.52 2 12 2z"/></svg>
+          </div>
+          <h3 class="sns-simple-title">Kids公式LINE</h3>
+          <p class="sns-simple-desc">キッズ向けのお知らせやご案内をLINEで受け取れます。</p>
+          <a href="https://lin.ee/kRaaZmL" target="_blank" rel="noopener noreferrer" class="sns-simple-cta">
+            Kids LINEを追加
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 下部 CTA ===== -->
+<section class="sns-cta">
+  <div class="sns-container sns-cta-inner">
+    <div>
+      <h2>あなたの居場所が、<br>きっとここにある。</h2>
+      <p>初めての方も、どなたでもお気軽にお越しください。<br>私たちはあなたを心から歓迎します。</p>
+      <p class="sns-cta-script">You are loved.</p>
+      <a href="index.html#firsttime" class="sns-cta-btn">
+        初めての方へ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="sns-cta-illustration">
+      <svg viewBox="0 0 240 200" fill="none" stroke="#b89a5c" stroke-width="1.4" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="90" width="80" height="80" rx="2"/>
+        <polygon points="60,90 100,55 140,90"/>
+        <rect x="93" y="60" width="14" height="20"/>
+        <line x1="100" y1="50" x2="100" y2="38"/>
+        <line x1="94" y1="44" x2="106" y2="44"/>
+        <rect x="90" y="135" width="20" height="35"/>
+        <line x1="70" y1="115" x2="82" y2="115"/>
+        <line x1="76" y1="109" x2="76" y2="121"/>
+        <line x1="118" y1="115" x2="130" y2="115"/>
+        <line x1="124" y1="109" x2="124" y2="121"/>
+        <ellipse cx="35" cy="150" rx="14" ry="20"/>
+        <line x1="35" y1="170" x2="35" y2="185"/>
+        <ellipse cx="200" cy="140" rx="16" ry="24"/>
+        <line x1="200" y1="164" x2="200" y2="185"/>
+        <line x1="20" y1="185" x2="220" y2="185"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== SITE FOOTER ===== -->
+<footer id="site-footer" style="background:#1C1008;color:rgba(255,255,255,.7);padding:64px 0 32px;font-family:'Plus Jakarta Sans','Noto Sans JP',sans-serif;font-size:13px;line-height:1.8;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 clamp(24px,5vw,64px);">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;">
+      <div>
+        <div style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:400;color:#fff;letter-spacing:.04em;margin-bottom:12px;">His Call <em>Church</em></div>
+        <p style="margin-bottom:16px;color:rgba(255,255,255,.6);">ヒズコールチャーチ<br>名古屋・大須<br>そのままのあなたで来てください。</p>
+        <a href="https://www.instagram.com/hiscallchurch/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);text-decoration:none;">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px;">Menu</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:8px;"><a href="index.html" style="color:rgba(255,255,255,.65);text-decoration:none;">ホーム</a></li>
+          <li style="margin-bottom:8px;"><a href="about.html" style="color:rgba(255,255,255,.65);text-decoration:none;">チャーチとは</a></li>
+          <li style="margin-bottom:8px;"><a href="pastor.html" style="color:rgba(255,255,255,.65);text-decoration:none;">牧師紹介</a></li>
+          <li style="margin-bottom:8px;"><a href="giving.html" style="color:rgba(255,255,255,.65);text-decoration:none;">献金 / Giving</a></li>
+          <li style="margin-bottom:8px;"><a href="sns.html" style="color:rgba(255,255,255,.65);text-decoration:none;">SNS</a></li>
+          <li style="margin-bottom:8px;"><a href="https://stellular-faloodeh-3b0805.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:#F5A623;text-decoration:none;">おかえりの家 ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px;">Join Us</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:8px;"><a href="ministry.html" style="color:rgba(255,255,255,.65);text-decoration:none;">Sunday Service</a></li>
+          <li style="margin-bottom:8px;"><a href="ministry.html" style="color:rgba(255,255,255,.65);text-decoration:none;">Life Group</a></li>
+          <li style="margin-bottom:8px;"><a href="giving.html" style="color:rgba(255,255,255,.65);text-decoration:none;">献金 / Giving</a></li>
+          <li style="margin-bottom:8px;"><a href="index.html#contact" style="color:rgba(255,255,255,.65);text-decoration:none;">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px;">Info</div>
+        <address style="font-style:normal;color:rgba(255,255,255,.65);line-height:2;">
+          〒460-0011<br>愛知県名古屋市<br>中区大須1丁目7-26<br><br>
+          <a href="tel:052-228-7277" style="color:rgba(255,255,255,.65);text-decoration:none;">052-228-7277</a>
+        </address>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <p style="margin:0;color:rgba(255,255,255,.3);font-size:12px;">© 2025 His Call Church. All rights reserved.</p>
+      <a href="index.html" style="color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;transition:color .3s;">↑ トップへ戻る</a>
+    </div>
+  </div>
+</footer>
+<style>
+#site-footer a:hover{color:#F5A623!important;opacity:1!important;}
+@media(max-width:860px){#site-footer>div>div:first-of-type{grid-template-columns:1fr 1fr!important;}}
+@media(max-width:480px){#site-footer>div>div:first-of-type{grid-template-columns:1fr!important;}}
+</style>
+
+
+
+
+<script>
+/* ===== FINAL FIX: MOBILE NAV JS（全ページ共通・最優先） ===== */
+(function(){
+  var nav = document.getElementById('site-nav');
+  var hbg = document.getElementById('sn-hbg');
+  var links = document.getElementById('sn-links');
+  var closeBtn = document.getElementById('sn-close');
+  if (!nav || !hbg || !links) return;
+
+  function setScrolled(){
+    nav.classList.toggle('scrolled', window.scrollY > 10 || window.innerWidth <= 860);
+  }
+  setScrolled();
+  window.addEventListener('scroll', setScrolled, {passive:true});
+  window.addEventListener('resize', function(){
+    setScrolled();
+    if (window.innerWidth > 860) closeMenu();
+  }, {passive:true});
+
+  function openMenu(){
+    links.classList.add('mob-open');
+    hbg.classList.add('mob-open');
+    if (closeBtn) closeBtn.classList.add('mob-open');
+    document.documentElement.classList.add('mob-menu-open');
+    document.body.classList.add('mob-menu-open');
+    hbg.setAttribute('aria-expanded','true');
+  }
+  function closeMenu(){
+    links.classList.remove('mob-open');
+    hbg.classList.remove('mob-open');
+    if (closeBtn) closeBtn.classList.remove('mob-open');
+    document.documentElement.classList.remove('mob-menu-open');
+    document.body.classList.remove('mob-menu-open');
+    hbg.setAttribute('aria-expanded','false');
+  }
+  function toggleMenu(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (links.classList.contains('mob-open')) closeMenu(); else openMenu();
+  }
+
+  hbg.onclick = toggleMenu;
+  if (closeBtn) closeBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); closeMenu(); };
+  links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('click', function(e){
+    if (!links.classList.contains('mob-open')) return;
+    if (links.contains(e.target) || hbg.contains(e.target) || (closeBtn && closeBtn.contains(e.target))) return;
+    closeMenu();
+  });
+
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+})();
+/* ===== END FINAL FIX: MOBILE NAV JS ===== */
+</script>
+
+</body>
+</html>
